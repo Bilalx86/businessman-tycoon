@@ -427,6 +427,16 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 .bform{display:grid;gap:10px;margin-top:10px}.bform label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.bform input:not([type=checkbox]){background:var(--soft);border:1px solid transparent;border-radius:10px;color:var(--ink);font:600 16px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 12px;outline:0}.bform input:focus{border-color:var(--brand)}
 .bform .chk{display:flex;align-items:center;gap:8px;color:var(--ink)}.bform .chk input{width:20px;height:20px;accent-color:var(--brand)}
 .sbox .tin{background:var(--soft)}.sbox .tin input{text-align:left}
+.bj3{perspective:900px;margin-bottom:34px}
+.bjdealer{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#2b3139,#1e2329);border-radius:16px 16px 0 0;padding:10px 14px 18px;margin-bottom:-12px;position:relative;z-index:0}
+.bjdealer svg{flex:none;filter:drop-shadow(0 4px 6px #0008)}.bjdealer b{font-size:17px;display:block}.bjdealer small{color:var(--mute)}
+.tray{margin-left:auto;display:flex;gap:3px;background:#3a2414;padding:6px;border-radius:8px;box-shadow:inset 0 2px 4px #0009}.tray i{width:9px;height:26px;border-radius:3px;box-shadow:inset 0 -3px 0 #0004,inset 0 3px 0 #fff3}
+.bjtable{position:relative;z-index:1;transform-style:preserve-3d}
+.bjfelt{transform:rotateX(14deg);transform-origin:50% 0;background:radial-gradient(ellipse at 50% 20%,#23915a,#106a3c 55%,#0a4428);border-radius:22px 22px 50% 50%/22px 22px 18% 18%;padding:18px 14px 34px;border:12px solid #6b3f1d;box-shadow:inset 0 0 0 3px #c8921a,inset 0 18px 40px #0007,0 22px 30px #000a,0 10px 0 #3e220f;min-height:330px;text-align:center}
+.bjarc{color:#f3d27a;font:700 12px "IBM Plex Sans",sans-serif;letter-spacing:.12em;opacity:.85}.bjarc2{color:#cfe8d9;font-size:11px;opacity:.7;margin-bottom:6px}
+.bjfelt .hand{justify-content:center}.bjfelt .pcard{box-shadow:0 6px 10px #0007,0 1px 0 #fff inset}
+.bjspot{width:64px;height:64px;margin:6px auto;border-radius:50%;border:2px dashed #f3d27a99;display:grid;place-items:center;color:#f3d27a99;font:700 11px "IBM Plex Sans",sans-serif}
+.chips3{position:relative;width:34px;height:34px}.chips3 i{position:absolute;left:0;bottom:0;width:34px;height:10px;border-radius:50%;box-shadow:0 2px 0 #0006,inset 0 0 0 2px #fff6}
 </style>
 </head>
 <body>
@@ -471,9 +481,9 @@ const RIGS=[['Bass Strait',5e6,'#2b3a42'],['Timor Sea',12e6,'#34505c'],['North W
 const ARMS=[['Body armour',50e6,'#4a5563'],['Surveillance drones',120e6,'#3b6fd8'],['Radar systems',300e6,'#2f7d5b'],['Armoured vehicles',750e6,'#5b6b3a'],['Missile defence',1.8e9,'#a33a4f'],['Fighter jets',4.5e9,'#1f2a36'],['Naval destroyers',11e9,'#34505c'],['Satellites',28e9,'#6b5bb8']];
 const LINES={casino:{title:'Tycoon Casinos',unit:'casino',lines:CASINOS},market:{title:'FreshCo Supermarket',unit:'aisle',lines:AISLES},oil:{title:'Deepwell Oil',unit:'rig',lines:RIGS},def:{title:'Ironclad Defence',unit:'product line',lines:ARMS}};
 const AMAX=50,AG=1.1;
-const lInc=(b,i)=>LINES[b].lines[i][1]*0.2*(b==='oil'?S.oil.p/80:1);
-const aCost=(b,i,l)=>nice(LINES[b].lines[i][1]*AG**l);const aNext=(b,i,l)=>lInc(b,i)*AG**l;const aTot=(b,i,l)=>lInc(b,i)*(AG**l-1)/(AG-1);
-const TOBMAX=25;const tobCost=n=>nice(2000*1.15**n);const tobInc=n=>tobCost(n)*0.2;
+const AGC=1.115;const lInc=(b,i)=>LINES[b].lines[i][1]*0.1*(b==='oil'?S.oil.p/80:1);
+const aCost=(b,i,l)=>nice(LINES[b].lines[i][1]*AGC**l);const aNext=(b,i,l)=>lInc(b,i)*AG**l;const aTot=(b,i,l)=>lInc(b,i)*(AG**l-1)/(AG-1);
+const TOBMAX=25;const tobCost=n=>nice(2000*1.15**n);const tobInc=n=>tobCost(n)*0.1;
 const TOBP=[['Rolling papers','Feather'],['Rolling papers','Kestrel'],['Rolling papers','Origami'],['Pre-rolls','Harbour Rolls'],['Pre-rolls','Ember'],['Pre-rolls','Dusk'],['Cigarettes','Corsa'],['Cigarettes','Ridgeway'],['Cigarettes','Brighton'],['Cigarettes','Sterling'],['Vapes','Cloudline'],['Vapes','Nimbus'],['Vapes','Volt Vapor'],['Vapes','Mistral']].map(([c,b],k)=>({c,b,cost:nice(1500*1.75**k)}));
 const TOBC={'Rolling papers':'#c98a3d','Pre-rolls':'#8a4a1f','Cigarettes':'#4a5563','Vapes':'#3b6fd8'};
 /* brand bonuses grow with each brand; the full chain with every brand stocked earns about $500K/min */
@@ -483,7 +493,7 @@ const PU=[['Fresh paint',.1],['New kitchen',.2],['Pool & garden',.35],['Luxury f
 const puCost=(i,u)=>nice(PROPS[i].price*PU[u][1]);
 const propRent=i=>PROPS[i].rent*(1+0.2*S.pu[i]);
 const IND=['Tech','Retail','Energy','Shipping','Finance','Media','Mining','Telecom','Property','Luxury goods'];
-const RICH=['Victor Harlan','Mei Lin Zhou','Arjun Mehta','Sofia Castellano','Henrik Lindqvist','Amara Okafor','Daniel Kessler','Yuki Tanaka','Rafael Duarte','Ingrid Solberg','Omar Haddad','Charlotte Whitmore','Lucas Moreau','Priya Raman','Mateo Ferreira','Hannah Brooks','Kenji Watanabe','Elena Petrova','Samuel Adeyemi','Isabella Conti','Noah Fischer','Leila Farouk','Oliver Grant','Ana Ribeiro','Theo Nakamura','Grace Holloway','Andrei Volkov','Fatima Al-Sayed','Marco Bellini','Chloe Anders','Ravi Kapoor','Emma Larsen','Diego Navarro','Zara Hussain','William Ashford','Lina Park','Felix Baumann','Nadia Rossi','Jonas Berg','Aisha Bello','Hugo Laurent','Sara Lindgren','Kofi Mensah','Julia Novak','Ethan Caldwell','Mia Sato','Leon Weber','Olivia Hart','Tariq Malik','Ruby Chen'].map((n,i)=>({n,ind:IND[(i*3)%10],w:nice(480e9*(1.2e9/480e9)**(i/49))}));
+const RICH=['Victor Harlan', 'Mei Lin Zhou', 'Arjun Mehta', 'Sofia Castellano', 'Henrik Lindqvist', 'Amara Okafor', 'Daniel Kessler', 'Yuki Tanaka', 'Rafael Duarte', 'Ingrid Solberg', 'Omar Haddad', 'Charlotte Whitmore', 'Lucas Moreau', 'Priya Raman', 'Mateo Ferreira', 'Hannah Brooks', 'Kenji Watanabe', 'Elena Petrova', 'Samuel Adeyemi', 'Isabella Conti', 'Noah Fischer', 'Leila Farouk', 'Oliver Grant', 'Ana Ribeiro', 'Theo Nakamura', 'Grace Holloway', 'Andrei Volkov', 'Fatima Al-Sayed', 'Marco Bellini', 'Chloe Anders', 'Ravi Kapoor', 'Emma Larsen', 'Diego Navarro', 'Zara Hussain', 'William Ashford', 'Lina Park', 'Felix Baumann', 'Nadia Rossi', 'Jonas Berg', 'Aisha Bello', 'Hugo Laurent', 'Sara Lindgren', 'Kofi Mensah', 'Julia Novak', 'Ethan Caldwell', 'Mia Sato', 'Leon Weber', 'Olivia Hart', 'Tariq Malik', 'Ruby Chen', 'Benedikt Hoffmann', 'Camila Torres', 'Rohan Iyer', 'Raminus Samad', 'Sienna Clarke', 'Viktor Novak', 'Hana Kobayashi', 'Marcus Ellery', 'Ines Moreira', 'Callum Reid', 'Yasmin Haddad', 'Pieter de Vries', 'Lucia Romano', 'Arash Karimi', 'Freya Nilsson', 'Gabriel Okoye', 'Trish Raulji', 'Mila Petrovic', 'Jasper Quinn', 'Nora Lindahl', 'Idris Bello', 'Clara Wolff', 'Sebastian Cruz', 'Tamsin Blake', 'Kai Brennan', 'Sofia Marino', 'Elias Haag', 'Maya Desai', 'Henry Calloway', 'Aiko Mori'].map((n,i)=>({n,ind:IND[(i*3)%10],w:nice(480e9*(2e8/480e9)**(i/79))}));
 const LIFE={cars:[['City hatch',30e3,'#5b8bd0'],['Sports coupe',120e3,'#d9472b'],['Luxury SUV',250e3,'#1f2a36'],['Grand tourer',600e3,'#2f7d5b'],['Supercar',1.5e6,'#f2c230'],['Hypercar',4e6,'#dfe5ea'],['Vintage racer',12e6,'#a33a4f'],['One-off concept',50e6,'#6b5bb8']],
   jets:[['Light jet',5e6,'#5b8bd0'],['Midsize jet',22e6,'#2f7d5b'],['Super-midsize jet',45e6,'#1f2a36'],['Long-range jet',75e6,'#c8921a'],['Ultra-long-range jet',150e6,'#6b2d5c'],['Private airliner',500e6,'#d9472b']],
   homes:[['Beach shack',800e3,'#c98a3d'],['City penthouse',5e6,'#3b6fd8'],['Country estate',20e6,'#4c9a2a'],['Harbourfront mansion',80e6,'#e9eef2'],['Alpine chalet',150e6,'#8a4a1f'],['Private island',600e6,'#3aa6b9'],['Clifftop megamansion',1.5e9,'#1f2a36'],['Space-age compound',5e9,'#6b5bb8']]};
@@ -549,14 +559,18 @@ const incMult=()=>(S.iap&&S.iap.x2?2:1)*(S.iap&&S.iap.x3?3:1)*(S.iap&&S.iap.vip?
 const income=()=>Object.entries(inc).reduce((a,[k,f])=>a+f()*bizMul(k),0)*incMult();
 const assets=()=>{let v=0;
   ['taxi','air'].forEach(b=>{const F=FLEET[b],T=S[b];if(!T.own)return;v+=BIZ[b];T.cars.forEach(t=>{if(t>=0)v+=F.types[t][1]});F.extra.slice(0,T.cars.length-F.base).forEach(c=>v+=c)});
-  ['market','oil','def','casino','tech','bank','fc','space'].forEach(b=>{if(!S[b]||!S[b].own)return;v+=BIZ[b];S[b].lv.forEach((l,i)=>v+=LINES[b].lines[i][1]*(AG**l-1)/(AG-1))});
+  ['market','oil','def','casino','tech','bank','fc','space'].forEach(b=>{if(!S[b]||!S[b].own)return;v+=BIZ[b];S[b].lv.forEach((l,i)=>v+=LINES[b].lines[i][1]*(AGC**l-1)/(AGC-1))});
   if(S.tob.own){v+=BIZ.tob;for(let k=0;k<S.tob.n;k++)v+=tobCost(k);TOBP.forEach((p,k)=>{if(S.tob.p[k])v+=p.cost})}
   if(S.team.own){v+=BIZ.team;S.team.roster.forEach(p=>v+=p.cost)}
   S.props.forEach((o,i)=>{if(o){v+=PROPS[i].price;for(let u=0;u<S.pu[i];u++)v+=puCost(i,u)}});
   S.st.own.forEach((o,i)=>v+=o*S.st.p[i]);S.cr.own.forEach((o,i)=>v+=o*S.cr.p[i]);
   Object.keys(S.own).forEach(id=>{if(ITEMS[id])v+=ITEMS[id].price});v+=cardsValue();return v};
 const netWorth=()=>S.cash+assets();
-const richList=()=>RICH.map(x=>({...x})).concat([{n:S.me.name||'You',ind:S.empire||'Businessman Tycoon',w:netWorth(),me:true}]).sort((a,b)=>b.w-a.w);
+const PIN={54:'Raminus Samad',67:'Trish Raulji'};
+const richList=()=>{const L=RICH.map(x=>({...x})).concat([{n:S.me.name||'You',ind:S.empire||'Businessman Tycoon',w:netWorth(),me:true}]).sort((a,b)=>b.w-a.w);
+  const pinned=Object.values(PIN),pool=L.filter(x=>!x.me&&!pinned.includes(x.n)).map(x=>x.n),want={};
+  Object.entries(PIN).forEach(([pos,n])=>{let k=+pos-1;while(L[k]&&L[k].me)k++;want[k]=n});
+  let j=0;L.forEach((x,k)=>{if(x.me)return;x.n=want[k]||pool[j++]});return L};
 const earn=g=>{S.cash+=g;S.earned+=g};
 const spend=c=>{if(S.cash<c){toast('Not enough cash');return false}S.cash-=c;return true};
 const winChance=()=>{const r=S.team.roster;const avg=r.reduce((a,p)=>a+p.r,0)/11;return Math.max(.05,Math.min(.95,.5+(avg-50)/49*.45))};
@@ -757,7 +771,7 @@ function vTob(){
   const n=T.n,m=tobMult(),got=T.p.filter(Boolean).length,all=got===TOBP.length;
   return `<div class="card row"><div class="grow"><h3>Corner Leaf Tobacconists</h3><p class="sub">${n} of ${TOBMAX} stores open · products ×${m.toFixed(2)} · hold to keep opening</p></div><span class="tag money">${pm(inc.tob())}</span></div>
   ${n<TOBMAX?`<div class="card row"><div class="mono" style="background:#8a4a1f">${n+1}</div><div class="grow"><b>Next store: ${SUBS[n]}</b><small class="sub money" style="display:block">+${pm(tobInc(n)*m)}</small></div><button class="btn" data-act="tob" ${S.cash<tobCost(n)?'disabled':''}>Open ${fmt(tobCost(n))}</button></div>`:'<div class="card"><h3>Every store is open</h3><p class="sub">Your chain covers all 25 suburbs.</p></div>'}
-  <div class="card"><div class="row"><div class="grow"><h3>Product range</h3><p class="sub">Each brand boosts every store's income, and pricier brands boost more. Stock all ${TOBP.length} and the whole chain earns ×3. A fully maxed chain makes about $500K/min.</p></div><div style="text-align:right"><div class="big" style="font-size:32px">×${m.toFixed(2)}</div><small class="sub">${got}/${TOBP.length} stocked</small></div></div>
+  <div class="card"><div class="row"><div class="grow"><h3>Product range</h3><p class="sub">Each brand boosts every store's income, and pricier brands boost more. Stock all ${TOBP.length} and the whole chain earns ×3. A fully maxed chain makes about $250K/min.</p></div><div style="text-align:right"><div class="big" style="font-size:32px">×${m.toFixed(2)}</div><small class="sub">${got}/${TOBP.length} stocked</small></div></div>
   <div class="bar" style="margin-top:10px"><i style="width:${got/TOBP.length*100}%;${all?'background:var(--gold)':''}"></i></div>
   <div class="list" style="margin-top:6px">${TOBP.map((p,k)=>`<div class="li"><div class="mono" style="background:${TOBC[p.c]}">${p.b.slice(0,2).toUpperCase()}</div><div class="grow"><b>${p.b}</b><small class="money">${p.c} · +${pct(TOBB[k])} all stores</small></div>${T.p[k]?'<span class="tag">Stocked</span>':`<button class="btn" data-act="tp" data-i="${k}" ${S.cash<p.cost?'disabled':''}>Stock ${fmt(p.cost)}</button>`}</div>`).join('')}</div></div>
   ${n?`<div class="card"><h3>Your stores</h3><div class="list">${Array.from({length:n},(_,k)=>`<div class="li"><div class="mono" style="background:#6b3f12">${k+1}</div><div class="grow"><b>${SUBS[k]}</b><small class="money">${pm(tobInc(k)*m)}</small></div></div>`).reverse().join('')}</div></div>`:''}`;
@@ -1563,8 +1577,8 @@ function bjStand(){const B=G.bj;if(!B||B.stage!=='play')return;bjEnd();drawGame(
 function bjEnd(){const B=G.bj,pv=bjVal(B.p);let dv=bjVal(B.dl);const pbj=pv===21&&B.p.length===2,dbj=dv===21&&B.dl.length===2;
   if(pv<=21&&!pbj&&!dbj)while(dv<17||(dv===17&&bjSoft(B.dl))){B.dl.push(B.d.pop());dv=bjVal(B.dl)}
   let pay=0,msg;
-  if(pbj&&!dbj){pay=B.bet*2.2;msg='Blackjack! Paid 6 to 5'}else if(dbj&&!pbj){msg='Dealer has blackjack'}else if(pbj&&dbj){pay=B.bet;msg='Both blackjack: push'}
-  else if(pv>21)msg='Bust';else if(dv>21){pay=B.bet*2;msg='Dealer busts, you win'}else if(pv>dv){pay=B.bet*2;msg='You win'}else if(pv===dv){pay=B.bet;msg='Push'}else msg='Dealer wins';
+  if(pbj&&!dbj){pay=B.bet*2.2;msg='Blackjack! Paid 6 to 5'}else if(dbj&&!pbj){msg='Sharlene has blackjack'}else if(pbj&&dbj){pay=B.bet;msg='Both blackjack: push'}
+  else if(pv>21)msg='Bust';else if(dv>21){pay=B.bet*2;msg='Sharlene busts, you win'}else if(pv>dv){pay=B.bet*2;msg='You win'}else if(pv===dv){pay=B.bet;msg='Push'}else msg='Sharlene wins';
   if(pay)earn(pay);gstat(pay,B.bet);B.stage='done';B.msg=msg;B.pay=pay;save()}
 function vBJ(){const B=G.bj;
   if(!B)return `<div class="felt"><p class="tmsg">Blackjack pays 6 to 5 · dealer hits soft 17</p><div class="hand"></div><div class="hand"></div></div><div class="gbtns"><button class="btn" data-act="bjdeal">Deal</button></div>`;
@@ -1840,9 +1854,9 @@ const EXPN={taxi:['Ride-share app','Airport contract','Electric fleet','Limousin
   casino:['Poker room','Sports book','High-roller suite','Nightclub','Hotel tower'],tech:['App store','Data centres','Self-driving cars','Robotics','Brain chips'],
   bank:['Mobile banking','Crypto desk','Private bank','Hedge fund','Central bank contract'],fc:['Second club','Esports team','Fan app','Stadium naming rights','World club cup'],
   space:['Spaceport','Orbital hotel','Lunar mining','Deep space probes','Warp research']};
-const EXPC=[10,100,1e3,1e4,1e5];const expCost=(b,k)=>nice(BIZ[b]*EXPC[k]);
+const EXPC=[50,500,5e3,5e4,5e5];const expCost=(b,k)=>nice(BIZ[b]*EXPC[k]);
 /* managers: 3 ranks */
-const MGRR=[['Manager',1.5],['Director',2],['CEO',3]],MGRC=[50,5e3,5e5];const mgrCost=(b,l)=>nice(BIZ[b]*MGRC[l]);
+const MGRR=[['Manager',1.5],['Director',2],['CEO',3]],MGRC=[200,2e4,2e6];const mgrCost=(b,l)=>nice(BIZ[b]*MGRC[l]);
 const MGRN={taxi:'Rita Okafor',tob:'Sam Patel',market:'Grace Liu',oil:'Hank Morrow',def:'Col. Dana Reyes',air:'Elena Vasquez',casino:'Frankie Moretti',tech:'Priya Raman',bank:'James Whitlock',fc:'Marco Bellini',space:'Dr. Yuki Sato'};
 const g2=()=>{if(!S.exp)S.exp={};if(!S.mgr)S.mgr={};if(!S.ach)S.ach={};if(!S.fx)S.fx=[];if(!S.daily)S.daily={last:'',streak:0,best:0};if(!S.rv)S.rv={lvl:0,w:0,t:Date.now()};if(!S.bots)S.bots=[];if(S.legacy==null)S.legacy=0;if(S.pres==null)S.pres=0;
   Object.keys(NEWB).forEach(k=>{if(!S[k])S[k]={own:false,lv:Array(8).fill(0)}})};
@@ -1875,14 +1889,14 @@ const MIS=[['tap1','Tap 100 times',()=>[S.taps,100],1e3],['auto','Buy an autocli
   ['gamb','Play 50 casino games',()=>[(S.gs&&S.gs.played)||0,50],1e5],['mgr','Hire 5 managers',()=>[Object.keys(S.mgr).length,5],1e8],['exp','Buy 10 expansions',()=>[Object.values(S.exp).reduce((a,b)=>a+b,0),10],1e8],
   ['rv1','Beat your first rival',()=>[S.rv.lvl,1],1e6],['rv2','Beat 5 rivals',()=>[S.rv.lvl,5],1e10],['coll','Complete a collection',()=>[COLL.filter(c=>{const[v,t]=c[2]();return v>=t}).length,1],1e9],
   ['daily7','Log in 7 days in a row',()=>[S.daily.best,7],1e7],['pres1','Sell your empire',()=>[S.pres,1],1e12]];
-const misRew=m=>Math.max(m[3],Math.round((income()+autoRate())*3));
+const misRew=m=>Math.max(m[3],Math.round((income()+autoRate())*2));
 const misState=m=>{if(S.ach[m[0]])return 'done';const[v,t]=m[2]();return v>=t?'ready':'open'};
 const misReady=()=>MIS.filter(m=>misState(m)==='ready').length;
 /* ---------- daily ---------- */
 const dayStr=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const dailyReady=()=>S.empire&&S.daily.last!==dayStr();
 const dailyNextStreak=()=>{const y=new Date();y.setDate(y.getDate()-1);return S.daily.last===dayStr(y)?S.daily.streak+1:1};
-const dailyRew=n=>Math.max(5000*n,(income()+autoRate())*3*Math.min(n,7))*(n%7===0?2:1);
+const dailyRew=n=>Math.max(5000*n,(income()+autoRate())*1.5*Math.min(n,7))*(n%7===0?2:1);
 /* ---------- rival ---------- */
 const RIVALS=['Victor Kane','Ivana Cross','Damon Wolfe','Lucia Marchetti','Raj Malhotra','Chen Bao','Natasha Volkov','Sterling Group','Omar Haddad','The Blackwood Trust'];
 const rvName=()=>RIVALS[S.rv.lvl%RIVALS.length]+(S.rv.lvl>=RIVALS.length?' II':'');
@@ -2338,6 +2352,27 @@ Object.assign(A,{
   ts2:d=>{const T=tInfo(),v=d.v;calm();if(T.isS)tDo('sell',v==='all'?T.o:+v);else tDo('sell',+v===1?T.o:T.o*(+v));return 'nosave'}});
 {const mk=A.botmake,cb=A.cbuyx,csx=A.csellx;A.botmake=()=>{calm();setTimeout(()=>{mk();const bb=$('#botbox');if(bb&&bb.scrollIntoView)bb.scrollIntoView({block:'nearest'})},60)};A.cbuyx=()=>{const v=($('#camt')||{}).value;calm();const r=cb();return r};A.csellx=()=>{calm();return csx()}}
 
+/* ===== v3.2: harder economy ===== */
+TAXIS.forEach(t=>t[2]=nice(t[2]*.4));PLANES.forEach(t=>t[2]=nice(t[2]*.5));
+PROPS.forEach(p=>p.rent=nice(p.rent*.6));STOCKS.forEach(s=>s.y=s.y/2);
+/* ===== blackjack: 3D table with dealer Sharlene ===== */
+const SHARLENE=`<svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true"><defs><radialGradient id="shSk" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f3c9a8"/><stop offset="1" stop-color="#d9a07a"/></radialGradient><linearGradient id="shHr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a3420"/><stop offset="1" stop-color="#2e1a10"/></linearGradient></defs>
+<path d="M30 58c-6 20-4 44 8 54h44c12-10 14-34 8-54z" fill="url(#shHr)"/><path d="M22 120c2-22 18-32 38-32s36 10 38 32z" fill="#f4f4f2"/><path d="M22 120c2-22 18-32 38-32l-12 32z" fill="#151a21"/><path d="M98 120c-2-22-18-32-38-32l12 32z" fill="#151a21"/>
+<path d="M53 92l7 6 7-6-3 7 3 6-7-4-7 4 3-6z" fill="#c0263b"/><rect x="53" y="74" width="14" height="16" rx="6" fill="#d9a07a"/><ellipse cx="60" cy="54" rx="21" ry="25" fill="url(#shSk)"/>
+<path d="M38 52c0-20 10-30 22-30s24 8 23 30c-6-10-14-15-25-15-9 0-15 6-20 15z" fill="url(#shHr)"/><ellipse cx="52" cy="56" rx="2.6" ry="3" fill="#2a1a12"/><ellipse cx="68" cy="56" rx="2.6" ry="3" fill="#2a1a12"/>
+<path d="M47 49q5-3 10 0M63 49q5-3 10 0" stroke="#3a2416" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M60 58v7" stroke="#c48a68" stroke-width="1.6" fill="none"/><path d="M53 70q7 5 14 0" stroke="#b3424e" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="47" cy="64" r="4" fill="#f08a8a" opacity=".35"/><circle cx="73" cy="64" r="4" fill="#f08a8a" opacity=".35"/><circle cx="38.5" cy="60" r="2" fill="#f0b90b"/><circle cx="81.5" cy="60" r="2" fill="#f0b90b"/></svg>`;
+const chipStack=bet=>{const n=Math.min(8,Math.max(1,Math.round(Math.log10(Math.max(10,bet)))));return `<div class="chips3">${Array.from({length:n},(_,k)=>`<i style="background:${['#c0263b','#2f63c8','#0d6b47','#1f2a36','#e9b92f','#6b2d5c'][k%6]};transform:translateY(${-k*4}px)"></i>`).join('')}</div>`};
+function vBJ(){const B=G.bj,play=B&&B.stage==='play';let ps=0,ds=0;if(B){ps=B.ps;ds=B.ds;B.ps=B.p.length;B.ds=B.dl.length}
+  return `<div class="bj3"><div class="bjdealer">${SHARLENE}<div><b>Sharlene</b><small>Your dealer</small></div><div class="tray">${Array.from({length:10},(_,k)=>`<i style="background:${['#c0263b','#2f63c8','#0d6b47','#e9b92f','#1f2a36'][k%5]}"></i>`).join('')}</div></div>
+  <div class="bjtable"><div class="bjfelt">
+    <div class="bjarc">BLACKJACK PAYS 6 TO 5</div><div class="bjarc2">Sharlene must hit soft 17</div>
+    <p class="tlabel">Sharlene${B&&!play?' · '+bjVal(B.dl):''}</p><div class="hand">${B?handRow(B.dl,ds,play?1:-1):''}</div>
+    <div class="bjspot">${B?chipStack(B.bet):'<span>BET</span>'}</div>
+    <p class="tlabel">You${B?' · '+bjVal(B.p)+' · bet '+fmt(B.bet):''}</p><div class="hand">${B?handRow(B.p,ps):''}</div>
+    ${B&&B.stage==='done'?`<p class="tmsg big ${B.pay>B.bet?'gw':B.pay===B.bet?'':'gl'}">${B.msg}${B.pay?' · '+fmt(B.pay):''}</p>`:''}
+  </div></div></div>
+  <div class="gbtns">${play?`<button class="btn" data-act="bjhit">Hit</button><button class="btn ghost" data-act="bjstand">Stand</button><button class="btn ghost" data-act="bjdouble" ${B.p.length!==2||S.cash<B.bet?'disabled':''}>Double</button>`:`<button class="btn" data-act="bjdeal">${B?'Deal again':'Deal'}</button>`}</div>`}
+
 /* ---------- loop ---------- */
 {const now=Date.now();
  let offG=0;if(S.nextPay<now){const n=Math.min(Math.floor((now-S.nextPay)/1000)+1,3600),g=income()/60*n*offRate();earn(g);offG+=n>2?g:0;S.nextPay=now+1000}
@@ -2368,7 +2403,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796009658';
+(function(){const BUILD='1796010905';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
