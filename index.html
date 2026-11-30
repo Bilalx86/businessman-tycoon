@@ -121,6 +121,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr.me td{font-weigh
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:500;font-size:14px;z-index:20;max-width:90vw;opacity:0;transition:opacity .25s;pointer-events:none}
 #toast.show{opacity:1}
 .foot{text-align:center;padding:6px 0 10px}
+.hqgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.hqt{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 8px;text-align:left;min-height:64px;display:grid;align-content:start;gap:2px;position:relative}
+.hqt b{font-size:13.5px}.hqt small{font-size:11.5px;color:var(--mute);line-height:1.25}
+.hqt.hot{border-color:var(--brand)}.hqt.hot::after{content:'';position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.evbanner{width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--brand);background:light-dark(#fff8e1,#2b2510);text-align:left}
+.evbanner span{color:var(--brand);font-weight:600;font-size:13px}
+.fxline{display:flex;gap:10px;align-items:center;padding:10px 14px}.fxline b{font-size:13.5px}
+.dstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.dstrip span{background:var(--soft);border-radius:9px;padding:8px 0;font:600 12px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.dstrip .got{background:light-dark(#e2f3ea,#173426);color:var(--up)}.dstrip .now{background:var(--brand);color:var(--brandInk)}
+.evfx{font:600 17px "IBM Plex Sans",sans-serif;color:var(--brand);margin:6px 0 14px}
+.evch{display:grid;gap:8px}.evch .btn{width:100%;min-height:52px;line-height:1.25}.evch small{display:block;font-weight:500;font-size:12px;opacity:.8}
+.newsh{text-align:center;margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:380px){.stk-row{grid-template-columns:48px minmax(0,1fr) 76px}.stk-row svg{display:none}}
 
@@ -404,11 +416,11 @@ const fleetInc=b=>S[b].own?S[b].cars.reduce((a,t,i)=>a+(t>=0?FLEET[b].types[t][2
 const linesInc=b=>S[b].own?S[b].lv.reduce((a,l,i)=>a+aTot(b,i,l),0):0;
 const AD_MS=15000,BOOST_TPS=10,BOOST_MS=60000;const boostLeft=()=>Math.max(0,(S.boostUntil||0)-Date.now());
 const autoTps=()=>(S.auto?AUTO[S.auto-1][1]:0)+(S.iap&&S.iap.ac25?25:0)+(boostLeft()?BOOST_TPS:0);const autoRate=()=>autoTps()*TAPV[S.tapLvl]*60;
-const incMult=()=>(S.iap&&S.iap.x2?2:1)*(S.iap&&S.iap.x3?3:1)*(S.iap&&S.iap.vip?2:1);
-const income=()=>Object.values(inc).reduce((a,f)=>a+f(),0)*incMult();
+const incMult=()=>(S.iap&&S.iap.x2?2:1)*(S.iap&&S.iap.x3?3:1)*(S.iap&&S.iap.vip?2:1)*legacyMult()*collMult();
+const income=()=>Object.entries(inc).reduce((a,[k,f])=>a+f()*bizMul(k),0)*incMult();
 const assets=()=>{let v=0;
   ['taxi','air'].forEach(b=>{const F=FLEET[b],T=S[b];if(!T.own)return;v+=BIZ[b];T.cars.forEach(t=>{if(t>=0)v+=F.types[t][1]});F.extra.slice(0,T.cars.length-F.base).forEach(c=>v+=c)});
-  ['market','oil','def','casino'].forEach(b=>{if(!S[b].own)return;v+=BIZ[b];S[b].lv.forEach((l,i)=>v+=LINES[b].lines[i][1]*(AG**l-1)/(AG-1))});
+  ['market','oil','def','casino','tech','bank','fc','space'].forEach(b=>{if(!S[b]||!S[b].own)return;v+=BIZ[b];S[b].lv.forEach((l,i)=>v+=LINES[b].lines[i][1]*(AG**l-1)/(AG-1))});
   if(S.tob.own){v+=BIZ.tob;for(let k=0;k<S.tob.n;k++)v+=tobCost(k);TOBP.forEach((p,k)=>{if(S.tob.p[k])v+=p.cost})}
   if(S.team.own){v+=BIZ.team;S.team.roster.forEach(p=>v+=p.cost)}
   S.props.forEach((o,i)=>{if(o){v+=PROPS[i].price;for(let u=0;u<S.pu[i];u++)v+=puCost(i,u)}});
@@ -489,13 +501,14 @@ function vHome(){
   return `<section class="tapzone" id="tapzone"><button class="coin" data-act="tap" aria-label="Tap to earn money"><span>$</span></button><p class="tapv">Each tap earns <b>${fmt(TAPV[lv])}</b>${S.auto?` · ${AUTO[S.auto-1][0]} taps ${autoTps()}×/sec`:''}</p></section>
   <div class="card row" id="upTap">${lv<TAPC.length?`<div class="grow"><h3>Sharpen your pitch</h3><p class="sub">Tap value ${fmt(TAPV[lv])} → ${fmt(TAPV[lv+1])} · hold to keep buying</p></div><button class="btn" data-act="upTap" ${S.cash<TAPC[lv]?'disabled':''}>${fmt(TAPC[lv])}</button>`:`<div class="grow"><h3>Master closer</h3><p class="sub">Tap value is maxed at ${fmt(TAPV[lv])}</p></div>`}</div>
   <div class="card row"><div class="mono" style="background:var(--gold);color:#5a3b00">AD</div><div class="grow"><h3>Free boost</h3><p class="sub" id="boostTxt">${boostText()}</p></div><button class="btn" data-act="watchAd">Watch ad</button></div>
+  <div id="homeHQ">${vHomeHQ()}</div>
   <div id="homeStats">${vHomeStats()}</div>
   <div class="foot"><button class="btn ghost" data-act="askReset">Reset game</button></div>`;
 }
 function vHomeStats(){
   const rl=richList(),rank=rl.findIndex(x=>x.me)+1,ab=rank>1?rl[rank-2]:null;
   const rich=`<div class="card row" style="margin-bottom:12px"><div class="av" style="width:52px;height:52px;border-radius:16px">${avatarSvg(52,1)}</div><div class="grow"><h3>#${rank} on the rich list</h3><p class="sub">${ab?fmt(ab.w-netWorth())+' to pass '+esc(ab.n):'Richest person alive'}</p></div><button class="btn ghost" data-act="nav" data-v="you">View</button></div>`;
-  const src=[['Autoclicker',autoRate()],['Taxi fleet',inc.taxi()],['Tobacconists',inc.tob()],['Supermarket',inc.market()],['Oil rigs',inc.oil()],['Weapons',inc.def()],['Airline',inc.air()],['Casinos',inc.casino()],['Property rent',inc.prop()],['Stock dividends',inc.stocks()]];
+  const src=[['Autoclicker',autoRate()],['Taxi fleet',inc.taxi()],['Tobacconists',inc.tob()],['Supermarket',inc.market()],['Oil rigs',inc.oil()],['Weapons',inc.def()],['Airline',inc.air()],['Casinos',inc.casino()],['Nimbus Tech',inc.tech()],['Harbour Bank',inc.bank()],['Tycoon FC',inc.fc()],['Tycoon Space',inc.space()],['Property rent',inc.prop()],['Stock dividends',inc.stocks()]];
   const tot=src.reduce((a,s)=>a+s[1],0)||1;
   return rich+`<div class="card"><h3>Your empire</h3><p class="sub">Income lands in your account continuously.</p>
   <div class="row" style="margin:6px 0 4px"><span class="grow sub">Empire completion</span><b>${pctTxt(empirePct())}</b></div><div class="bar" style="margin-bottom:10px"><i style="width:${empirePct()*100}%"></i></div><div class="stats"><div class="stat"><small>Per minute</small><b>${fmt(income()+autoRate())}</b></div><div class="stat"><small>Net worth</small><b>${fmt(netWorth())}</b></div><div class="stat"><small>Total earned</small><b>${fmt(S.earned)}</b></div></div>
@@ -524,7 +537,8 @@ const DESC={taxi:'Start a taxi company with 4 slots (6 more to buy). Fill each w
   air:'Launch an airline with 3 routes out of Sydney (7 more to buy). Fly anything from a turboprop to a supersonic jet.'};
 const BIZNAME={taxi:'City Cabs',tob:'Corner Leaf Tobacconists',market:'FreshCo Supermarket',team:'Sydney Tycoons',oil:'Deepwell Oil',def:'Ironclad Defence',air:'Tycoon Airways',casino:'Tycoon Casinos'};
 const lockCard=b=>`<div class="card lock">${ART[b]}<h3>${BIZNAME[b]}</h3><p>${DESC[b]}</p><button class="btn" data-act="buyBiz" data-b="${b}" ${S.cash<BIZ[b]?'disabled':''}>Buy for ${fmt(BIZ[b])}</button></div>`;
-const bizPct=b=>{const T=S[b];if(!T||!T.own)return 0;
+const bizPct=b=>{const T=S[b];if(!T||!T.own)return 0;const x=bizPct0(b);return b==='team'?x:x*.8+(S.exp&&S.exp[b]||0)/5*.1+(S.mgr&&S.mgr[b]||0)/3*.1};
+const bizPct0=b=>{const T=S[b];
   if(FLEET[b]){const F=FLEET[b];return Math.min(1,T.cars.reduce((a,t)=>a+(t+1),0)/((F.base+F.extra.length)*F.types.length))}
   if(LINES[b])return T.lv.reduce((a,l)=>a+l,0)/(T.lv.length*AMAX);
   if(b==='tob')return (T.n+T.p.filter(Boolean).length)/(TOBMAX+TOBP.length);
@@ -537,9 +551,9 @@ function doneCard(b){const own=S[b].own,x=bizPct(b),e=empirePct();
   return `<div class="card done"><div class="row"><div class="grow"><small class="sub">${BIZNAME[b]}</small><div class="big" style="font-size:26px">${own?pctTxt(x):'Not owned'}<span class="sub" style="font-size:13px;font-weight:500"> ${own?'complete':''}</span></div></div><div style="text-align:right"><small class="sub">Whole empire</small><div class="big" style="font-size:20px">${pctTxt(e)}</div></div></div>
   <div class="bar" style="margin-top:8px"><i style="width:${x*100}%;${x>=1?'background:var(--gold)':''}"></i></div></div>`}
 function vBiz(){
-  const tabs=[['taxi','Taxi'],['tob','Tobacconist'],['market','Supermarket'],['team','Super Bowl'],['oil','Oil rigs'],['def','Weapons'],['air','Airline'],['casino','Casinos']];
+  const tabs=[['taxi','Taxi'],['tob','Tobacconist'],['market','Supermarket'],['team','Super Bowl'],['oil','Oil rigs'],['def','Weapons'],['air','Airline'],['casino','Casinos'],['tech','Tech'],['bank','Bank'],['fc','Football'],['space','Space']];
   return `<div class="tabs scroll">${tabs.map(([k,n])=>`<button class="${ui.biz===k?'on':''}" data-act="biz" data-v="${k}">${n}${S[k].own?' <small>'+pctTxt(bizPct(k))+'</small>':' <small>'+fmt(BIZ[k])+'</small>'}</button>`).join('')}</div>`+doneCard(ui.biz)+
-    ({taxi:()=>vFleet('taxi'),air:()=>vFleet('air'),tob:vTob,market:()=>vLines('market'),oil:()=>vLines('oil'),def:()=>vLines('def'),casino:()=>vLines('casino'),team:vTeam})[ui.biz]();
+    ({taxi:()=>vFleet('taxi'),air:()=>vFleet('air'),tob:vTob,market:()=>vLines('market'),oil:()=>vLines('oil'),def:()=>vLines('def'),casino:()=>vLines('casino'),tech:()=>vLines('tech'),bank:()=>vLines('bank'),fc:()=>vLines('fc'),space:()=>vLines('space'),team:vTeam})[ui.biz]()+growthCard(ui.biz);
 }
 function vFleet(b){
   const F=FLEET[b],T=S[b];
@@ -1524,13 +1538,13 @@ async function pwCheck(){const f=$('#pwIn'),m=$('#pwMsg');if(!f)return;const hsh
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pwIn')pwCheck();if(e.key==='Enter'&&e.target.id==='empIn')startEmpire()});
 /* ---------- start screen ---------- */
 function showStart(){if(S.empire)return;const el=document.createElement('div');el.id='start';el.innerHTML=`<div class="st-card"><div class="st-coin"><span>$</span></div><h1>Businessman Tycoon</h1><p>Build an empire from a single coin: taxis, oil rigs, airlines, casinos and a seat on the billionaires list.</p><label for="empIn">Name your business empire</label><input id="empIn" class="inp" maxlength="28" placeholder="e.g. Bilal Holdings" autocomplete="off"><button class="btn" id="empGo" data-act="empgo">Start my empire</button><small>Your progress saves on this device.</small></div>`;document.body.appendChild(el);setTimeout(()=>{const i=$('#empIn');if(i)i.focus()},300)}
-function startEmpire(){const i=$('#empIn');const n=(i&&i.value.trim())||'';if(!n){if(i){i.focus();i.classList.add('shake');setTimeout(()=>i.classList.remove('shake'),500)}return}S.empire=n.slice(0,28);save();const el=$('#start');if(el){el.classList.add('bye');setTimeout(()=>el.remove(),450)}render();toast('Welcome to '+S.empire+'. Tap the coin to earn your first dollar.')}
+function startEmpire(){const i=$('#empIn');const n=(i&&i.value.trim())||'';if(!n){if(i){i.focus();i.classList.add('shake');setTimeout(()=>i.classList.remove('shake'),500)}return}S.empire=n.slice(0,28);S.seenVer=VER;S.daily={last:dayStr(),streak:1,best:1};save();const el=$('#start');if(el){el.classList.add('bye');setTimeout(()=>el.remove(),450)}render();toast('Welcome to '+S.empire+'. Tap the coin to earn your first dollar.')}
 
 /* ---------- render ---------- */
 const $=s=>document.querySelector(s);
 function render(){
   const tb=$('.tabs');if(tb)ui.tx[ui.view]=tb.scrollLeft;
-  $('#main').innerHTML=({home:vHome,biz:vBiz,prop:vProp,markets:vMarkets,cards:vCards,shop:vShop,you:vYou,play:vPlay})[ui.view]();
+  $('#main').innerHTML=({hq:vHQ,home:vHome,biz:vBiz,prop:vProp,markets:vMarkets,cards:vCards,shop:vShop,you:vYou,play:vPlay})[ui.view]();
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.view));
   const nt=$('.tabs');if(nt)nt.scrollLeft=ui.tx[ui.view]||0;
   $('#hdrAv').innerHTML=avatarSvg(26,1);const bt=document.querySelector('.brand');if(bt)bt.children[1].textContent=(S.empire||'Businessman Tycoon')+(S.iap&&S.iap.vip?' · VIP':'');
@@ -1540,6 +1554,7 @@ function render(){
 function renderSheet(){
   const el=$('#sheet');if(!ui.sheet){el.hidden=true;el.dataset.k='';return}
   el.hidden=false;
+  if(sheetV2(el))return;
   if(ui.sheet.t==='pw'){if(el.dataset.k==='pw'+ui.sheet.id)return;el.dataset.k='pw'+ui.sheet.id;$('#sheetBody').innerHTML=`<div style="text-align:center"><div class="lockic"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="var(--brand)" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Owner password</h3><p class="sub" style="margin:6px 0 12px">Purchases in this test version are locked. Enter the owner password to continue.</p><input id="pwIn" class="inp" type="password" autocomplete="current-password" placeholder="Password" aria-label="Owner password"><p id="pwMsg" class="sub" style="color:var(--red);min-height:18px;margin:6px 0"></p><div class="ripbar"><button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="pwgo">Unlock</button></div></div>`;return}
   if(ui.sheet.t==='tcard'){const K=ensureTC(),i=ui.sheet.i,key='c'+i+'|'+K.p[i]+'|'+ownedN(i)+'|'+(S.cash>=K.p[i]);if(el.dataset.k===key)return;el.dataset.k=key;$('#sheetBody').innerHTML=sheetTC(i);return}
   if(ui.sheet.t==='rip'){const key='r'+ui.sheet.stage+ui.sheet.idx+'|'+ui.sheet.cards.length+'|'+sealedOf(ui.sheet.set)+'|'+(ui.sheet.many||0);if(el.dataset.k===key)return;el.dataset.k=key;$('#sheetBody').innerHTML=sheetRip();return}
@@ -1673,6 +1688,184 @@ window.addEventListener('blur',stopHold);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.btn'))e.preventDefault()});
 document.addEventListener('click',e=>{if(eatClick){eatClick=false;return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const r=A[b.dataset.act]?.(b.dataset,e);if(r!=='nosave')save()});
 
+/* ================= v2: late-game businesses, managers, expansions, missions, daily, events, rival, collections, prestige ================= */
+const NEWB={tech:{name:'Nimbus Tech',biz:1e12,unit:'division',lines:['Mobile apps','Cloud platform','Smart devices','Social network','Search engine','AI lab','Chip foundry','Quantum computing'],c:['#3b6fd8','#5b8bd0','#2fa3c4','#6b5bb8','#4c9a2a','#c4508e','#8a6a3b','#1f2a36'],desc:'Launch a tech giant with 8 divisions, from mobile apps to quantum computing. Each upgrades to level 50.'},
+  bank:{name:'Harbour Bank',biz:25e12,unit:'division',lines:['Savings accounts','Home loans','Credit cards','Business banking','Wealth management','Insurance','Investment banking','Global payments'],c:['#0d6b47','#2f7d5b','#c8921a','#1f2a36','#6b2d5c','#3aa6b9','#a33a4f','#e9b92f'],desc:'Open a bank and grow it from savings accounts to a global payments network.'},
+  fc:{name:'Tycoon FC',biz:500e12,unit:'department',lines:['Youth academy','Training ground','Star striker','Merch store','New stadium','TV rights','Champions league run','Global tour'],c:['#c0263b','#d06a2b','#e9b92f','#3b6fd8','#4a5563','#6b5bb8','#0d6b47','#c4508e'],desc:'Buy a world football club. Build the academy, sign stars and sell the TV rights.'},
+  space:{name:'Tycoon Space',biz:10e15,unit:'program',lines:['Launch pad','Satellites','Reusable rockets','Space station','Moon base','Asteroid mining','Mars colony','Space tourism'],c:['#1f2a36','#3b6fd8','#d9472b','#5b8bd0','#8a8f96','#8a6a3b','#c0263b','#6b5bb8'],desc:'The final frontier. Rockets, a Moon base, asteroid mining and a colony on Mars.'}};
+Object.entries(NEWB).forEach(([k,d])=>{BIZ[k]=d.biz;BIZNAME[k]=d.name;DESC[k]=d.desc;
+  LINES[k]={title:d.name,unit:d.unit,lines:d.lines.map((n,i)=>[n,nice(d.biz*2.6**i),d.c[i]])};inc[k]=()=>linesInc(k)});
+ART.tech='<svg viewBox="0 0 120 80" width="110"><rect x="18" y="10" width="84" height="52" rx="6" fill="#1f2a36"/><rect x="24" y="16" width="72" height="40" rx="3" fill="#3b6fd8"/><path d="M36 44l10-12 8 8 12-16 14 20" fill="none" stroke="#7ad0ff" stroke-width="3" stroke-linejoin="round"/><rect x="48" y="62" width="24" height="8" fill="#4a5563"/><rect x="36" y="70" width="48" height="4" rx="2" fill="#4a5563"/></svg>';
+ART.bank='<svg viewBox="0 0 120 80" width="110"><path d="M12 28L60 6l48 22z" fill="#c8921a"/><rect x="16" y="28" width="88" height="6" fill="#e9b92f"/>'+[24,42,60,78,96].map(x=>`<rect x="${x-5}" y="36" width="10" height="30" fill="#e9eef2"/>`).join('')+'<rect x="12" y="66" width="96" height="8" fill="#c8921a"/><text x="60" y="24" font-size="11" font-weight="800" text-anchor="middle" fill="#5a3b00" font-family="sans-serif">$</text></svg>';
+ART.fc='<svg viewBox="0 0 120 80" width="110"><ellipse cx="60" cy="44" rx="52" ry="30" fill="#2f7d5b"/><ellipse cx="60" cy="44" rx="40" ry="20" fill="none" stroke="#fff" stroke-width="2"/><path d="M60 24v40" stroke="#fff" stroke-width="2"/><circle cx="60" cy="44" r="10" fill="#fff"/><path d="M60 37l5 4-2 6h-6l-2-6z" fill="#1f2a36"/></svg>';
+ART.space='<svg viewBox="0 0 120 90" width="110"><circle cx="92" cy="20" r="10" fill="#e9eef2"/><circle cx="20" cy="14" r="1.5" fill="#fff"/><circle cx="40" cy="30" r="1" fill="#fff"/><circle cx="104" cy="56" r="1.2" fill="#fff"/><path d="M60 8c10 10 14 26 12 44H48c-2-18 2-34 12-44z" fill="#e9eef2"/><circle cx="60" cy="30" r="6" fill="#3b6fd8"/><path d="M48 44l-10 14h12zM72 44l10 14H70z" fill="#d9472b"/><path d="M52 52c2 12 6 20 8 26 2-6 6-14 8-26z" fill="#f2c230"/></svg>';
+BIZK.push('tech','bank','fc','space');
+const INCB=['taxi','tob','market','oil','def','air','casino','tech','bank','fc','space'];
+/* expansions: 5 per business, +25% each */
+const EXPN={taxi:['Ride-share app','Airport contract','Electric fleet','Limousine service','Self-driving pilot'],tob:['Online store','Loyalty card','Cigar lounge','Wholesale arm','Duty-free kiosks'],
+  market:['Home delivery','Own-brand range','Petrol stations','Liquor stores','Nationwide chain'],oil:['Refinery','Pipeline network','Tanker fleet','Service stations','Offshore wind arm'],
+  def:['R&D lab','Drone division','Satellite systems','Cyber security','Space defence'],air:['Asia routes','Europe routes','Americas routes','First-class lounges','Cargo division'],
+  casino:['Poker room','Sports book','High-roller suite','Nightclub','Hotel tower'],tech:['App store','Data centres','Self-driving cars','Robotics','Brain chips'],
+  bank:['Mobile banking','Crypto desk','Private bank','Hedge fund','Central bank contract'],fc:['Second club','Esports team','Fan app','Stadium naming rights','World club cup'],
+  space:['Spaceport','Orbital hotel','Lunar mining','Deep space probes','Warp research']};
+const EXPC=[10,100,1e3,1e4,1e5];const expCost=(b,k)=>nice(BIZ[b]*EXPC[k]);
+/* managers: 3 ranks */
+const MGRR=[['Manager',1.5],['Director',2],['CEO',3]],MGRC=[50,5e3,5e5];const mgrCost=(b,l)=>nice(BIZ[b]*MGRC[l]);
+const MGRN={taxi:'Rita Okafor',tob:'Sam Patel',market:'Grace Liu',oil:'Hank Morrow',def:'Col. Dana Reyes',air:'Elena Vasquez',casino:'Frankie Moretti',tech:'Priya Raman',bank:'James Whitlock',fc:'Marco Bellini',space:'Dr. Yuki Sato'};
+const g2=()=>{if(!S.exp)S.exp={};if(!S.mgr)S.mgr={};if(!S.ach)S.ach={};if(!S.fx)S.fx=[];if(!S.daily)S.daily={last:'',streak:0,best:0};if(!S.rv)S.rv={lvl:0,w:0,t:Date.now()};if(S.legacy==null)S.legacy=0;if(S.pres==null)S.pres=0;
+  Object.keys(NEWB).forEach(k=>{if(!S[k])S[k]={own:false,lv:Array(8).fill(0)}})};
+g2();
+const fxMul=k=>S.fx.reduce((a,f)=>a*(f.until>Date.now()&&(f.k==='all'||f.k===k)?f.m:1),1);
+function bizMul(k){return (S.mgr[k]?MGRR[S.mgr[k]-1][1]:1)*(1+.25*(S.exp[k]||0))*fxMul(k)}
+const legacyMult=()=>1+.05*(S.legacy||0);
+/* ---------- collections ---------- */
+const tcOwn=()=>(S.tc&&S.tc.own)||{};
+const COLL=[['Car collector','Own every car',()=>[LIFE.cars.filter((_,i)=>S.own['cars'+i]).length,LIFE.cars.length],.05],
+  ['Jet set','Own every private jet',()=>[LIFE.jets.filter((_,i)=>S.own['jets'+i]).length,LIFE.jets.length],.05],
+  ['Dream homes','Own every home',()=>[LIFE.homes.filter((_,i)=>S.own['homes'+i]).length,LIFE.homes.length],.05],
+  ['Fashion icon','Own 40 clothing items',()=>[WEAR.filter(w=>S.own[w.id]).length,40],.05],
+  ['Landlord','Own all 60 properties',()=>[S.props.filter(Boolean).length,60],.1],
+  ['Blue chip','Shares in all 30 companies',()=>[S.st.own.filter(x=>x>0).length,30],.05],
+  ['Crypto whale','Hold every coin',()=>[S.cr.own.filter(x=>x>0).length,COINS.length],.05],
+  ...SETS.map(s=>['Craydons: '+s.name,'Every card in the set',()=>{const o=tcOwn(),a=setCards(s.id);return[a.filter(c=>o[c.i]).length,a.length]},.05]),
+  ['Craydons Classics','All 30 Classic cards',()=>{const o=tcOwn(),a=setCards(-1);return[a.filter(c=>o[c.i]).length,a.length]},.1]];
+const collMult=()=>1+COLL.reduce((a,c)=>{const[v,t]=c[2]();return a+(v>=t?c[3]:0)},0);
+/* ---------- missions ---------- */
+const rankNow=()=>richList().findIndex(x=>x.me)+1;
+const MIS=[['tap1','Tap 100 times',()=>[S.taps,100],1e3],['auto','Buy an autoclicker',()=>[S.auto,1],5e3],['tap2','Tap 5,000 times',()=>[S.taps,5e3],1e5],['tap3','Tap 50,000 times',()=>[S.taps,5e4],1e8],
+  ['earn1','Earn $1M in total',()=>[S.earned,1e6],5e4],['earn2','Earn $1B in total',()=>[S.earned,1e9],5e7],['earn3','Earn $1T in total',()=>[S.earned,1e12],5e10],['earn4','Earn $1Qa in total',()=>[S.earned,1e15],5e13],
+  ...BIZK.flatMap(b=>[['own_'+b,'Open '+BIZNAME[b],()=>[S[b].own?1:0,1],nice(BIZ[b]*.5)],['half_'+b,'Get '+BIZNAME[b]+' to 50%',()=>[bizPct(b),.5],nice(BIZ[b]*5)],['max_'+b,'Max out '+BIZNAME[b],()=>[bizPct(b),1],nice(BIZ[b]*50)]]),
+  ['prop1','Own 10 properties',()=>[S.props.filter(Boolean).length,10],1e6],['prop2','Fully upgrade 20 properties',()=>[S.pu.filter(u=>u>=4).length,20],1e9],['prop3','Own all 60 properties',()=>[S.props.filter(Boolean).length,60],1e11],
+  ['stk','Own shares in 10 companies',()=>[S.st.own.filter(x=>x>0).length,10],5e5],['cry','Hold 3 different coins',()=>[S.cr.own.filter(x=>x>0).length,3],1e5],
+  ['sb1','Win a Super Bowl tournament',()=>[S.team.titles,1],5e6],['sb2','Win 10 tournaments',()=>[S.team.titles,10],1e8],
+  ['card1','Collect 50 different cards',()=>[Object.keys(tcOwn()).length,50],5e7],['card2','Collect 300 different cards',()=>[Object.keys(tcOwn()).length,300],5e9],
+  ['rich1','Reach the top 25 rich list',()=>[rankNow()<=25?1:0,1],1e8],['rich2','Reach the top 10',()=>[rankNow()<=10?1:0,1],1e10],['rich3','Become the richest person alive',()=>[rankNow()===1?1:0,1],1e12],
+  ['gamb','Play 50 casino games',()=>[(S.gs&&S.gs.played)||0,50],1e5],['mgr','Hire 5 managers',()=>[Object.keys(S.mgr).length,5],1e8],['exp','Buy 10 expansions',()=>[Object.values(S.exp).reduce((a,b)=>a+b,0),10],1e8],
+  ['rv1','Beat your first rival',()=>[S.rv.lvl,1],1e6],['rv2','Beat 5 rivals',()=>[S.rv.lvl,5],1e10],['coll','Complete a collection',()=>[COLL.filter(c=>{const[v,t]=c[2]();return v>=t}).length,1],1e9],
+  ['daily7','Log in 7 days in a row',()=>[S.daily.best,7],1e7],['pres1','Sell your empire',()=>[S.pres,1],1e12]];
+const misRew=m=>Math.max(m[3],Math.round((income()+autoRate())*3));
+const misState=m=>{if(S.ach[m[0]])return 'done';const[v,t]=m[2]();return v>=t?'ready':'open'};
+const misReady=()=>MIS.filter(m=>misState(m)==='ready').length;
+/* ---------- daily ---------- */
+const dayStr=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const dailyReady=()=>S.empire&&S.daily.last!==dayStr();
+const dailyNextStreak=()=>{const y=new Date();y.setDate(y.getDate()-1);return S.daily.last===dayStr(y)?S.daily.streak+1:1};
+const dailyRew=n=>Math.max(5000*n,(income()+autoRate())*3*Math.min(n,7))*(n%7===0?2:1);
+/* ---------- rival ---------- */
+const RIVALS=['Victor Kane','Ivana Cross','Damon Wolfe','Lucia Marchetti','Raj Malhotra','Chen Bao','Natasha Volkov','Sterling Group','Omar Haddad','The Blackwood Trust'];
+const rvName=()=>RIVALS[S.rv.lvl%RIVALS.length]+(S.rv.lvl>=RIVALS.length?' II':'');
+function rvSpawn(){S.rv.w=Math.max(5e4,netWorth()*(1.6+.4*Math.min(S.rv.lvl,10)));S.rv.t=Date.now()}
+function rvTick(sec){if(!S.empire)return;if(!S.rv.w)rvSpawn();S.rv.w+=S.rv.w*.00004*sec+(income()+autoRate())/60*.6*sec;
+  if(netWorth()>S.rv.w){const r=Math.max(1e5,(income()+autoRate())*20)*(S.rv.lvl+1),n=rvName();earn(r);S.rv.lvl++;rvSpawn();toast('You beat '+n+'! +'+fmt(r)+'. A new rival appears: '+rvName());return true}}
+/* ---------- events ---------- */
+const EVS=[
+ {id:'celeb',need:'casino',t:'Celebrity night',d:'A movie star is gambling at your casinos and the crowds follow.',auto:{k:'casino',m:3,s:120,txt:'Casino income ×3 for 2 minutes'}},
+ {id:'heat',need:'market',t:'Heatwave',d:'Sydney hits 44°C and everyone is buying ice and drinks.',auto:{k:'market',m:2.5,s:150,txt:'Supermarket income ×2.5 for 2.5 minutes'}},
+ {id:'contract',need:'def',t:'Government contract',d:'Defence signs a rush order with Ironclad.',auto:{k:'def',m:3,s:120,txt:'Weapons income ×3 for 2 minutes'}},
+ {id:'fans',need:'team',t:'Merch frenzy',d:'Your team is trending and fans are buying jerseys.',cash:10,txt:'Instant cash: 10 minutes of income'},
+ {id:'viral',need:'',t:'Viral marketing',d:'An agency pitches a campaign that could blow up across every business.',cost:5,ch:{k:'all',m:2,s:180,txt:'Pay 5 min of income: ×2 on everything for 3 minutes'}},
+ {id:'strike',need:'taxi',t:'Taxi strike',d:'Your drivers want a bonus or they stop work.',cost:3,ch:{k:'taxi',m:1.5,s:180,txt:'Pay the bonus (3 min of income): taxis ×1.5 for 3 minutes'},bad:{k:'taxi',m:0,s:180,txt:'Refuse: taxis earn nothing for 3 minutes'}},
+ {id:'storm',need:'air',t:'Storm warning',d:'A cyclone is closing in on your main routes.',cost:3,ch:{k:'air',m:1,s:1,txt:'Reroute flights (3 min of income): no disruption'},bad:{k:'air',m:0,s:150,txt:'Ground the fleet: airline earns nothing for 2.5 minutes'}},
+ {id:'oilspike',need:'oil',t:'Supply shock',d:'A pipeline in the Gulf goes down and oil prices jump.',oil:1.35,txt:'Oil price +35% right now'},
+ {id:'audit',need:'',t:'Tax audit',d:'The tax office wants to look at your books.',audit:1},
+ {id:'rival',need:'',t:'Rival move',d:'',rival:1,bad:{k:'all',m:.8,s:120,txt:'Your rival undercuts you: −20% income for 2 minutes'}},
+ {id:'tip',need:'',t:'Hot stock',d:'A company you follow just announced record profits.',stock:1,txt:'One stock jumps 30% right now'}];
+const evOk=e=>!e.need||(S[e.need]&&S[e.need].own);
+function evFire(){const pool=EVS.filter(evOk);const e=pool[Math.floor(Math.random()*pool.length)];if(!e)return;S.evq={id:e.id,at:Date.now()};
+  if(!ui.sheet&&!$('#start')){ui.sheet={t:'event'};renderSheet()}else toast('New event: '+e.t+'. Open the Office to respond');refresh()}
+const evRate=()=>(income()+autoRate());
+function evApply(eff){if(eff.s>1)S.fx.push({k:eff.k,m:eff.m,until:Date.now()+eff.s*1000,txt:eff.txt})}
+const fxLive=()=>S.fx.filter(f=>f.until>Date.now());
+/* ---------- prestige ---------- */
+const presNeed=()=>1e12*(S.pres+1)**2;
+const presGain=()=>Math.floor(10*Math.sqrt(netWorth()/1e12));
+function doPrestige(){if(netWorth()<presNeed())return;const g=presGain();
+  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me:S.me,own:S.own,tc:S.tc,ach:S.ach,daily:S.daily,gs:S.gs,legacy:(S.legacy||0)+g,pres:S.pres+1,seenVer:S.seenVer,bet:S.bet,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
+  S=Object.assign(fresh(),keep);g2();ui.sheet=null;ui.view='home';save();render();toast('Empire sold. +'+g+' legacy stars: income now ×'+legacyMult().toFixed(2))}
+/* ---------- what's new ---------- */
+const VER=2;
+const NEWS=[['Sell your empire','Hit $1T net worth, sell up and start again with permanent legacy stars. Each star is +5% income forever.'],['Missions','Over 60 goals with cash rewards. Claim them in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them for a big prize, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
+function bootV2(){if(!S.empire){S.seenVer=VER;return}if((S.seenVer||0)<VER){ui.sheet={t:'news'};renderSheet()}else if(dailyReady()){ui.sheet={t:'daily'};renderSheet()}}
+/* ---------- sheets ---------- */
+function sheetV2(el){const s=ui.sheet;
+  if(s.t==='news'){if(el.dataset.k==='news')return 1;el.dataset.k='news';$('#sheetBody').innerHTML=`<div class="newsh"><span class="tag">Update</span><h3 style="margin-top:8px">What's new in ${esc(S.empire||'your empire')}</h3><p class="sub">A big update just landed. Here's everything new:</p></div><div class="list">${NEWS.map(([t,d],i)=>`<div class="li"><div class="mono" style="background:var(--brand);color:var(--brandInk)">${i+1}</div><div class="grow"><b>${t}</b><small>${d}</small></div></div>`).join('')}</div><button class="btn" style="width:100%;margin-top:10px" data-act="newsok">Let's go</button>`;return 1}
+  if(s.t==='daily'){const n=dailyNextStreak(),k='daily'+S.daily.last;if(el.dataset.k===k)return 1;el.dataset.k=k;$('#sheetBody').innerHTML=`<div style="text-align:center"><span class="tag">Daily reward</span><h3 style="margin:10px 0 4px">Day ${n} streak</h3><p class="sub">Come back every day. Day 7 pays double.</p>
+    <div class="dstrip">${[1,2,3,4,5,6,7].map(d=>{const cur=((n-1)%7)+1;return `<span class="${d<cur?'got':d===cur?'now':''}">${d===7?'×2':'D'+d}</span>`}).join('')}</div>
+    <div class="big" style="font-size:34px;margin:12px 0">${fmt(dailyRew(n))}</div><button class="btn" style="width:100%" data-act="dailygo">Claim</button></div>`;return 1}
+  if(s.t==='event'){const q=S.evq;if(!q){ui.sheet=null;el.hidden=true;return 1}const e=EVS.find(x=>x.id===q.id),k='ev'+q.at;if(el.dataset.k===k)return 1;el.dataset.k=k;
+    const r=evRate();let body='';
+    if(e.auto)body=`<p class="evfx">${e.auto.txt}</p><button class="btn" style="width:100%" data-act="evgo" data-v="ok">Nice</button>`;
+    else if(e.cash)body=`<p class="evfx">+${fmt(Math.max(1e4,r*e.cash))}</p><button class="btn" style="width:100%" data-act="evgo" data-v="ok">Collect</button>`;
+    else if(e.oil||e.stock)body=`<p class="evfx">${e.txt}</p><button class="btn" style="width:100%" data-act="evgo" data-v="ok">OK</button>`;
+    else if(e.audit)body=`<div class="evch"><button class="btn" data-act="evgo" data-v="a">Pay 3% of cash<small>${fmt(S.cash*.03)}</small></button><button class="btn ghost" data-act="evgo" data-v="b">Fight it<small>50%: free · 50%: lose 10%</small></button></div>`;
+    else if(e.rival)body=`<p class="evfx">${e.bad.txt}</p><button class="btn" style="width:100%" data-act="evgo" data-v="ok">We'll get them back</button>`;
+    else body=`<div class="evch"><button class="btn" data-act="evgo" data-v="a" ${S.cash<r*e.cost?'disabled':''}>${e.ch.txt.replace(/\(.*?\)/,'('+fmt(Math.max(1e3,r*e.cost))+')')}</button><button class="btn ghost" data-act="evgo" data-v="b">${e.bad?e.bad.txt:'No thanks'}</button></div>`;
+    $('#sheetBody').innerHTML=`<div style="text-align:center"><span class="tag" style="background:var(--soft);color:var(--brand)">Event</span><h3 style="margin:10px 0 4px">${e.t}</h3><p class="sub" style="margin-bottom:10px">${e.rival?esc(rvName())+' is coming after your customers.':e.d}</p>${body}</div>`;return 1}
+  if(s.t==='pres'){if(el.dataset.k==='pres')return 1;el.dataset.k='pres';const g=presGain();$('#sheetBody').innerHTML=`<div style="text-align:center"><h3>Sell your empire?</h3><p class="sub" style="margin:8px 0">You'll get <b style="color:var(--brand)">${g} legacy stars</b> (+${g*5}% income forever). Cash, businesses, property, shares, crypto, managers and your team reset. Your clothes, cars, jets, homes, cards, missions and shop purchases stay.</p><div class="ripbar"><button class="btn ghost" data-act="close">Not yet</button><button class="btn" data-act="presgo">Sell for ${g} stars</button></div></div>`;return 1}
+  return 0}
+/* ---------- views ---------- */
+function growthCard(b){if(!S[b].own||b==='team')return '';const m=S.mgr[b]||0,e=S.exp[b]||0,E=EXPN[b];
+  return `<div class="card"><div class="row"><div class="mono" style="background:#6b5bb8">${MGRN[b].split(' ').map(w=>w[0]).join('').slice(0,2)}</div><div class="grow"><b>${m?MGRR[m-1][0]+': '+MGRN[b]:'No manager'}</b><small class="sub" style="display:block">${m?'×'+MGRR[m-1][1]+' income':'Hire one for ×1.5 income'}${m<3?' · next: '+MGRR[m][0]+' ×'+MGRR[m][1]:''}</small></div>${m<3?`<button class="btn" data-act="mgr" data-b="${b}" ${S.cash<mgrCost(b,m)?'disabled':''}>${fmt(mgrCost(b,m))}</button>`:'<span class="tag">Top rank</span>'}</div>
+  <h3 style="margin-top:14px">Expansions <small class="sub">${e}/5 · +${e*25}% income</small></h3><div class="list">${E.map((n,k)=>`<div class="li"><div class="rt ${k<e?'r4':'r1'}">${k+1}</div><div class="grow"><b>${n}</b><small>+25% ${BIZNAME[b]} income</small></div>${k<e?'<span class="tag">Built</span>':k===e?`<button class="btn" data-act="exp" data-b="${b}" ${S.cash<expCost(b,k)?'disabled':''}>${fmt(expCost(b,k))}</button>`:'<span class="sub">Locked</span>'}</div>`).join('')}</div></div>`}
+const hqTiles=()=>{if(S.empire&&!S.rv.w)rvSpawn();const mr=misReady(),fx=fxLive(),cm=collMult(),nm=Object.keys(S.mgr).length;
+  return [['mis','Missions',mr?mr+' to claim':MIS.filter(m=>S.ach[m[0]]).length+'/'+MIS.length+' done',mr],['daily','Daily reward',dailyReady()?'Ready to claim':'Streak '+S.daily.streak,dailyReady()],['rival','Rival',S.rv.w?(netWorth()/S.rv.w*100).toFixed(0)+'% of '+rvName().split(' ')[0]:'—',0],['mgr','Managers',nm+' hired',0],['coll','Collections','+'+Math.round((cm-1)*100)+'% income',0],['pres','Legacy',S.legacy+' stars · ×'+legacyMult().toFixed(2),netWorth()>=presNeed()]]};
+function vHomeHQ(){const fx=fxLive(),q=S.evq&&EVS.find(x=>x.id===S.evq.id);
+  return `${q?`<button class="card evbanner" data-act="evopen"><b>${q.t}</b><span>Tap to respond</span></button>`:''}${fx.map(f=>`<div class="card fxline"><span class="tag">Live</span><b class="grow">${f.txt}</b><span class="sub">${Math.ceil((f.until-Date.now())/1000)}s</span></div>`).join('')}
+  <div class="card"><div class="row"><h3 class="grow">Headquarters</h3><span class="sub">Empire ${pctTxt(empirePct())} complete</span></div><div class="hqgrid">${hqTiles().map(([k,n,s,hot])=>`<button class="hqt ${hot?'hot':''}" data-act="hq" data-v="${k}"><b>${n}</b><small>${s}</small></button>`).join('')}</div></div>`}
+function vHQ(){const t=ui.hq||'mis',tabs=[['mis','Missions'],['rival','Rival'],['mgr','Managers'],['coll','Collections'],['pres','Legacy']];
+  const head=`<div class="row" style="margin-bottom:10px"><button class="btn ghost" data-act="nav" data-v="home">‹ Office</button><h3 class="grow" style="text-align:right">Headquarters</h3></div><div class="tabs scroll">${tabs.map(([k,n])=>`<button class="${t===k?'on':''}" data-act="hq" data-v="${k}">${n}${k==='mis'&&misReady()?' <small>'+misReady()+'</small>':''}</button>`).join('')}</div>`;
+  let b='';
+  if(t==='mis'){const order={ready:0,open:1,done:2},list=MIS.map(m=>({m,s:misState(m)})).sort((a,c)=>order[a.s]-order[c.s]);
+    b=`<div class="card row"><div class="grow"><h3>Daily reward</h3><p class="sub">${dailyReady()?'Day '+dailyNextStreak()+' reward is waiting':'Claimed today · streak '+S.daily.streak+' (best '+S.daily.best+')'}</p></div>${dailyReady()?'<button class="btn" data-act="dailyopen">Open</button>':'<span class="tag">Done</span>'}</div>
+    <div class="card"><h3>Missions <small class="sub">${MIS.filter(m=>S.ach[m[0]]).length}/${MIS.length}</small></h3><div class="list">${list.map(({m,s})=>{const[v,tg]=m[2](),p=Math.min(1,v/tg);
+      return `<div class="li"><div class="grow"><b>${m[1]}</b><small class="money">Reward ${fmt(misRew(m))}</small>${s==='open'?`<div class="bar mini"><i style="width:${p*100}%"></i></div>`:''}</div>${s==='ready'?`<button class="btn" data-act="claim" data-id="${m[0]}">Claim</button>`:s==='done'?'<span class="tag">Done</span>':`<span class="sub">${Math.floor(p*100)}%</span>`}</div>`}).join('')}</div></div>`}
+  if(t==='rival'){if(!S.rv.w)rvSpawn();const me=netWorth(),w=S.rv.w||1,p=Math.min(1,me/w);
+    b=`<div class="card"><div class="row"><div class="mono" style="background:#c0263b">${rvName().split(' ').map(x=>x[0]).join('').slice(0,2)}</div><div class="grow"><h3>${esc(rvName())}</h3><p class="sub">Rival #${S.rv.lvl+1} · earns more the bigger you get</p></div></div>
+    <div class="stats"><div class="stat"><small>Their net worth</small><b>${fmt(w)}</b></div><div class="stat"><small>Yours</small><b>${fmt(me)}</b></div><div class="stat"><small>Prize</small><b>${fmt(Math.max(1e5,(income()+autoRate())*20)*(S.rv.lvl+1))}</b></div></div>
+    <div class="bar" style="margin-top:12px"><i style="width:${p*100}%"></i></div><p class="sub" style="margin-top:8px">Pass their net worth to win. Each new rival starts further ahead. ${S.rv.lvl} beaten so far.</p></div>`}
+  if(t==='mgr')b=`<div class="card"><h3>Managers</h3><p class="sub">Promote from Manager (×1.5) to Director (×2) to CEO (×3).</p><div class="list">${INCB.map(k=>{const m=S.mgr[k]||0;return `<div class="li"><div class="grow"><b>${BIZNAME[k]}</b><small>${!S[k].own?'Not owned yet':m?MGRR[m-1][0]+' '+MGRN[k]+' · ×'+MGRR[m-1][1]:'No manager'}</small></div>${!S[k].own?'':m<3?`<button class="btn" data-act="mgr" data-b="${k}" ${S.cash<mgrCost(k,m)?'disabled':''}>${MGRR[m][0]} ${fmt(mgrCost(k,m))}</button>`:'<span class="tag">CEO</span>'}</div>`}).join('')}</div></div>`;
+  if(t==='coll')b=`<div class="card"><h3>Collections <small class="sub">+${Math.round((collMult()-1)*100)}% income</small></h3><p class="sub">Each completed collection gives a permanent bonus to all income.</p><div class="list">${COLL.map(([n,d,f,bo])=>{const[v,tg]=f(),ok=v>=tg;return `<div class="li"><div class="grow"><b>${n}</b><small>${d} · +${bo*100}% income</small><div class="bar mini"><i style="width:${Math.min(1,v/tg)*100}%;${ok?'background:var(--gold)':''}"></i></div></div>${ok?'<span class="tag">Complete</span>':`<span class="sub">${v}/${tg}</span>`}</div>`}).join('')}</div></div>`;
+  if(t==='pres'){const nw=netWorth(),need=presNeed(),ok=nw>=need;
+    b=`<div class="card"><div class="row"><div class="grow"><h3>Legacy</h3><p class="sub">${S.pres} empires sold · ${S.legacy} stars</p></div><div style="text-align:right"><div class="big" style="font-size:30px">×${legacyMult().toFixed(2)}</div><small class="sub">income forever</small></div></div></div>
+    <div class="card"><h3>Sell your empire</h3><p class="sub" style="margin:6px 0 10px">Start again from scratch with legacy stars. Each star adds +5% to all income, forever. Your clothes, cars, jets, homes, cards, missions and shop purchases stay with you.</p>
+    <div class="stats"><div class="stat"><small>Needed</small><b>${fmt(need)}</b></div><div class="stat"><small>Your net worth</small><b>${fmt(nw)}</b></div><div class="stat"><small>Stars if sold</small><b>${ok?presGain():'—'}</b></div></div>
+    <div class="bar" style="margin:12px 0"><i style="width:${Math.min(1,nw/need)*100}%"></i></div><button class="btn" style="width:100%" data-act="presask" ${ok?'':'disabled'}>${ok?'Sell my empire':'Reach '+fmt(need)+' to sell'}</button></div>`}
+  return head+b}
+/* ---------- actions ---------- */
+Object.assign(A,{
+  hq:d=>{if(d.v==='daily'){if(dailyReady()){ui.sheet={t:'daily'};renderSheet()}else{ui.view='hq';ui.hq='mis';render()}return}ui.view='hq';ui.hq=d.v;ui.sheet=null;render();scrollTo(0,0)},
+  newsok:()=>{S.seenVer=VER;ui.sheet=dailyReady()?{t:'daily'}:null;renderSheet()},
+  dailyopen:()=>{ui.sheet={t:'daily'};renderSheet()},
+  dailygo:()=>{if(!dailyReady())return;const n=dailyNextStreak(),r=dailyRew(n);S.daily.streak=n;S.daily.best=Math.max(S.daily.best,n);S.daily.last=dayStr();earn(r);ui.sheet=null;toast('Day '+n+' reward: +'+fmt(r));render()},
+  claim:d=>{const m=MIS.find(x=>x[0]===d.id);if(!m||misState(m)!=='ready')return;const r=misRew(m);S.ach[m[0]]=1;earn(r);toast(m[1]+': +'+fmt(r));render()},
+  mgr:d=>{const b=d.b,m=S.mgr[b]||0;if(m>=3||!S[b].own)return;if(spend(mgrCost(b,m))){S.mgr[b]=m+1;toast(MGRN[b]+' is now '+MGRR[m][0]+' · ×'+MGRR[m][1]);render()}},
+  exp:d=>{const b=d.b,e=S.exp[b]||0;if(e>=5)return;if(spend(expCost(b,e))){S.exp[b]=e+1;toast(EXPN[b][e]+' built: +25% income');render()}},
+  evopen:()=>{ui.sheet={t:'event'};renderSheet()},
+  evgo:d=>{const q=S.evq;if(!q)return;const e=EVS.find(x=>x.id===q.id),r=evRate();let msg='';
+    if(e.auto){evApply(e.auto);msg=e.auto.txt}
+    else if(e.cash){const g=Math.max(1e4,r*e.cash);earn(g);msg='+'+fmt(g)}
+    else if(e.oil){S.oil.p=Math.min(200,S.oil.p*e.oil);S.oil.h.push(S.oil.p);msg='Oil now '+fmt(S.oil.p)+'/bbl'}
+    else if(e.stock){const i=Math.floor(Math.random()*STOCKS.length);S.st.p[i]*=1.3;S.st.h[i].push(S.st.p[i]);msg=STOCKS[i].n+' +30%'}
+    else if(e.audit){if(d.v==='a'){S.cash*=.97;msg='Audit settled'}else if(Math.random()<.5)msg='The audit found nothing. You pay nothing';else{S.cash*=.9;msg='The audit went badly: −10% cash'}}
+    else if(e.rival){evApply(e.bad);msg=e.bad.txt}
+    else if(d.v==='a'){if(!spend(Math.max(1e3,r*e.cost)))return;evApply(e.ch);msg=e.ch.txt.replace(/\s*\(.*?\)/,'')}
+    else{if(e.bad)evApply(e.bad);msg=e.bad?e.bad.txt:'Passed'}
+    S.evq=null;ui.sheet=null;toast(msg);render()},
+  presask:()=>{if(netWorth()<presNeed())return;ui.sheet={t:'pres'};renderSheet()},
+  presgo:()=>doPrestige()
+});
+/* events, rival and timers */
+let evNext=Date.now()+120000;
+setInterval(()=>{const now=Date.now();S.fx=S.fx.filter(f=>f.until>now);
+  const won=rvTick(1);
+  if(now>=evNext&&S.empire&&!S.evq&&document.visibilityState!=='hidden'){evNext=now+(240+Math.random()*180)*1000;evFire()}
+  if(won)refresh();
+  if(ui.view==='home'){const q=$('#homeHQ');if(q&&Date.now()-lastTouch>900)q.innerHTML=vHomeHQ()}
+},1000);
+/* rival catches up while you were away (max 1 hour) */
+{const away=Math.min(3600,Math.max(0,(Date.now()-(S.rv.t||Date.now()))/1000));if(S.rv.w&&away>5)S.rv.w+=S.rv.w*.00004*away+(income()+autoRate())/60*.6*away*offRate()}
+setInterval(()=>{S.rv.t=Date.now()},5000);
+
 /* ---------- loop ---------- */
 {const now=Date.now();
  let offG=0;if(S.nextPay<now){const n=Math.min(Math.floor((now-S.nextPay)/1000)+1,3600),g=income()/60*n*offRate();earn(g);offG+=n>2?g:0;S.nextPay=now+1000}
@@ -1681,7 +1874,7 @@ document.addEventListener('click',e=>{if(eatClick){eatClick=false;return}const b
  if(offG>0)setTimeout(()=>toast('While you were away you earned '+fmt(offG)+offTxt()),400);
  if(S.team.tour&&S.team.tour.start<now-3600000)S.team.tour.start=now-3600000;
  processTour(now);}
-render();showStart();
+render();showStart();bootV2();
 /* earnings accrue continuously: every 5 ms of game time pays income/12000, drawn every screen frame */
 let lastAcc=Date.now();
 function accrue(){const now=Date.now(),dt=Math.min(now-lastAcc,5000);if(dt>=5){const steps=Math.floor(dt/5);earn(income()/12000*steps);lastAcc+=steps*5;$('#cash').textContent=cashText()}mapTick(now);requestAnimationFrame(accrue)}
@@ -1703,7 +1896,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796002982';
+(function(){const BUILD='1796003553';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
