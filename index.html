@@ -1936,9 +1936,10 @@ const MIS=[['tap1','Tap 100 times',()=>[S.taps,100],1e3],['auto','Buy an autocli
   ['rich1','Reach the top 25 rich list',()=>[rankNow()<=25?1:0,1],1e8],['rich2','Reach the top 10',()=>[rankNow()<=10?1:0,1],1e10],['rich3','Become the richest person alive',()=>[rankNow()===1?1:0,1],1e12],
   ['gamb','Play 50 casino games',()=>[(S.gs&&S.gs.played)||0,50],1e5],['mgr','Hire 5 managers',()=>[Object.keys(S.mgr).length,5],1e8],['exp','Buy 10 expansions',()=>[Object.values(S.exp).reduce((a,b)=>a+b,0),10],1e8],
   ['rv1','Beat your first rival',()=>[S.rv.lvl,1],1e6],['rv2','Beat 5 rivals',()=>[S.rv.lvl,5],1e10],['coll','Complete a collection',()=>[COLL.filter(c=>{const[v,t]=c[2]();return v>=t}).length,1],1e9],
-  ['daily7','Log in 7 days in a row',()=>[S.daily.best,7],1e7]];
-const misRew=m=>Math.max(m[3],Math.round((income()+autoRate())*2));
-const misState=m=>{if(S.ach[m[0]])return 'done';const[v,t]=m[2]();return v>=t?'ready':'open'};
+  ['daily7','Log in 7 days in a row',()=>[S.daily.best,7],1e7],
+  ['reb','Sell your empire (pays every time)',()=>[(S.pres||0)>(S.rebClaimed||0)?1:0,1],5000]];
+const misRew=m=>m[0]==='reb'?5000:Math.max(m[3],Math.round((income()+autoRate())*2));
+const misState=m=>{if(m[0]==='reb')return (S.pres||0)>(S.rebClaimed||0)?'ready':(S.pres?'done':'open');if(S.ach[m[0]])return 'done';const[v,t]=m[2]();return v>=t?'ready':'open'};
 const misReady=()=>MIS.filter(m=>misState(m)==='ready').length;
 /* ---------- daily ---------- */
 const dayStr=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -1981,8 +1982,12 @@ const PRES_STAGE=(()=>{const base=['market','oil','def','casino'].reduce((a,b)=>
 const presNeed=()=>{const n=S.pres||0;return n<5?PRES_STAGE[n]:nice(PRES_STAGE[4]*2**(n-4))};
 const presGain=()=>Math.floor(10*Math.sqrt(netWorth()/PRES_STAGE[0]));
 function doPrestige(){if(netWorth()<presNeed())return;const g=presGain();
-  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me:S.me,own:S.own,tc:S.tc,ach:S.ach,daily:S.daily,gs:S.gs,legacy:(S.legacy||0)+g,pres:S.pres+1,seenVer:S.seenVer,bet:S.bet,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
-  S=Object.assign(fresh(),keep);g2();S.cash=5000;S.fixPres1=1;ui.sheet=null;ui.view='home';save();render();toast('Empire sold. +'+g+' legacy stars (income ×'+legacyMult().toFixed(2)+') and $5,000 to restart')}
+  /* a sale wipes everything: cash, businesses, property, stocks, crypto, cards, cars, jets, homes, clothes, bots.
+     Kept: legacy stars, number of sales, empire name, look, missions done, and anything bought with real money */
+  const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});
+  const me={...S.me};['outfit','eyes','neck','head'].forEach(k=>{if(me[k]&&!paid[me[k]])me[k]=k==='outfit'?'tee':''});
+  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:(S.legacy||0)+g,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,fixPres1:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
+  S=Object.assign(fresh(),keep);g2();S.cash=0;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. +'+g+' legacy stars (income ×'+legacyMult().toFixed(2)+'). Claim your $5,000 in Missions')}
 /* ---------- what's new ---------- */
 const VER=2;
 const NEWS=[['Sell your empire','Max out your empire, sell up and start again with permanent legacy stars. Each star is +5% income forever.'],['Missions','Over 60 goals with cash rewards. Claim them in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them for a big prize, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
@@ -2002,7 +2007,7 @@ function sheetV2(el){const s=ui.sheet;
     else if(e.rival)body=`<p class="evfx">${e.bad.txt}</p><button class="btn" style="width:100%" data-act="evgo" data-v="ok">We'll get them back</button>`;
     else body=`<div class="evch"><button class="btn" data-act="evgo" data-v="a" ${S.cash<r*e.cost?'disabled':''}>${e.ch.txt.replace(/\(.*?\)/,'('+fmt(Math.max(1e3,r*e.cost))+')')}</button><button class="btn ghost" data-act="evgo" data-v="b">${e.bad?e.bad.txt:'No thanks'}</button></div>`;
     $('#sheetBody').innerHTML=`<div style="text-align:center"><span class="tag" style="background:var(--soft);color:var(--brand)">Event</span><h3 style="margin:10px 0 4px">${e.t}</h3><p class="sub" style="margin-bottom:10px">${e.rival?esc(rvName())+' is coming after your customers.':e.d}</p>${body}</div>`;return 1}
-  if(s.t==='pres'){if(el.dataset.k==='pres')return 1;el.dataset.k='pres';const g=presGain();$('#sheetBody').innerHTML=`<div style="text-align:center"><h3>Sell your empire?</h3><p class="sub" style="margin:8px 0">You'll get <b style="color:var(--brand)">${g} legacy stars</b> (+${g*5}% income forever). Cash, businesses, property, shares, crypto, managers and your team reset. You restart with $5,000. Your clothes, cars, jets, homes, cards, missions and shop purchases stay.</p><div class="ripbar"><button class="btn ghost" data-act="close">Not yet</button><button class="btn" data-act="presgo">Sell for ${g} stars</button></div></div>`;return 1}
+  if(s.t==='pres'){if(el.dataset.k==='pres')return 1;el.dataset.k='pres';const g=presGain();$('#sheetBody').innerHTML=`<div style="text-align:center"><h3>Sell your empire?</h3><p class="sub" style="margin:8px 0">You'll get <b style="color:var(--brand)">${g} legacy stars</b> (+${g*5}% income forever). Cash, businesses, property, shares, crypto, managers and your team reset. Everything you own resets to zero: cash, businesses, property, stocks, crypto, cards, cars, jets, homes and clothes. You keep your stars, look, completed missions and shop purchases, and a mission pays you $5,000 to restart.</p><div class="ripbar"><button class="btn ghost" data-act="close">Not yet</button><button class="btn" data-act="presgo">Sell for ${g} stars</button></div></div>`;return 1}
   return 0}
 /* ---------- views ---------- */
 function growthCard(b){if(!S[b].own||b==='team')return '';const m=S.mgr[b]||0,e=S.exp[b]||0,E=EXPN[b];
@@ -2028,7 +2033,7 @@ function vHQ(){const t=ui.hq||'mis',tabs=[['mis','Missions'],['rival','Rival'],[
   if(t==='coll')b=`<div class="card"><h3>Collections <small class="sub">+${Math.round((collMult()-1)*100)}% income</small></h3><p class="sub">Each completed collection gives a permanent bonus to all income.</p><div class="list">${COLL.map(([n,d,f,bo])=>{const[v,tg]=f(),ok=v>=tg;return `<div class="li"><div class="grow"><b>${n}</b><small>${d} · +${bo*100}% income</small><div class="bar mini"><i style="width:${Math.min(1,v/tg)*100}%;${ok?'background:var(--gold)':''}"></i></div></div>${ok?'<span class="tag">Complete</span>':`<span class="sub">${v}/${tg}</span>`}</div>`}).join('')}</div></div>`;
   if(t==='pres'){const nw=netWorth(),need=presNeed(),ok=nw>=need;
     b=`<div class="card"><div class="row"><div class="grow"><h3>Legacy</h3><p class="sub">${S.pres} empires sold · ${S.legacy} stars</p></div><div style="text-align:right"><div class="big" style="font-size:30px">×${legacyMult().toFixed(2)}</div><small class="sub">income forever</small></div></div></div>
-    <div class="card"><h3>Sell your empire</h3><p class="sub" style="margin:6px 0 10px">Start again from scratch with legacy stars. Each star adds +5% to all income, forever. Your clothes, cars, jets, homes, cards, missions and shop purchases stay with you.</p>
+    <div class="card"><h3>Sell your empire</h3><p class="sub" style="margin:6px 0 10px">Start again from scratch with legacy stars. Each star adds +5% to all income, forever. Everything else resets to zero: cash, businesses, property, stocks, crypto, cards, cars, jets, homes and clothes. You keep your stars, look, completed missions and shop purchases.</p>
     <div class="stats"><div class="stat"><small>Needed</small><b>${fmt(need)}</b></div><div class="stat"><small>Your net worth</small><b>${fmt(nw)}</b></div><div class="stat"><small>Stars if sold</small><b>${ok?presGain():'—'}</b></div></div>
     <div class="bar" style="margin:12px 0"><i style="width:${Math.min(1,nw/need)*100}%"></i></div><button class="btn" style="width:100%" data-act="presask" ${ok?'':'disabled'}>${ok?'Sell my empire':'Reach '+fmt(need)+' to sell'}</button></div>`}
   return head+b}
@@ -2038,7 +2043,7 @@ Object.assign(A,{
   newsok:()=>{S.seenVer=VER;ui.sheet=dailyReady()?{t:'daily'}:null;renderSheet()},
   dailyopen:()=>{ui.sheet={t:'daily'};renderSheet()},
   dailygo:()=>{if(!dailyReady())return;const n=dailyNextStreak(),r=dailyRew(n);S.daily.streak=n;S.daily.best=Math.max(S.daily.best,n);S.daily.last=dayStr();earn(r);ui.sheet=null;toast('Day '+n+' reward: +'+fmt(r));render()},
-  claim:d=>{const m=MIS.find(x=>x[0]===d.id);if(!m||misState(m)!=='ready')return;const r=misRew(m);S.ach[m[0]]=1;earn(r);toast(m[1]+': +'+fmt(r));render()},
+  claim:d=>{const m=MIS.find(x=>x[0]===d.id);if(!m||misState(m)!=='ready')return;const r=misRew(m);if(m[0]==='reb')S.rebClaimed=S.pres;else S.ach[m[0]]=1;earn(r);toast(m[1]+': +'+fmt(r));render()},
   mgr:d=>{const b=d.b,m=S.mgr[b]||0;if(m>=3||!S[b].own)return;if(spend(mgrCost(b,m))){S.mgr[b]=m+1;toast(MGRN[b]+' is now '+MGRR[m][0]+' · ×'+MGRR[m][1]);render()}},
   exp:d=>{const b=d.b,e=S.exp[b]||0;if(e>=5)return;if(spend(expCost(b,e))){S.exp[b]=e+1;toast(EXPN[b][e]+' built: +25% income');render()}},
   evopen:()=>{ui.sheet={t:'event'};renderSheet()},
@@ -2506,7 +2511,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796014498';
+(function(){const BUILD='1796015407';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
