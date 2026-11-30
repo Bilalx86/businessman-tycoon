@@ -1908,6 +1908,7 @@ const MGRN={taxi:'Rita Okafor',tob:'Sam Patel',market:'Grace Liu',oil:'Hank Morr
 const g2=()=>{if(!S.exp)S.exp={};if(!S.mgr)S.mgr={};if(!S.ach)S.ach={};if(!S.fx)S.fx=[];if(!S.daily)S.daily={last:'',streak:0,best:0};if(!S.rv)S.rv={lvl:0,w:0,t:Date.now()};if(!S.bots)S.bots=[];if(S.legacy==null)S.legacy=0;if(S.pres==null)S.pres=0;
   Object.keys(NEWB).forEach(k=>{if(!S[k])S[k]={own:false,lv:Array(8).fill(0)}})};
 g2();
+if(S.ach&&S.ach.pres1&&!S.fixPres1){S.cash=0;S.fixPres1=1;setTimeout(()=>toast('The $1T empire-sale bonus was a mistake and has been removed. Cash reset to $0.'),1200)}
 const fxMul=k=>S.fx.reduce((a,f)=>a*(f.until>Date.now()&&(f.k==='all'||f.k===k)?f.m:1),1);
 function bizMul(k){return (S.mgr[k]?MGRR[S.mgr[k]-1][1]:1)*(1+.25*(S.exp[k]||0))*fxMul(k)}
 const legacyMult=()=>1+.05*(S.legacy||0);
@@ -1935,7 +1936,7 @@ const MIS=[['tap1','Tap 100 times',()=>[S.taps,100],1e3],['auto','Buy an autocli
   ['rich1','Reach the top 25 rich list',()=>[rankNow()<=25?1:0,1],1e8],['rich2','Reach the top 10',()=>[rankNow()<=10?1:0,1],1e10],['rich3','Become the richest person alive',()=>[rankNow()===1?1:0,1],1e12],
   ['gamb','Play 50 casino games',()=>[(S.gs&&S.gs.played)||0,50],1e5],['mgr','Hire 5 managers',()=>[Object.keys(S.mgr).length,5],1e8],['exp','Buy 10 expansions',()=>[Object.values(S.exp).reduce((a,b)=>a+b,0),10],1e8],
   ['rv1','Beat your first rival',()=>[S.rv.lvl,1],1e6],['rv2','Beat 5 rivals',()=>[S.rv.lvl,5],1e10],['coll','Complete a collection',()=>[COLL.filter(c=>{const[v,t]=c[2]();return v>=t}).length,1],1e9],
-  ['daily7','Log in 7 days in a row',()=>[S.daily.best,7],1e7],['pres1','Sell your empire',()=>[S.pres,1],1e12]];
+  ['daily7','Log in 7 days in a row',()=>[S.daily.best,7],1e7]];
 const misRew=m=>Math.max(m[3],Math.round((income()+autoRate())*2));
 const misState=m=>{if(S.ach[m[0]])return 'done';const[v,t]=m[2]();return v>=t?'ready':'open'};
 const misReady=()=>MIS.filter(m=>misState(m)==='ready').length;
@@ -1981,7 +1982,7 @@ const presNeed=()=>{const n=S.pres||0;return n<5?PRES_STAGE[n]:nice(PRES_STAGE[4
 const presGain=()=>Math.floor(10*Math.sqrt(netWorth()/PRES_STAGE[0]));
 function doPrestige(){if(netWorth()<presNeed())return;const g=presGain();
   const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me:S.me,own:S.own,tc:S.tc,ach:S.ach,daily:S.daily,gs:S.gs,legacy:(S.legacy||0)+g,pres:S.pres+1,seenVer:S.seenVer,bet:S.bet,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
-  S=Object.assign(fresh(),keep);g2();ui.sheet=null;ui.view='home';save();render();toast('Empire sold. +'+g+' legacy stars: income now ×'+legacyMult().toFixed(2))}
+  S=Object.assign(fresh(),keep);g2();S.cash=5000;S.fixPres1=1;ui.sheet=null;ui.view='home';save();render();toast('Empire sold. +'+g+' legacy stars (income ×'+legacyMult().toFixed(2)+') and $5,000 to restart')}
 /* ---------- what's new ---------- */
 const VER=2;
 const NEWS=[['Sell your empire','Max out your empire, sell up and start again with permanent legacy stars. Each star is +5% income forever.'],['Missions','Over 60 goals with cash rewards. Claim them in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them for a big prize, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
@@ -2001,7 +2002,7 @@ function sheetV2(el){const s=ui.sheet;
     else if(e.rival)body=`<p class="evfx">${e.bad.txt}</p><button class="btn" style="width:100%" data-act="evgo" data-v="ok">We'll get them back</button>`;
     else body=`<div class="evch"><button class="btn" data-act="evgo" data-v="a" ${S.cash<r*e.cost?'disabled':''}>${e.ch.txt.replace(/\(.*?\)/,'('+fmt(Math.max(1e3,r*e.cost))+')')}</button><button class="btn ghost" data-act="evgo" data-v="b">${e.bad?e.bad.txt:'No thanks'}</button></div>`;
     $('#sheetBody').innerHTML=`<div style="text-align:center"><span class="tag" style="background:var(--soft);color:var(--brand)">Event</span><h3 style="margin:10px 0 4px">${e.t}</h3><p class="sub" style="margin-bottom:10px">${e.rival?esc(rvName())+' is coming after your customers.':e.d}</p>${body}</div>`;return 1}
-  if(s.t==='pres'){if(el.dataset.k==='pres')return 1;el.dataset.k='pres';const g=presGain();$('#sheetBody').innerHTML=`<div style="text-align:center"><h3>Sell your empire?</h3><p class="sub" style="margin:8px 0">You'll get <b style="color:var(--brand)">${g} legacy stars</b> (+${g*5}% income forever). Cash, businesses, property, shares, crypto, managers and your team reset. Your clothes, cars, jets, homes, cards, missions and shop purchases stay.</p><div class="ripbar"><button class="btn ghost" data-act="close">Not yet</button><button class="btn" data-act="presgo">Sell for ${g} stars</button></div></div>`;return 1}
+  if(s.t==='pres'){if(el.dataset.k==='pres')return 1;el.dataset.k='pres';const g=presGain();$('#sheetBody').innerHTML=`<div style="text-align:center"><h3>Sell your empire?</h3><p class="sub" style="margin:8px 0">You'll get <b style="color:var(--brand)">${g} legacy stars</b> (+${g*5}% income forever). Cash, businesses, property, shares, crypto, managers and your team reset. You restart with $5,000. Your clothes, cars, jets, homes, cards, missions and shop purchases stay.</p><div class="ripbar"><button class="btn ghost" data-act="close">Not yet</button><button class="btn" data-act="presgo">Sell for ${g} stars</button></div></div>`;return 1}
   return 0}
 /* ---------- views ---------- */
 function growthCard(b){if(!S[b].own||b==='team')return '';const m=S.mgr[b]||0,e=S.exp[b]||0,E=EXPN[b];
@@ -2505,7 +2506,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796013003';
+(function(){const BUILD='1796014498';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
