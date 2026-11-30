@@ -450,6 +450,7 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 .pt-felt{transform:rotateX(16deg);transform-origin:50% 40%;border:14px solid #6b3f1d;background:radial-gradient(ellipse at 50% 35%,#23915a,#106a3c 60%,#0a4428)!important;box-shadow:inset 0 0 0 3px #c8921a,inset 0 20px 50px #0008,0 14px 0 #3e220f,0 30px 40px #000b!important}
 /* casino banner photo */
 .casinoban.hasph{position:relative;overflow:hidden;min-height:120px;align-items:end}.casinoban.hasph>:not(.pbg){position:relative;z-index:1}.casinoban.hasph .pbg::after{background:linear-gradient(90deg,#0b0e11ee 20%,#0b0e1166)}
+.bjdealer.thd{margin-bottom:-6px;border-radius:16px 16px 0 0}
 </style>
 </head>
 <body>
@@ -1624,7 +1625,7 @@ function bjEnd(){const B=G.bj,pv=bjVal(B.p);let dv=bjVal(B.dl);const pbj=pv===21
   else if(pv>21)msg='Bust';else if(dv>21){pay=B.bet*2;msg='Sharlene busts, you win'}else if(pv>dv){pay=B.bet*2;msg='You win'}else if(pv===dv){pay=B.bet;msg='Push'}else msg='Sharlene wins';
   if(pay)earn(pay);gstat(pay,B.bet);B.stage='done';B.msg=msg;B.pay=pay;save()}
 function vBJ(){const B=G.bj;
-  if(!B)return `<div class="felt"><p class="tmsg">Blackjack pays 6 to 5 · dealer hits soft 17</p><div class="hand"></div><div class="hand"></div></div><div class="gbtns"><button class="btn" data-act="bjdeal">Deal</button></div>`;
+  if(!B)return `<div class="felt"><p class="tmsg">Blackjack pays 6 to 5 · Sharlene hits soft 17</p><div class="hand"></div><div class="hand"></div></div><div class="gbtns"><button class="btn" data-act="bjdeal">Deal</button></div>`;
   const play=B.stage==='play',ps=B.ps,ds=B.ds;B.ps=B.p.length;B.ds=B.dl.length;
   return `<div class="felt"><p class="tlabel">Dealer ${play?'':`· ${bjVal(B.dl)}`}</p><div class="hand">${handRow(B.dl,ds,play?1:-1)}</div>
   <p class="tlabel">You · ${bjVal(B.p)} · bet ${fmt(B.bet)}</p><div class="hand">${handRow(B.p,ps)}</div>
@@ -1697,12 +1698,12 @@ function thRun(){const T=G.th;if(!T||T.done){drawGame();return}
 function thYou(kind){const T=G.th;if(!T||T.done||T.cur!==0)return;const toCall=T.curBet-T.seats[0].in,step=T.street>=2?T.B*2:T.B;
   const need=kind==='call'?toCall:kind==='raise'?toCall+step:0;if(need>S.cash){toast('Not enough cash');return}thAct(0,kind);drawGame();thRun()}
 function vTH(){const T=G.th;
-  if(!T)return `<div class="ptable"><div class="pt-felt"><div class="pt-center"><p class="tmsg">Texas Hold'em against 3 players. Your bet sets the big blind. Limit betting: raises are 1× the blind before the turn and 2× after. The house takes 10% of pots you win.</p></div></div></div><div class="gbtns"><button class="btn" data-act="thnew">Deal a hand</button></div>`;
+  if(!T)return `<div class="ptable"><div class="bjdealer thd">${SHARLENE}<div><b>Sharlene</b><small>Hold'em dealer</small></div><div class="tray">${Array.from({length:10},(_,k)=>`<i style="background:${['#c0263b','#2f63c8','#0d6b47','#e9b92f','#1f2a36'][k%5]}"></i>`).join('')}</div></div><div class="pt-felt"><div class="pt-center"><p class="tmsg">Texas Hold'em against 3 players. Your bet sets the big blind. Limit betting: raises are 1× the blind before the turn and 2× after. The house takes 10% of pots you win.</p></div></div></div><div class="gbtns"><button class="btn" data-act="thnew">Deal a hand</button></div>`;
   const pos=['s-you','s-left','s-top','s-right'],toCall=T.curBet-T.seats[0].in,step=T.street>=2?T.B*2:T.B,yourTurn=!T.done&&T.cur===0&&!T.seats[0].folded;
   const seat=(p,i)=>`<div class="pseat ${pos[i]} ${p.folded?'out':''} ${!T.done&&T.cur===i?'turn':''} ${T.done&&T.win&&T.win.includes(p.name)?'won':''}"><div class="pav" style="background:${p.you?'var(--brand)':p.c}">${p.you?avatarSvg(40,1):p.name.split(' ').map(w=>w[0]).join('')}</div><b>${p.you?(S.me.name||'You'):p.name}</b><small>${p.act||'&nbsp;'}</small>
     <div class="pcards">${p.cards.map((c,k)=>pcard(c,{hidden:!p.you&&!(T.show&&!p.folded),cls:(p.you&&T.seen<2)?'deal':'',st:p.you?`animation-delay:${k*.15}s`:''})).join('')}</div>${p.in?`<span class="pbet">${fmt(p.in)}</span>`:''}${T.btn===i?'<span class="dbtn">D</span>':''}${T.show&&!p.folded&&p.sc?`<span class="phand">${HNAMES[p.sc[0]]}</span>`:''}</div>`;
   const seen=T.seen;T.seen=99;const bseen=T.bseen||0;T.bseen=T.board.length;
-  return `<div class="ptable"><div class="pt-felt">${T.seats.map(seat).join('')}<div class="pt-center"><div class="board">${[0,1,2,3,4].map(k=>T.board[k]?pcard(T.board[k],{cls:k>=bseen?'deal':'',st:k>=bseen?`animation-delay:${(k-bseen)*.15}s`:''}):'<div class="pcard slotc"></div>').join('')}</div><div class="pot">Pot <b>${fmt(T.pot)}</b></div></div></div></div>
+  return `<div class="ptable"><div class="bjdealer thd">${SHARLENE}<div><b>Sharlene</b><small>Hold'em dealer</small></div><div class="tray">${Array.from({length:10},(_,k)=>`<i style="background:${['#c0263b','#2f63c8','#0d6b47','#e9b92f','#1f2a36'][k%5]}"></i>`).join('')}</div></div><div class="pt-felt">${T.seats.map(seat).join('')}<div class="pt-center"><div class="board">${[0,1,2,3,4].map(k=>T.board[k]?pcard(T.board[k],{cls:k>=bseen?'deal':'',st:k>=bseen?`animation-delay:${(k-bseen)*.15}s`:''}):'<div class="pcard slotc"></div>').join('')}</div><div class="pot">Pot <b>${fmt(T.pot)}</b></div></div></div></div>
   <p class="tmsg big thmsg ${T.done?(T.youWin>T.mine?'gw':T.youWin?'':'gl'):''}">${T.done?T.res:yourTurn?`Your turn · ${toCall>0?fmt(toCall)+' to call':'check or bet'}`:T.msg||'Dealing…'}</p>
   <div class="gbtns">${T.done?`<button class="btn" data-act="thnew">Deal next hand</button>`:yourTurn?`<button class="btn ghost" data-act="thfold">Fold</button><button class="btn" data-act="thcall">${toCall>0?'Call '+fmt(toCall):'Check'}</button><button class="btn" data-act="thraise" ${T.raises>=4||S.cash<toCall+step?'disabled':''}>${toCall>0?'Raise':'Bet'} ${fmt(T.curBet+step)}</button>`:`<button class="btn ghost" disabled>Waiting for players…</button>`}</div>`;
 }
@@ -2486,7 +2487,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796011948';
+(function(){const BUILD='1796012026';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
