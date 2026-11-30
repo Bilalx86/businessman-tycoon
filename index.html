@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Tycoon">
 <meta name="theme-color" content="#0b0e11">
 <link rel="apple-touch-icon" href="icon.png">
@@ -407,6 +407,11 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 .arow .grow{flex:1}.tapcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px}
 .mbars{height:34px}.mini{min-height:184px}
 .top.compact #cash{font-size:24px!important}.top.compact .pnl{white-space:nowrap;flex:none}
+.nav{grid-template-columns:repeat(7,minmax(0,1fr));padding-left:2px;padding-right:2px}.nav button{font-size:10.5px;min-height:52px;letter-spacing:-.1px;white-space:nowrap}.nav button svg{width:23px;height:23px}
+.egrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}.egrid small{display:block;color:var(--mute);font-size:12px}.egrid b{font-size:16px;font-weight:600}
+.thumb{overflow:hidden;position:relative;background:var(--soft)}.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.thumb .fb{display:none;font-size:10px}.thumb.nf{background:var(--soft)}.thumb.nf img{display:none}.thumb.nf .fb{display:block}
+.meRow b{color:var(--brand)}.mrow .mp b.sub{color:var(--mute)}
+.top{padding-top:calc(env(safe-area-inset-top) + 12px)}
 </style>
 </head>
 <body>
@@ -423,7 +428,7 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
   </header>
   <main id="main"></main>
 </div>
-<nav class="nav" id="nav"><button data-act="nav" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3zM12 15l3 3-3 3-3-3z"/></svg>Home</button><button data-act="nav" data-v="biz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Business</button><button data-act="nav" data-v="markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-8"/><path d="M15 7h5v5"/></svg>Markets</button><button data-act="nav" data-v="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l3 3-3 3M17 17H7l-3-3 3-3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>Casino</button><button data-act="nav" data-v="you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/><path d="M6 6l9-3 2 3"/></svg>Assets</button></nav>
+<nav class="nav" id="nav"><button data-act="nav" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3zM12 15l3 3-3 3-3-3z"/></svg>Home</button><button data-act="nav" data-v="biz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Business</button><button data-act="nav" data-v="prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5"/></svg>Property</button><button data-act="nav" data-v="markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-8"/><path d="M15 7h5v5"/></svg>Markets</button><button data-act="nav" data-v="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg>Cards</button><button data-act="nav" data-v="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l3 3-3 3M17 17H7l-3-3 3-3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>Casino</button><button data-act="nav" data-v="you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/><path d="M6 6l9-3 2 3"/></svg>Assets</button></nav>
 <div class="sheet" id="sheet" hidden><div class="sheet-bg" data-act="close"></div><div class="sheet-card" id="sheetBody"></div></div>
 <div id="toast"></div>
 <script>
@@ -1658,7 +1663,7 @@ function startEmpire(){const i=$('#empIn');const n=(i&&i.value.trim())||'';if(!n
 const $=s=>document.querySelector(s);
 function render(){
   const tb=$('.tabs');if(tb)ui.tx[ui.view]=tb.scrollLeft;
-  $('#main').innerHTML=({hq:vHQ,home:vHome3,biz:()=>bizPill()+vBiz(),prop:()=>bizPill()+vProp(),markets:vMarkets3,cards:()=>mkHead()+vCards(),shop:vShop,you:vYou,play:vPlay})[ui.view]();
+  $('#main').innerHTML=({hq:vHQ,home:vHome3,biz:vBiz,prop:vProp,markets:vMarkets3,cards:vCards,shop:vShop,you:vYou,play:vPlay})[ui.view]();
   const nt=$('.tabs');if(nt)nt.scrollLeft=ui.tx[ui.view]||0;
   hdr3();
   mountRoom();
@@ -2004,7 +2009,7 @@ function area(vals,W=150,H=54,col='var(--up)'){if(vals.length<2)vals=[vals[0]||0
 /* ---------- header ---------- */
 let pnlT=0;
 function hdr3(){const t=$('#top');if(!t)return;t.classList.toggle('compact',ui.view!=='home');
-  const map={prop:'biz',cards:'markets',hq:'home',shop:'home'},v=map[ui.view]||ui.view;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  const map={hq:'home',shop:'home'},v=map[ui.view]||ui.view;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   const nd=$('#notiDot');if(nd)nd.hidden=!(misReady()||dailyReady()||S.evq);const mb=$('#menuDot');if(mb)mb.hidden=!(netWorth()>=presNeed());pnlT=0}
 /* ---------- quick actions + home ---------- */
 const QA=()=>[['target','Missions','hq','mis',misReady()],['cal','Daily','hq','daily',dailyReady()],['tie','Managers','hq','mgr',0],['sword','Rival','hq','rival',0],['more','More','menu','',0]];
@@ -2017,7 +2022,6 @@ function vHome3(){const lv=S.tapLvl;
     <button class="btn ghost sm" data-act="watchAd">${boostLeft()?'Boost active':'Free boost'}</button></div></div>
   <div id="homeCards">${homeCards()}</div>
   <div id="homeCal">${homeCal()}</div>
-  <div id="homeMk">${homeMk()}</div>
   <div id="homeStats">${vHomeStats()}</div>`}
 function homeCards(){const ih=HIST.map(h=>h.i),cur=ih[ih.length-1]||0,base=ih[Math.max(0,ih.length-13)]||cur,ch=base?(cur/base-1)*100:0;
   const me=netWorth(),rw=S.rv.w||1,p=me/rw,g0=HIST.slice(-8).map(h=>h.r?h.w/h.r:p),gaps=[...Array(Math.max(0,8-g0.length)).fill(g0[0]),...g0],mx=Math.max(...gaps,.0001);
@@ -2032,7 +2036,7 @@ function homeCal(){const now=new Date(),dow=(now.getDay()+6)%7,mon=new Date(now)
   const rows=[];if(S.evq){const e=EVS.find(x=>x.id===S.evq.id);rows.push(['Now',ico('bell',14),e.t+' · respond'])}
   fxLive().forEach(f=>rows.push([cd(f.until-t),ico('star',14),f.txt]));
   if(dailyReady())rows.push(['Now',ico('gift',14),'Daily reward ready']);
-  rows.push([cd(S.nextStock-t),ico('chart',14),'Stock prices update']);rows.push([cd(S.nextCrypto-t),ico('coins',14),'Crypto prices update']);
+  rows.push([cd(S.nextPay-t),ico('coins',14),'Payday: +'+fmt(income()/60)]);if(S.boostUntil>t)rows.push([cd(S.boostUntil-t),ico('star',14),'Tap boost active']);rows.push([cd(S.nextStock-t),ico('chart',14),'Market prices update']);
   if(S.team.tour){const tt=S.team.tour,nx=tt.start+(tt.round+1)*TOUR_MS/ROUNDS;rows.push([cd(nx-t),ico('trophy',14),'Super Bowl match '+Math.min(tt.round+1,9)+' of 9'])}
   rows.push([cd(evNext-t),ico('info',14),'Next market event']);
   return `<div class="card calw"><div class="calh"><div><b>${now.getDate()} ${now.toLocaleString('en-AU',{month:'short'})}</b> <span class="sub">${DN[now.getDay()]}</span></div>
@@ -2054,7 +2058,7 @@ function homeMk(){const tab=ui.hot||'hot',kind=ui.hotk||'st',rows=mkRows(kind,ta
     ${rows.length?rows.map(r=>mkRow(kind,r)).join(''):'<p class="sub" style="padding:14px 0">Nothing here yet. Buy something in Markets to add it to Favorites.</p>'}
     <button class="more" data-act="nav" data-v="markets">View all markets ›</button></div>`}
 /* ---------- markets ---------- */
-function mkHead(){const k=ui.view==='cards'?'cards':(ui.mk||'stocks');return `<div class="utabs big">${[['stocks','Stocks'],['crypto','Crypto'],['cards','Cards']].map(([v,n])=>`<button class="${k===v?'on':''}" data-act="mk" data-v="${v}">${n}</button>`).join('')}</div>`}
+function mkHead(){const k=ui.view==='cards'?'cards':(ui.mk||'stocks');return `<div class="utabs big">${[['stocks','Stocks'],['crypto','Crypto']].map(([v,n])=>`<button class="${k===v?'on':''}" data-act="mk" data-v="${v}">${n}</button>`).join('')}</div>`}
 function vMarkets3(){const k=ui.mk||'stocks';return mkHead()+(k==='crypto'?vCrypto3():vStocks3())}
 function mkSummary(kind){const isS=kind==='st',O=isS?S.st.own:S.cr.own,P=isS?S.st.p:S.cr.p,C=isS?S.st.cost:S.cr.cost,val=O.reduce((a,o,i)=>a+o*P[i],0),cost=C.reduce((a,b)=>a+b,0),pl=val-cost;
   return `<div class="card port"><small class="sub">${isS?'Stock portfolio':'Crypto wallet'} (USD)</small><div class="pv">${fmt(val)}</div>
@@ -2165,6 +2169,34 @@ setInterval(()=>{if(ui.sheet&&ui.sheet.t==='trade')tradeLive();if(ui.view==='hom
 vHomeHQ=function(){const fx=fxLive(),q=S.evq&&EVS.find(x=>x.id===S.evq.id);return `${q?`<button class="card evbanner" data-act="evopen"><b>${q.t}</b><span>Tap to respond</span></button>`:''}${fx.map(f=>`<div class="card fxline"><span class="tag">Live</span><b class="grow">${f.txt}</b><span class="sub">${Math.ceil((f.until-Date.now())/1000)}s</span></div>`).join('')}`};
 const bizPill=()=>`<div class="pill"><div><button class="${ui.view==='biz'?'on':''}" data-act="bview" data-v="biz">Companies</button><button class="${ui.view==='prop'?'on':''}" data-act="bview" data-v="prop">Property</button></div></div>`;
 
+/* ===== v3.1: empire-first home ===== */
+const BTOK={taxi:'TX',tob:'TB',market:'SM',team:'SB',oil:'OIL',def:'DEF',air:'AIR',casino:'CAS',tech:'TEC',bank:'BNK',fc:'FC',space:'SPC'};
+const bizInc=b=>b==='team'?0:(inc[b]?inc[b]()*bizMul(b)*incMult():0);
+const thumb=(k,fb)=>PH[k]?`<span class="tok ph thumb"><img src="${phUrl(k,120)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('nf')"><b class="fb">${fb}</b></span>`:`<span class="tok" style="background:${tokCol(fb)}">${fb}</span>`;
+function homeCards(){const ih=HIST.map(h=>h.i),cur=ih[ih.length-1]||0,base=ih[Math.max(0,ih.length-13)]||cur,ch=base?(cur/base-1)*100:0;
+  const wh=HIST.map(h=>h.w),nw=netWorth(),w0=wh[Math.max(0,wh.length-13)]||nw,wc=w0?(nw/w0-1)*100:0;
+  return `<div class="duo"><button class="card mini" data-act="nav" data-v="biz"><div class="mh" style="justify-content:flex-start"><span class="tok" style="background:var(--brand);color:var(--brandInk)">${ico('coins',16)}</span><span style="color:var(--ink)">Income</span></div>
+    <b class="mv">${fmt(cur)}<small>/min</small></b><span class="${ch>=0?'upc':'dnc'} mc">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span>${area(ih.length>1?ih:[cur,cur],150,54,ch>=0?'var(--up)':'var(--red)')}</button>
+  <button class="card mini" data-act="nav" data-v="you"><div class="mh" style="justify-content:flex-start"><span class="tok" style="background:#2ebd85">${ico('wallet',16)}</span><span style="color:var(--ink)">Net worth</span></div>
+    <b class="mv">${fmt(nw)}</b><span class="${wc>=0?'upc':'dnc'} mc">${wc>=0?'▲':'▼'} ${Math.abs(wc).toFixed(2)}%</span>${area(wh.length>1?wh:[nw,nw],150,54,'#3b82f6')}</button></div>`}
+function vEmpireOverview(){const rl=richList(),rank=rl.findIndex(x=>x.me)+1,ab=rank>1?rl[rank-2]:null,own=BIZK.filter(b=>S[b].own).length,props=S.props.filter(Boolean).length,tab=ui.etab||'biz';
+  const tot=income()+autoRate()||1;
+  const st=[['Businesses',own+'/'+BIZK.length],['Properties',props+'/60'],['Completion',pctTxt(empirePct())],['Rich list','#'+rank],['Total earned',fmt(S.earned)],['Legacy',S.legacy+' ★']];
+  let rows='';
+  if(tab==='biz')rows=BIZK.map(b=>{const o=S[b].own,v=bizInc(b),m=S.mgr[b]||0;return `<button class="mrow" data-act="sgo" data-v="biz:${b}">${thumb(b,BTOK[b])}<span class="mn"><b>${BIZNAME[b]}</b><small>${o?pctTxt(bizPct(b))+' complete'+(m?' · '+MGRR[m-1][0]:'')+(S.exp[b]?' · '+S.exp[b]+' exp.':''):'Not owned · '+fmt(BIZ[b])}</small></span><span class="mp">${o?`<b>${b==='team'?(S.team.titles+' titles'):fmt(v)}</b><small class="${b==='team'?'sub':'upc'}">${b==='team'?Math.round(winChance()*100)+'% win':(v/tot*100).toFixed(1)+'% of income'}</small>`:`<b class="sub" style="font-weight:500">Locked</b>`}</span></button>`}).join('');
+  else if(tab==='prop'){const by=PTYPES.map((t,g)=>{const ids=[0,1,2,3].map(k=>g*4+k).filter(i=>i<60);const n=ids.filter(i=>S.props[i]).length,r=ids.reduce((a,i)=>a+(S.props[i]?propRent(i):0),0);return{t,g,n,r,ids}});
+    rows=by.map(x=>`<button class="mrow" data-act="goto" data-v="prop">${thumb('p'+x.g,x.t.slice(0,2).toUpperCase())}<span class="mn"><b>${x.t}</b><small>${x.n} of ${x.ids.length} owned · from ${fmt(PROPS[x.ids[0]].price)}</small></span><span class="mp"><b>${fmt(x.r)}</b><small class="sub">rent /min</small></span></button>`).join('')}
+  else if(tab==='inv'){const P=assetParts();rows=P.map(([n,v,c,go])=>`<button class="mrow" ${go?`data-act="goto" data-v="${go}"`:''}><span class="tok" style="background:${c};color:#0b0e11">${n.slice(0,2).toUpperCase()}</span><span class="mn"><b>${n}</b><small>${(v/(P.reduce((a,p)=>a+p[1],0)||1)*100).toFixed(1)}% of net worth</small></span><span class="mp"><b>${fmt(v)}</b></span></button>`).join('')}
+  else rows=rl.slice(Math.max(0,rank-4),rank+3).map((x,k)=>{const n=rl.indexOf(x)+1;return `<div class="mrow ${x.me?'meRow':''}"><span class="tok" style="background:${x.me?'var(--brand)':'var(--soft)'};color:${x.me?'var(--brandInk)':'var(--ink)'}">${n}</span><span class="mn"><b>${esc(x.me?(S.me.name||'You'):x.n)}</b><small>${esc(x.ind)}</small></span><span class="mp"><b>${fmt(x.w)}</b></span></div>`}).join('')+`<button class="more" data-act="goto" data-v="you">Full rich list ›</button>`;
+  return `<div class="card"><div class="row" style="align-items:center"><h3 class="grow">${esc(S.empire||'Your empire')}</h3><span class="tag">${pctTxt(empirePct())} complete</span></div>
+    <div class="bar" style="margin:10px 0 12px"><i style="width:${empirePct()*100}%"></i></div>
+    <div class="egrid">${st.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+    ${ab?`<p class="sub" style="margin-top:10px">${fmt(ab.w-netWorth())} to pass ${esc(ab.n)} for #${rank-1}</p>`:'<p class="sub" style="margin-top:10px">You are the richest person alive</p>'}</div>
+  <div class="card mk"><div class="utabs">${[['biz','Businesses'],['prop','Property'],['inv','Holdings'],['rank','Rankings']].map(([k,n])=>`<button class="${tab===k?'on':''}" data-act="etab" data-v="${k}">${n}</button>`).join('')}</div>
+    <div class="mhead"><span>${{biz:'Business',prop:'Property type',inv:'Asset',rank:'Rich list'}[tab]}</span><span>${{biz:'Income /min',prop:'Rent',inv:'Value',rank:'Net worth'}[tab]}</span></div>${rows}</div>`}
+vHomeStats=vEmpireOverview;
+A.etab=d=>{ui.etab=d.v;const h=$('#homeStats');if(h)h.innerHTML=vHomeStats();return 'nosave'};
+
 /* ---------- loop ---------- */
 {const now=Date.now();
  let offG=0;if(S.nextPay<now){const n=Math.min(Math.floor((now-S.nextPay)/1000)+1,3600),g=income()/60*n*offRate();earn(g);offG+=n>2?g:0;S.nextPay=now+1000}
@@ -2195,7 +2227,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796004992';
+(function(){const BUILD='1796005351';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
