@@ -615,7 +615,7 @@ function processTour(now){
     while(t.round<ROUNDS&&now>=t.start+(t.round+1)*TOUR_MS/ROUNDS){playRound(t);ch=true}
     if(t.round<ROUNDS)break;
     const st=standings(t),place=st.findIndex(x=>x.n===ME)+1,me=t.tb[ME];
-    const rate=income()+autoRate(),late=now-(t.start+TOUR_MS)>5000;let prize=Math.max(1000*me[0],rate*(0.03*me[0]+([1,0.5,0.2][place-1]||0)));if(late)prize*=offRate();prize=Math.round(prize);
+    const rate=income()+autoRate(),late=now-(t.start+TOUR_MS)>5000;let prize=Math.max(100,rate)*([10,5,3][place-1]||1);if(late)prize*=offRate();prize=Math.round(prize);
     earn(prize);S.team.last=last={place,w:me[0],l:me[1],prize};S.team.played++;if(place===1){S.team.titles++;titles++}
     S.team.tour=null;ch=true;runs++;won+=prize;
     if(S.team.auto&&S.team.autoOn)startTour(t.start+TOUR_MS,true);
@@ -803,7 +803,7 @@ function vTeam(){
     <div class="res">${t.res.map(r=>`<span class="${r.w?'w':'l'}">${r.w?'W':'L'} vs ${r.o.split(' ')[0]}</span>`).join('')||'<span class="sub">First match coming up…</span>'}</div>
     <table><thead><tr><th>#</th><th>Team</th><th class="n">W</th><th class="n">L</th></tr></thead><tbody>${st.map((x,i)=>`<tr class="${x.n===ME?'me':''}"><td>${i+1}</td><td>${x.n===ME?esc(BIZNAME.team):x.n}</td><td class="n">${x.w}</td><td class="n">${x.l}</td></tr>`).join('')}</tbody></table>
     <p class="sub" style="margin-top:8px">Prizes grow with your income: 1st place pays 1 minute of income, 2nd 30 seconds, 3rd 12 seconds, plus a little per win. Tournaments that finish while you’re away pay at the offline rate.</p></div>`})():
-    `<div class="card row"><div class="grow"><h3>Tournament</h3><p class="sub">${T.last?`Last: #${T.last.place} (${T.last.w}–${T.last.l}), won ${fmt(T.last.prize)}`:'10 teams, 9 matches, 10 seconds each. The champion wins 1 minute of your income.'}</p></div><button class="btn" data-act="startTour" ${full<11?'disabled':''}>${full<11?'Need 11':'Start'}</button></div>`;
+    `<div class="card row"><div class="grow"><h3>Tournament</h3><p class="sub">${T.last?`Last: #${T.last.place} (${T.last.w}–${T.last.l}), won ${fmt(T.last.prize)}`:'10 teams, 9 matches, 10 seconds each. Prizes: 1st 10 min of income, 2nd 5 min, 3rd 3 min, everyone else 1 min.'}</p></div><button class="btn" data-act="startTour" ${full<11?'disabled':''}>${full<11?'Need 11':'Start'}</button></div>`;
   const ros=T.roster.slice().sort((a,b)=>b.r-a.r);
   return `<div class="card"><div class="row"><div class="grow"><h3>Sydney Tycoons</h3><p class="sub">${T.titles} titles · ${T.played} tournaments · avg rating ${avgRating().toFixed(1)}</p></div><div style="text-align:right"><div class="big">${Math.round(p*100)}%</div><small class="sub">win chance</small></div></div><div class="bar" style="margin-top:10px"><i style="width:${p*100}%"></i></div></div>
   ${tour}
@@ -2536,7 +2536,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796026522';
+(function(){const BUILD='1796027210';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
