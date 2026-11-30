@@ -459,6 +459,18 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 .drgrow{display:flex;gap:14px;align-items:flex-start}.drgthumb{flex:none;padding:0;border:0;background:none;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px #0008}
 .drgc{background:linear-gradient(160deg,#1a1410,var(--card) 60%)}.drgmini{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.drgmini button{padding:0;border:0;background:none}.drgmini svg{width:100%;height:auto;border-radius:4px}
 .drgbig svg{max-width:100%;height:auto;filter:drop-shadow(0 10px 30px #f0b90b55)}.ccgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.ccgrid button{padding:4px;border:2px solid transparent;border-radius:10px;background:var(--soft);display:flex;flex-direction:column;align-items:center;gap:4px}.ccgrid button.on{border-color:var(--brand)}.ccgrid svg{width:100%;height:auto}.ccgrid small{font-size:10px;line-height:1.2;text-align:center;color:var(--sub)}
+.opscene{width:100%;height:auto;aspect-ratio:360/170;display:block;border-radius:12px;background:#000}
+.ops h3{font-size:16px}.opgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.opb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:10px;border:1px solid var(--line,#ffffff1a);background:var(--soft);color:inherit;text-align:left;position:relative}
+.opb i{width:22px;height:4px;border-radius:2px;margin-bottom:4px}.opb b{font-size:13px}.opb small{font-size:11px;color:var(--sub)}.opb.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand) inset}.opb.on small{color:var(--brand)}.opb:disabled:not(.on){opacity:.55}
+.opcontract{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding:12px;border-radius:12px;background:var(--soft);margin-top:10px}.opcontract .grow{min-width:0;flex:1 1 170px}.opcontract>.btn{flex:1 0 auto}.opcontract .grow>b{display:block}.opcontract small{display:block;color:var(--sub);margin:2px 0 6px}.vipc{background:linear-gradient(120deg,#3a1a5a,#1a1030);border:1px solid #f0b90b66}
+@keyframes opwalk{from{transform:translateX(-20px)}to{transform:translateX(380px)}}.walk{animation:opwalk 12s linear infinite}
+@keyframes opship{from{transform:translateX(-60px)}to{transform:translateX(380px)}}.ship{animation:opship 40s linear infinite}.limo{animation:opship 9s ease-out forwards}
+@keyframes opwave{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}.wave{animation:opwave 4s ease-in-out infinite}
+@keyframes opflare{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.6;transform:scaleY(.7)}}.flare{animation:opflare .6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+@keyframes opsweep{to{transform:rotate(360deg)}}.sweep{animation:opsweep 3s linear infinite;transform-origin:0 0}
+@keyframes opblink{0%,100%{opacity:1}50%{opacity:.25}}.blink{animation:opblink 1.4s ease-in-out infinite}.neon{animation:opblink 2.6s ease-in-out infinite}
+@keyframes opball{0%{transform:translate(0,0)}25%{transform:translate(60px,-20px)}50%{transform:translate(-40px,25px)}75%{transform:translate(90px,15px)}100%{transform:translate(0,0)}}.ball{animation:opball 6s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -1999,7 +2011,7 @@ function doPrestige(){if(!canSell())return;
   MIS.forEach(m=>{if(m[0]!=='reb'&&!S.ach[m[0]]){try{const[v,t]=m[2]();if(v>=t)S.ach[m[0]]=1}catch(e){}}});keep.ach=S.ach;
   S=Object.assign(fresh(),keep);g2();syncCC();S.cash=5000;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. You get $5,000 and all income is now +'+Math.round((legacyMult()-1)*100)+'% forever')}
 /* ---------- what's new ---------- */
-const VER=3;
+const VER=4;
 const NEWS=[['Sell your empire','Max out your empire, sell up and start again. Each sale gives $5,000 and +10% income forever.'],['Achievements','Over 60 trophies to unlock in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them to win 2 minutes of income, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
 function bootV2(){if(!S.empire){S.seenVer=VER;return}if((S.seenVer||0)<VER){ui.sheet={t:'news'};renderSheet()}else if(dailyReady()){ui.sheet={t:'daily'};renderSheet()}}
 /* ---------- sheets ---------- */
@@ -2751,8 +2763,208 @@ Object.assign(A,{
 });
 
 /* ---------- 6. what's new ---------- */
-NEWS.length=0;NEWS.push(['Dragon cards','Complete a Craydons master set to unlock that set’s 1 of 1 dragon card. Six to find, none can be sold.'],['Craydons master chain','Collect every Craydons card to unlock a gold chain that shows any card on your avatar, forever, even after selling your empire.'],['Phones','Buy 10 phones for your avatar, from a flip phone to a diamond-encrusted one.'],['Name your businesses','Tap Rename on any business you own to give it your own name.'],['Tournament prizes','1st place wins 10 minutes of income, 2nd 5, 3rd 3 and everyone else 1.'],['Selling your empire','Every business you can open must be at 100% before you can sell.']);
+NEWS.length=0;NEWS.push(['Every business comes alive','Each business now has its own live screen: supermarket specials, oil storage trading, weapons contracts, casino VIPs, tech launches, bank interest rates, football matchdays and space missions.'],['Dragon cards','Complete a Craydons master set to unlock that set’s 1 of 1 dragon card. Six to find, none can be sold.'],['Craydons master chain','Collect every Craydons card to unlock a gold chain that shows any card on your avatar, forever, even after selling your empire.'],['Phones','Buy 10 phones for your avatar, from a flip phone to a diamond-encrusted one.'],['Name your businesses','Tap Rename on any business you own to give it your own name.'],['Tournament prizes','1st place wins 10 minutes of income, 2nd 5, 3rd 3 and everyone else 1.'],['Selling your empire','Every business you can open must be at 100% before you can sell.']);
 syncCC();
+
+/* ===== p26: every business gets its own interactive screen ===== */
+const ops=b=>{if(!S.ops)S.ops={};return S.ops[b]||(S.ops[b]={})};
+let OPBOOT=true;setTimeout(()=>{OPBOOT=false},0); /* the offline catch-up runs at boot without any boosts */
+const nowT=()=>Date.now();
+const mmss=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const cd=(t,pre='')=>`<b data-cd="${t}" data-pre="${pre}">${pre}${mmss(t-nowT())}</b>`;
+const bizNow=b=>bizInc(b); /* this business's income per minute right now, with every bonus */
+const opLv=b=>S[b].lv.reduce((a,l)=>a+l,0);
+const lvOf=(b,i)=>S[b].lv[i]||0;
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const OPSF='font-family="IBM Plex Sans,Helvetica,Arial,sans-serif"';
+const sceneWrap=(inner,defs='')=>`<svg class="opscene" viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${inner}</svg>`;
+const chip=(k,v)=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`;
+
+/* --- temporary boosts on one business --- */
+const boostOf=b=>{const o=ops(b);return o.bu&&o.bu>nowT()?o:null};
+const setBoost=(b,m,ms,why)=>{const o=ops(b);o.bm=m;o.bu=nowT()+ms;o.bw=why};
+
+/* ===== 1. Supermarket: weekly specials ===== */
+const SPC_CD=180000;
+inc.market=()=>{if(!S.market.own)return 0;const sp=ops('market').sp;return S.market.lv.reduce((a,l,i)=>a+aTot('market',i,l)*(sp===i&&l>0?2:1),0)};
+function sceneMarket(){const T=S.market,sp=ops('market').sp,open=T.lv.filter(l=>l>0).length;
+  let s=`<rect width="360" height="170" fill="url(#mkS)"/><rect y="128" width="360" height="42" fill="#3a3f45"/><path d="M0 134H360" stroke="#f4f1ea55" stroke-dasharray="14 10"/>
+  <rect x="40" y="40" width="280" height="92" rx="4" fill="#f4f1ea"/><path d="M34 40H326L318 26H42Z" fill="#2f7d5b"/><rect x="120" y="28" width="120" height="16" rx="3" fill="#fff"/><text x="180" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#2f7d5b" ${OPSF}>${esc(BIZNAME.market).slice(0,22)}</text>
+  <rect x="52" y="50" width="256" height="70" rx="2" fill="#cfe8f5"/>`;
+  AISLES.forEach((a,i)=>{const l=T.lv[i],x=56+i*25,rows=Math.ceil(l/10);s+=`<rect x="${x}" y="56" width="21" height="60" fill="${l?'#e9e2d2':'#b9c2c9'}"/>`;
+    for(let r=0;r<5;r++){s+=`<rect x="${x+1}" y="${110-r*12}" width="19" height="2" fill="#8a6a3b"/>`;if(r<rows)for(let k=0;k<4;k++)s+=`<rect x="${x+2+k*4.6}" y="${102-r*12}" width="3.6" height="7" rx=".8" fill="${a[2]}" opacity="${.65+.35*((k+r)%2)}"/>`}
+    if(sp===i&&l)s+=`<rect x="${x-1}" y="54" width="23" height="64" fill="none" stroke="#f0b90b" stroke-width="2"/><text x="${x+10.5}" y="52" text-anchor="middle" font-size="7" font-weight="800" fill="#c43b2f" ${OPSF}>SALE</text>`});
+  for(let k=0;k<Math.min(8,1+open);k++)s+=`<g class="walk" style="animation-delay:${-k*1.7}s;animation-duration:${10+k%3*3}s"><circle cx="0" cy="141" r="3.4" fill="#f6d3b3"/><rect x="-3.5" y="144" width="7" height="10" rx="2" fill="${['#c43b2f','#3b6fd8','#2f7d5b','#e9b92f','#6b5bb8'][k%5]}"/><rect x="4" y="147" width="8" height="6" rx="1" fill="none" stroke="#c8ccd2"/></g>`;
+  return sceneWrap(s,`<linearGradient id="mkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#e8f6ff"/></linearGradient>`)}
+function opsMarket(){const T=S.market,o=ops('market'),open=T.lv.filter(l=>l>0).length,lv=opLv('market'),wait=(o.spt||0)+SPC_CD-nowT();
+  return `<div class="card ops">${sceneMarket()}
+  <div class="stats" style="margin-top:10px">${chip('Shoppers / hour',(open?Math.round(lv*38+open*120):0).toLocaleString())}${chip('Average basket','$'+(18+open*6))}${chip('Aisles open',open+'/10')}</div>
+  <h3 style="margin-top:12px">Weekly special</h3><p class="sub">Put one aisle on special and it earns <b>×2</b>. You can change it every 3 minutes.${wait>0?` Next change in ${cd((o.spt||0)+SPC_CD)}.`:''}</p>
+  <div class="opgrid">${AISLES.map((a,i)=>{const l=T.lv[i],on=o.sp===i;return `<button class="opb ${on?'on':''}" data-act="mkspec" data-i="${i}" ${!l||on||wait>0?'disabled':''}><i style="background:${a[2]}"></i><b>${a[0]}</b><small>${on?'On special ×2':l?pm(aTot('market',i,l)*bizMul('market')*incMult()):'Closed'}</small></button>`}).join('')}</div></div>`}
+A.mkspec=d=>{const o=ops('market'),i=+d.i;if(!S.market.lv[i]||(o.spt||0)+SPC_CD>nowT())return 'nosave';o.sp=i;o.spt=nowT();toast(AISLES[i][0]+' is now on special: ×2 income');render()};
+
+/* ===== 2. Oil: store when cheap, sell when expensive ===== */
+const OIL_CAP_MIN=15;
+inc.oil=()=>S.oil.own&&!ops('oil').st?linesInc('oil'):0;
+const oilBase=()=>S.oil.own?linesInc('oil')/(S.oil.p/80)*bizMul('oil')*incMult():0; /* per minute at the $80 base price */
+const oilCap=()=>oilBase()*OIL_CAP_MIN;
+setInterval(()=>{try{if(!S.empire||!S.oil.own)return;const o=ops('oil');if(o.st){o.v=Math.min(oilCap(),(o.v||0)+oilBase()/60)}}catch(e){}},1000);
+function sceneOil(){const T=S.oil,o=ops('oil'),fill=oilCap()?Math.min(1,(o.v||0)/oilCap()):0;
+  let s=`<rect width="360" height="170" fill="url(#oS)"/><rect y="96" width="360" height="74" fill="url(#oW)"/>`;
+  for(let k=0;k<6;k++)s+=`<path d="M${k*70-20} ${112+k%3*16}q10 -4 20 0t20 0" fill="none" stroke="#ffffff30" class="wave" style="animation-delay:${-k}s"/>`;
+  RIGS.forEach((r,i)=>{const l=T.lv[i];if(!l)return;const x=22+i*36+(i%2)*6,y=100-(i%2)*10,h=22+l*.5;
+    s+=`<g><path d="M${x-8} ${y+26}V${y}M${x+8} ${y+26}V${y}M${x-8} ${y+12}H${x+8}" stroke="#4a5563" stroke-width="2"/><rect x="${x-12}" y="${y-4}" width="24" height="6" fill="#5f6b77"/><path d="M${x-5} ${y-4}L${x} ${y-4-h}L${x+5} ${y-4}" fill="none" stroke="#8a8f96" stroke-width="1.6"/><path d="M${x-4} ${y-12}H${x+4}M${x-3} ${y-20}H${x+3}" stroke="#8a8f96"/>
+     <path class="flare" d="M${x+10} ${y-6}q3 -8 0 -14q-3 6 0 14" fill="#ffb03a"/></g>`});
+  s+=`<g class="ship"><path d="M0 122H54L48 132H6Z" fill="#a33a4f"/><rect x="8" y="114" width="30" height="8" fill="#e9eef2"/><rect x="40" y="108" width="10" height="14" fill="#e9eef2"/></g>`;
+  s+=`<g transform="translate(316 30)"><rect x="-20" y="0" width="40" height="64" rx="6" fill="#2a3138" stroke="#8a8f96"/><rect x="-17" y="${3+58*(1-fill)}" width="34" height="${58*fill}" rx="3" fill="#15191d"/><rect x="-17" y="${3+58*(1-fill)}" width="34" height="3" fill="#f0b90b"/><text y="78" text-anchor="middle" font-size="9" fill="#fff" ${OPSF}>Tank ${Math.round(fill*100)}%</text></g>`;
+  return sceneWrap(s,`<linearGradient id="oS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a35b"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient><linearGradient id="oW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5f7a"/><stop offset="1" stop-color="#0b2a3c"/></linearGradient>`)}
+function opsOil(){const T=S.oil,o=ops('oil'),val=(o.v||0)*T.p/80,bpd=Math.round(opLv('oil')*1450);
+  return `<div class="card ops">${sceneOil()}
+  <div class="stats" style="margin-top:10px">${chip('Barrels / day',bpd.toLocaleString())}${chip('Oil price',fmt(T.p)+'/bbl')}${chip('In storage',fmt(val))}</div>
+  <h3 style="margin-top:12px">Storage tanks</h3><p class="sub">Price low? Store your oil instead of selling it. Your rigs stop paying while you store, and the tank sells at whatever the price is when you sell. Buy low, sell high. The tank holds ${OIL_CAP_MIN} minutes of oil and only fills while you're playing.</p>
+  <div class="ripbar" style="margin-top:10px"><button class="btn ${o.st?'':'ghost'}" data-act="oilst">${o.st?'Stop storing':'Start storing'}</button><button class="btn" data-act="oilsell" ${o.v>0?'':'disabled'}>Sell tank · ${fmt(val)}</button></div>
+  <p class="sub" style="margin-top:8px">Sell now and you get ${T.p>=80?'<b class="upc">'+Math.round((T.p/80-1)*100)+'% more</b>':'<b class="dnc">'+Math.round((1-T.p/80)*100)+'% less</b>'} than the normal $80 price.</p></div>`}
+A.oilst=()=>{const o=ops('oil');o.st=!o.st;toast(o.st?'Storing oil. Your rigs fill the tank instead of selling':'Rigs are selling to the market again');render()};
+A.oilsell=()=>{const o=ops('oil');if(!(o.v>0))return 'nosave';const g=o.v*S.oil.p/80;o.v=0;earn(g);toast('Sold your stored oil for '+fmt(g));render()};
+
+/* ===== 3. Weapons: government contracts ===== */
+const CLIENTS=['Royal Navy','Air Force','Army','Coast Guard','Allied nation','Space Command','Border Force','Special Forces'];
+function defOffers(){const o=ops('def');if(!o.of||o.ofT<nowT()){const open=ARMS.map((_,i)=>i).filter(i=>S.def.lv[i]>0);const pool=open.length?open:[0];
+  o.of=[0,1,2].map(k=>{const i=pick(pool),need=Math.min(AMAX,Math.max(1,Math.round(lvOf('def',i)*[rnd(.5,.95),rnd(.85,1.15),rnd(1,1.3)][k])+k*2)),min=[2,4,6][k];return {c:pick(CLIENTS),i,need,min,r:[.7,.75,.8][k]*min,q:Math.round(rnd(4,40))}});o.ofT=nowT()+600000}return o.of}
+function opsDef(){const o=ops('def'),c=o.ac,offers=defOffers(),done=c&&c.end<=nowT();
+  let s=`<rect width="360" height="170" fill="#0e1a22"/>`;for(let x=0;x<360;x+=18)s+=`<path d="M${x} 0V170" stroke="#2f80ed18"/>`;for(let y=0;y<170;y+=18)s+=`<path d="M0 ${y}H360" stroke="#2f80ed18"/>`;
+  ARMS.forEach((a,i)=>{const l=S.def.lv[i],x=14+(i%4)*64,y=16+Math.floor(i/4)*74;s+=`<rect x="${x}" y="${y}" width="56" height="62" rx="6" fill="${l?'#13283a':'#0b141b'}" stroke="${l?'#4fd0ff':'#24323e'}"/><text x="${x+28}" y="${y+16}" text-anchor="middle" font-size="7.5" fill="${l?'#bfe6ff':'#4a5563'}" ${OPSF}>${a[0].split(' ').slice(0,2).join(' ')}</text><text x="${x+28}" y="${y+38}" text-anchor="middle" font-size="16" font-weight="800" fill="${l?'#fff':'#3a4652'}" ${OPSF}>${l||'—'}</text><rect x="${x+8}" y="${y+48}" width="40" height="4" rx="2" fill="#24323e"/><rect x="${x+8}" y="${y+48}" width="${40*l/AMAX}" height="4" rx="2" fill="#4fd0ff"/>`});
+  s+=`<g transform="translate(310 85)"><circle r="40" fill="#0b2a1c" stroke="#3fae5a"/><circle r="26" fill="none" stroke="#3fae5a55"/><circle r="12" fill="none" stroke="#3fae5a55"/><g class="sweep"><path d="M0 0L40 0A40 40 0 0 0 28 -28Z" fill="#3fae5a55"/></g>${c&&!done?'<circle cx="14" cy="-18" r="3" fill="#ff5f5f" class="blink"/>':''}</g>`;
+  return `<div class="card ops">${sceneWrap(s)}
+  <div class="stats" style="margin-top:10px">${chip('Contracts done',(o.n||0))}${chip('Earned from contracts',fmt(o.e||0))}${chip('Product lines',S.def.lv.filter(l=>l>0).length+'/8')}</div>
+  <h3 style="margin-top:12px">Government contracts</h3>
+  ${c?`<div class="opcontract"><div class="grow"><b>${c.c}: ${c.q} × ${ARMS[c.i][0]}</b><small>${done?'Ready to deliver':'Delivering · '+cd(c.end)+' left'}</small><div class="bar mini"><i data-pg="${c.st}:${c.end}" style="width:${Math.min(100,(nowT()-c.st)/(c.end-c.st)*100)}%"></i></div></div><button class="btn" data-act="defdel" ${done?'':'disabled'}>Deliver · ${fmt(c.pay)}</button></div>`
+   :`<p class="sub">Take one contract at a time. Each needs a product line at a certain level and pays out when it's delivered. Upgrade your lines to unlock bigger contracts.</p>
+  <div class="list">${offers.map((f,k)=>{const ok=lvOf('def',f.i)>=f.need,pay=bizNow('def')*f.r;return `<div class="li"><div class="mono" style="background:${ARMS[f.i][2]}">${['S','M','L'][k]}</div><div class="grow"><b>${f.c}: ${f.q} × ${ARMS[f.i][0]}</b><small>Needs ${ARMS[f.i][0]} level ${f.need} · ${f.min} min · pays about ${fmt(pay)}</small></div><button class="btn" data-act="defacc" data-k="${k}" ${ok?'':'disabled'}>${ok?'Accept':'Lv '+f.need}</button></div>`}).join('')}</div><p class="sub" style="margin-top:6px">New contracts in ${cd(ops('def').ofT)}</p>`}</div>`}
+A.defacc=d=>{const o=ops('def');if(o.ac)return 'nosave';const f=defOffers()[+d.k];if(!f||lvOf('def',f.i)<f.need)return 'nosave';o.ac={...f,st:nowT(),end:nowT()+f.min*60000,pay:Math.round(bizNow('def')*f.r)};o.of=null;toast('Contract accepted: '+f.q+' × '+ARMS[f.i][0]);render()};
+A.defdel=()=>{const o=ops('def'),c=o.ac;if(!c||c.end>nowT())return 'nosave';earn(c.pay);o.n=(o.n||0)+1;o.e=(o.e||0)+c.pay;o.ac=null;toast('Delivered to '+c.c+'. You were paid '+fmt(c.pay));render()};
+
+/* ===== 4. Casinos: VIP high rollers ===== */
+const VIPN=['Sheikh Al-Rashid','Mr Tanaka','Countess Ivanova','Lucky Lou','Madame Chen','The Baron','Mr Okonkwo','Lady Ashford'];
+function vipTick(){const o=ops('casino');if(!S.casino.own)return false;const t=nowT();
+  if(o.vip&&o.vip.until<t){o.vip=null;o.vn=t+rnd(150000,270000);return true}
+  if(!o.vip&&(o.vn||0)<t){if(!o.vn){o.vn=t+rnd(30000,60000);return false}o.vip={n:pick(VIPN),until:t+90000};toast('A VIP high roller just arrived at your casino');return true}return false}
+function opsCasino(){const T=S.casino,o=ops('casino'),b=boostOf('casino'),v=o.vip;
+  let s=`<rect width="360" height="170" fill="url(#cS)"/>`;for(let k=0;k<40;k++)s+=`<circle cx="${(k*97)%360}" cy="${(k*53)%70}" r="${k%3?.6:1}" fill="#fff" opacity=".7"/>`;
+  CASINOS.forEach((c,i)=>{const l=T.lv[i],x=8+i*44,h=l?40+l*1.6:22,y=140-h;s+=`<rect x="${x}" y="${y}" width="38" height="${h}" fill="${l?'#1a1030':'#14161c'}" stroke="${l?c[2]:'#2a2d33'}"/>`;
+    if(l)for(let r=0;r<Math.floor(h/10)-1;r++)for(let q=0;q<3;q++)s+=`<rect x="${x+6+q*10}" y="${y+6+r*10}" width="6" height="5" fill="${(r+q+i)%3?'#ffd27a':c[2]}" opacity="${(r*q+i)%4?.9:.35}"/>`;
+    if(l)s+=`<rect x="${x+2}" y="${y-9}" width="34" height="8" rx="2" fill="${c[2]}" class="neon"/><text x="${x+19}" y="${y-3}" text-anchor="middle" font-size="5.5" font-weight="800" fill="#fff" ${OPSF}>${c[0].split(' ')[0].toUpperCase()}</text>`});
+  s+=`<rect y="140" width="360" height="30" fill="#0b0b10"/><path d="M0 152H360" stroke="#f0b90b55" stroke-dasharray="10 8"/>`;
+  if(v)s+=`<g class="limo"><rect x="0" y="143" width="70" height="12" rx="4" fill="#15191d" stroke="#f0b90b"/><rect x="8" y="145" width="50" height="5" fill="#3b6fd8" opacity=".6"/><circle cx="12" cy="156" r="3.5" fill="#333"/><circle cx="58" cy="156" r="3.5" fill="#333"/></g>`;
+  return `<div class="card ops">${sceneWrap(s,`<linearGradient id="cS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0620"/><stop offset="1" stop-color="#3a1a5a"/></linearGradient>`)}
+  <div class="stats" style="margin-top:10px">${chip('Visitors / night',(opLv('casino')*420).toLocaleString())}${chip('Tables',opLv('casino')*6)}${chip('VIPs hosted',o.n||0)}</div>
+  <h3 style="margin-top:12px">VIP high rollers</h3>
+  ${b?`<div class="opcontract"><div class="grow"><b>${esc(o.bw||'VIP')} is playing</b><small>Casino income ×2 · ${cd(b.bu)} left</small></div><span class="tag">×2</span></div>`:
+   v?`<div class="opcontract vipc"><div class="grow"><b>${v.n} has arrived</b><small>Comp them the penthouse suite and they'll play big: ×2 casino income for 3 minutes. Leaves in ${cd(v.until)}.</small></div><button class="btn" data-act="vipcomp" ${S.cash<bizNow('casino')?'disabled':''}>Comp suite · ${fmt(bizNow('casino'))}</button></div>`:
+   `<p class="sub">High rollers turn up every few minutes while you're playing. Comp their suite (1 minute of casino income) and they play big: <b>×2 casino income for 3 minutes</b>. Next VIP in about ${cd(o.vn||nowT()+60000)}.</p>`}</div>`}
+A.vipcomp=()=>{const o=ops('casino'),v=o.vip;if(!v||v.until<nowT())return 'nosave';const c=bizNow('casino');if(!spend(c))return 'nosave';setBoost('casino',2,180000,v.n);o.n=(o.n||0)+1;o.vip=null;o.vn=nowT()+rnd(180000,300000);toast(v.n+' is playing big: casino income ×2 for 3 minutes');render()};
+
+/* ===== 5. Tech: build and launch products ===== */
+const TECHP=['Nimbus Chat','Nimbus Cloud','Nimbus Watch','Nimbus Social','Nimbus Search','Nimbus AI','Nimbus Chip','Nimbus Q'];
+const HYPE_MS=480000;
+const techHype=()=>{const o=ops('tech');if(!o.lt)return 1;const k=1-(nowT()-o.lt)/HYPE_MS;return k>0?1+.6*k:1};
+function opsTech(){const T=S.tech,o=ops('tech'),d=o.dev,ready=d&&d.end<=nowT(),hy=techHype();
+  let s=`<rect width="360" height="170" fill="url(#tS)"/>`;
+  NEWB.tech.lines.forEach((n,i)=>{const l=T.lv[i],x=10+i*43,h=l?36+l*1.7:20,y=150-h;s+=`<rect x="${x}" y="${y}" width="36" height="${h}" rx="3" fill="${l?'#bfe0ff':'#2a3b4d'}" opacity="${l?.9:.5}"/>`;if(l)for(let r=0;r<Math.floor(h/9)-1;r++)s+=`<rect x="${x+4}" y="${y+5+r*9}" width="28" height="4" fill="${NEWB.tech.c[i]}" opacity="${(r+i)%3?.55:.95}" class="${(r+i)%5?'':'blink'}"/>`});
+  s+=`<rect y="150" width="360" height="20" fill="#1a2533"/>`;
+  if(d)s+=`<g transform="translate(300 30)"><rect x="-26" y="-12" width="52" height="24" rx="6" fill="#0d1522" stroke="#4fd0ff"/><text y="4" text-anchor="middle" font-size="8" fill="#fff" ${OPSF}>${ready?'READY':'R&amp;D'}</text></g>`;
+  return `<div class="card ops">${sceneWrap(s,`<linearGradient id="tS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1f3a"/><stop offset="1" stop-color="#2f63c8"/></linearGradient>`)}
+  <div class="stats" style="margin-top:10px">${chip('Users',fmtU(opLv('tech')*2.4e6))}${chip('Products launched',o.n||0)}${chip('Hype',hy>1?'×'+hy.toFixed(2):'None')}</div>
+  <h3 style="margin-top:12px">Product launches</h3>
+  ${d?`<div class="opcontract"><div class="grow"><b>${TECHP[d.i]} ${d.v}</b><small>${ready?'Built and ready to launch':'In development · '+cd(d.end)+' left'}</small><div class="bar mini"><i data-pg="${d.st}:${d.end}" style="width:${Math.min(100,(nowT()-d.st)/(d.end-d.st)*100)}%"></i></div></div><button class="btn" data-act="techgo" ${ready?'':'disabled'}>Launch</button></div>`:
+  `<p class="sub">Pick a division to build its next product. When it's ready, launch it for a wave of hype: up to <b>×1.6 tech income</b>, fading over 8 minutes. Higher-level divisions build faster.</p>
+  <div class="opgrid">${NEWB.tech.lines.map((n,i)=>{const l=T.lv[i],ms=Math.max(60000,240000-l*3600);return `<button class="opb" data-act="techdev" data-i="${i}" ${l?'':'disabled'}><i style="background:${NEWB.tech.c[i]}"></i><b>${TECHP[i]}</b><small>${l?'Build · '+mmss(ms):'Division closed'}</small></button>`}).join('')}</div>`}
+  ${hy>1?`<p class="sub" style="margin-top:8px">Hype from your last launch: ×${hy.toFixed(2)} tech income, fading.</p>`:''}</div>`}
+A.techdev=d=>{const o=ops('tech'),i=+d.i,l=S.tech.lv[i];if(o.dev||!l)return 'nosave';const ms=Math.max(60000,240000-l*3600);o.ver=o.ver||{};o.ver[i]=(o.ver[i]||0)+1;o.dev={i,v:o.ver[i]+1,st:nowT(),end:nowT()+ms};toast('Building '+TECHP[i]+' '+(o.ver[i]+1));render()};
+A.techgo=()=>{const o=ops('tech'),d=o.dev;if(!d||d.end>nowT())return 'nosave';o.lt=nowT();o.n=(o.n||0)+1;o.dev=null;toast(TECHP[d.i]+' '+d.v+' launched! Tech income ×1.6, fading over 8 minutes');render()};
+
+/* ===== 6. Bank: set the interest rate for the economy ===== */
+const ECO=['Recession','Steady','Boom'],ECO_MS=300000;
+const ecoAt=t=>{const k=Math.floor(t/ECO_MS);const x=Math.sin(k*12.9898)*43758.5453;return Math.floor((x-Math.floor(x))*3)};
+const ecoNow=()=>ecoAt(nowT()),ecoNext=()=>ecoAt(nowT()+ECO_MS),ecoEnd=()=>(Math.floor(nowT()/ECO_MS)+1)*ECO_MS;
+const RATES=['Low','Normal','High'];
+const bankMul=()=>{const r=ops('bank').r??1,e=ecoNow(),d=Math.abs(r-e);return d===0?(e===1?1.2:1.4):d===1?1:.85};
+function opsBank(){const o=ops('bank'),r=o.r??1,e=ecoNow(),wait=(o.rt||0)+60000-nowT(),m=bankMul(),fc=(Math.abs(Math.sin(Math.floor(nowT()/ECO_MS)*7.13))<.75)?ecoNext():Math.floor(Math.abs(Math.cos(nowT()/ECO_MS))*3)%3;
+  const pts=Array.from({length:24},(_,k)=>{const t=nowT()-(23-k)*ECO_MS/4;return [15+k*14,120-ecoAt(t)*35-Math.sin(k*1.3)*6]});
+  let s=`<rect width="360" height="170" fill="#0b1f17"/><path d="M15 125H345" stroke="#ffffff22"/>${['Boom','Steady','Recession'].map((n,k)=>`<text x="6" y="${54+k*35}" font-size="7" fill="#ffffff55" ${OPSF}>${n}</text>`).join('')}
+   <path d="${pts.map((p,k)=>(k?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="${e===2?'#3fae5a':e===0?'#ff5f5f':'#f0b90b'}" stroke-width="2.4"/><circle cx="${pts[23][0]}" cy="${pts[23][1]}" r="4" fill="#fff" class="blink"/>
+   <g transform="translate(290 40)"><path d="M-40 0L0 -18L40 0Z" fill="#c8921a"/>${[-30,-15,0,15,30].map(x=>`<rect x="${x-3}" y="2" width="6" height="26" fill="#e9eef2"/>`).join('')}<rect x="-42" y="28" width="84" height="5" fill="#c8921a"/></g>`;
+  return `<div class="card ops">${sceneWrap(s)}
+  <div class="stats" style="margin-top:10px">${chip('Economy',ECO[e])}${chip('Your rate',RATES[r])}${chip('Bank income','×'+m.toFixed(2))}</div>
+  <h3 style="margin-top:12px">Interest rate</h3><p class="sub">Match your rate to the economy. <b>Boom → High</b>, <b>Steady → Normal</b>, <b>Recession → Low</b>. A perfect match pays up to ×1.4; the opposite costs you 15%. The economy changes in ${cd(ecoEnd())}. Analysts expect: <b>${ECO[fc]}</b> (they're right about 75% of the time).</p>
+  <div class="seg" style="margin-top:10px">${RATES.map((n,k)=>`<button class="${r===k?'on':''}" data-act="bankrate" data-v="${k}" ${wait>0&&r!==k?'disabled':''}>${n}</button>`).join('')}</div>${wait>0?`<p class="sub" style="margin-top:6px">You can change the rate again in ${cd((o.rt||0)+60000)}</p>`:''}</div>`}
+A.bankrate=d=>{const o=ops('bank'),v=+d.v;if((o.r??1)===v||(o.rt||0)+60000>nowT())return 'nosave';o.r=v;o.rt=nowT();toast('Interest rate set to '+RATES[v]);render()};
+
+/* ===== 7. Football club: matchday tactics and a league ===== */
+const CLUBS=['Northbridge United','Harbour City','Westfield Rovers','Royal Albion','Inter Southside','Athletic Valley','Dynamo Coast','Sporting Heights','Real Riverside'];
+const STY=[['Attack','Plays a high press'],['Balanced','Keeps the ball'],['Defend','Parks the bus']];
+const MATCH_MS=180000;
+function fcNext(){const o=ops('fc');if(!o.m)o.m={opp:pick(CLUBS),sty:Math.floor(Math.random()*3),at:nowT()+MATCH_MS};return o.m}
+function fcPlay(){const o=ops('fc'),m=fcNext(),tac=o.tac??1;const str=Math.min(.75,.25+opLv('fc')/400*.5),edge=((tac-m.sty+3)%3===1)?.18:tac===m.sty?0:-.12;
+  const p=Math.max(.05,Math.min(.92,str+edge)),r=Math.random();const res=r<p?'W':r<p+.22?'D':'L';
+  const g1=res==='L'?Math.floor(rnd(0,2)):Math.floor(rnd(1,4)),g2=res==='W'?Math.floor(rnd(0,g1)):res==='D'?g1:g1+1+Math.floor(rnd(0,2));
+  o.last={opp:m.opp,res,s:g1+'–'+g2};o.pts=(o.pts||0)+(res==='W'?3:res==='D'?1:0);o.gp=(o.gp||0)+1;o.form=((o.form||'')+res).slice(-5);
+  setBoost('fc',res==='W'?1.3:res==='D'?1.1:1,MATCH_MS,res==='W'?'Win bonus':'Draw bonus');
+  if(o.gp>=10){if(o.pts>=20){o.titles=(o.titles||0)+1;toast('League title won! '+o.pts+' points')}o.season=(o.season||1)+1;o.gp=0;o.pts=0}
+  o.m={opp:pick(CLUBS.filter(c=>c!==m.opp)),sty:Math.floor(Math.random()*3),at:nowT()+MATCH_MS};toast(BIZNAME.fc+' '+g1+'–'+g2+' '+m.opp);return true}
+function opsFc(){const o=ops('fc'),m=fcNext(),tac=o.tac??1,L=o.last,crowd=Math.min(1,opLv('fc')/400),b=boostOf('fc');
+  let s=`<rect width="360" height="170" fill="#0d1520"/><path d="M10 40Q180 0 350 40V150H10Z" fill="#2a3138"/>`;
+  for(let r=0;r<5;r++)for(let k=0;k<40;k++){const x=20+k*8,y=34+r*7-Math.sin(k/39*Math.PI)*16;if((k*7+r*13)%100<crowd*100)s+=`<circle cx="${x}" cy="${y}" r="2.2" fill="${['#c0263b','#fff','#e9b92f'][(k+r)%3]}"/>`}
+  s+=`<rect x="30" y="78" width="300" height="80" rx="4" fill="#2f8f4a"/>${[0,1,2,3,4,5].map(k=>`<rect x="${30+k*50}" y="78" width="25" height="80" fill="#ffffff0d"/>`).join('')}<rect x="30" y="78" width="300" height="80" rx="4" fill="none" stroke="#fff" stroke-opacity=".7"/><path d="M180 78V158" stroke="#fff" stroke-opacity=".7"/><circle cx="180" cy="118" r="14" fill="none" stroke="#fff" stroke-opacity=".7"/>
+   <circle cx="180" cy="118" r="3" fill="#fff" class="ball"/><rect x="130" y="8" width="100" height="22" rx="4" fill="#000"/><text x="180" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#f0b90b" ${OPSF}>${L?esc(L.s):'0–0'}</text>`;
+  return `<div class="card ops">${sceneWrap(s)}
+  <div class="stats" style="margin-top:10px">${chip('Season '+(o.season||1),(o.pts||0)+' pts · '+(o.gp||0)+'/10')}${chip('Form',o.form||'—')}${chip('Titles',o.titles||0)}</div>
+  ${L?`<p class="sub" style="margin-top:8px">Last match: <b>${L.res==='W'?'Won':L.res==='D'?'Drew':'Lost'} ${esc(L.s)}</b> vs ${L.opp}${b?` · ${b.bw.toLowerCase()} ×${b.bm} income for ${cd(b.bu)}`:''}</p>`:''}
+  <h3 style="margin-top:12px">Next match: ${m.opp}</h3><p class="sub">Kick-off in ${cd(m.at)}. Scouts say they <b>${STY[m.sty][1].toLowerCase()}</b>. Attack beats Defend, Defend beats Balanced, Balanced beats Attack. A win gives ×1.3 club income until the next match. Win 20+ points in a 10-game season for the title. Upgrade departments to make the squad stronger.</p>
+  <div class="seg" style="margin-top:10px">${STY.map(([n],k)=>`<button class="${tac===k?'on':''}" data-act="fctac" data-v="${k}">${n}</button>`).join('')}</div></div>`}
+A.fctac=d=>{ops('fc').tac=+d.v;render()};
+
+/* ===== 8. Space: mission control ===== */
+const MISS=[['Low orbit test',0,1,.5],['Satellite deploy',1,2,.6],['Rocket landing',2,3,.65],['Station resupply',3,3,.7],['Moon landing',4,4,.75],['Asteroid haul',5,5,.8],['Mars mission',6,6,.85],['Tourist flight',7,2,.7]];
+function opsSpace(){const T=S.space,o=ops('space'),M=o.mis,done=M&&M.end<=nowT();const pr=M?Math.min(1,(nowT()-M.st)/(M.end-M.st)):0;
+  let s=`<rect width="360" height="170" fill="#05070f"/>`;for(let k=0;k<70;k++)s+=`<circle cx="${(k*131)%360}" cy="${(k*71)%170}" r="${k%4?.5:1.1}" fill="#fff" opacity="${.3+(k%5)/7}"/>`;
+  s+=`<circle cx="40" cy="190" r="70" fill="#2f63c8"/><circle cx="40" cy="190" r="70" fill="none" stroke="#7ad0ff55" stroke-width="6"/><circle cx="300" cy="40" r="16" fill="#c9c9c9"/><circle cx="294" cy="36" r="3" fill="#aaa"/><circle cx="330" cy="120" r="10" fill="#c0563b"/>
+   <path id="sArc" d="M60 130Q170 -10 300 40" fill="none" stroke="#ffffff30" stroke-dasharray="4 5"/>`;
+  if(M){const t=pr,x=(1-t)*(1-t)*60+2*(1-t)*t*170+t*t*300,y=(1-t)*(1-t)*130+2*(1-t)*t*-10+t*t*40;s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-40+t*80).toFixed(0)})"><path d="M0 -9L4 0V7H-4V0Z" fill="#e9eef2"/><path d="M-2 7L0 14L2 7Z" fill="#ffb03a" class="flare"/></g>`}
+  NEWB.space.lines.forEach((n,i)=>{if(T.lv[i])s+=`<circle cx="${70+i*12}" cy="160" r="3" fill="${NEWB.space.c[i]}"/>`});
+  return `<div class="card ops">${sceneWrap(s)}
+  <div class="stats" style="margin-top:10px">${chip('Missions flown',o.n||0)}${chip('Success rate',o.n?Math.round((o.ok||0)/o.n*100)+'%':'—')}${chip('Programs',T.lv.filter(l=>l>0).length+'/8')}</div>
+  <h3 style="margin-top:12px">Mission control</h3>
+  ${M?`<div class="opcontract"><div class="grow"><b>${MISS[M.i][0]}</b><small>${done?'Mission complete. Check the result':'In flight · '+cd(M.end)+' left · '+Math.round(M.p*100)+'% chance of success'}</small><div class="bar mini"><i data-pg="${M.st}:${M.end}" style="width:${pr*100}%"></i></div></div><button class="btn" data-act="spdone" ${done?'':'disabled'}>Result</button></div>`:
+  `<p class="sub">Launch one mission at a time. Each needs a program open, and higher levels make success more likely. Success pays out; a failed launch pays nothing.</p>
+  <div class="list">${MISS.map(([n,li,min,r],k)=>{const l=T.lv[li],p=Math.min(.97,.55+l*.009),pay=bizNow('space')*min*r;return `<div class="li"><div class="mono" style="background:${NEWB.space.c[li]}">${k+1}</div><div class="grow"><b>${n}</b><small>${l?min+' min · '+Math.round(p*100)+'% success · pays '+fmt(pay):'Needs '+NEWB.space.lines[li]}</small></div><button class="btn" data-act="spgo" data-k="${k}" ${l?'':'disabled'}>Launch</button></div>`}).join('')}</div>`}</div>`}
+A.spgo=d=>{const o=ops('space');if(o.mis)return 'nosave';const k=+d.k,[n,li,min,r]=MISS[k],l=S.space.lv[li];if(!l)return 'nosave';o.mis={i:k,st:nowT(),end:nowT()+min*60000,p:Math.min(.97,.55+l*.009),pay:Math.round(bizNow('space')*min*r)};toast(n+' launched');render()};
+A.spdone=()=>{const o=ops('space'),M=o.mis;if(!M||M.end>nowT())return 'nosave';o.n=(o.n||0)+1;const ok=Math.random()<M.p;if(ok){o.ok=(o.ok||0)+1;earn(M.pay);toast(MISS[M.i][0]+' succeeded! You earned '+fmt(M.pay))}else toast(MISS[M.i][0]+' failed. The rocket was lost');o.mis=null;render()};
+
+/* ===== 9. Tobacconist: store map ===== */
+function opsTob(){const T=S.tob,n=T.n,got=T.p.filter(Boolean).length;
+  let s=`<rect width="360" height="170" fill="#e8e2d6"/>`;for(let k=0;k<9;k++)s+=`<path d="M${k*45} 0V170" stroke="#d2c8b6" stroke-width="5"/>`;for(let k=0;k<5;k++)s+=`<path d="M0 ${k*40+10}H360" stroke="#d2c8b6" stroke-width="5"/>`;
+  SUBS.slice(0,TOBMAX).forEach((nm,i)=>{const x=22+(i%9)*40,y=30+Math.floor(i/9)*46,on=i<n;s+=`<g transform="translate(${x} ${y})"><path d="M-10 0L0 -9L10 0V10H-10Z" fill="${on?'#8a4a1f':'#bfb6a6'}"/><rect x="-3" y="3" width="6" height="7" fill="${on?'#ffd27a':'#d8d0c2'}"/>${on?`<circle cx="9" cy="-7" r="3" fill="#3fae5a"/>`:''}<text y="20" text-anchor="middle" font-size="5.5" fill="#5a4a3a" ${OPSF}>${nm.split(' ')[0]}</text></g>`});
+  return `<div class="card ops">${sceneWrap(s)}<div class="stats" style="margin-top:10px">${chip('Stores open',n+'/'+TOBMAX)}${chip('Brands stocked',got+'/'+TOBP.length)}${chip('Customers / day',(n*340+got*55).toLocaleString())}</div></div>`}
+
+/* ===== wiring ===== */
+const OPSV={market:opsMarket,oil:opsOil,def:opsDef,casino:opsCasino,tech:opsTech,bank:opsBank,fc:opsFc,space:opsSpace};
+{const bm=bizMul;bizMul=function(k){let m=bm(k);if(OPBOOT)return m;const b=boostOf(k);if(b)m*=b.bm;if(k==='bank'&&S.bank&&S.bank.own)m*=bankMul();if(k==='tech')m*=techHype();return m}}
+{const vl=vLines;vLines=function(b){const o=vl(b);if(!S[b].own||!OPSV[b])return o;const k=o.indexOf('</div>',o.indexOf('<span class="tag money">'))+6;let p='';try{p=OPSV[b]()}catch(e){p=''}return o.slice(0,k)+p+o.slice(k)}}
+{const vt=vTob;vTob=function(){const o=vt();if(!S.tob.own)return o;const k=o.indexOf('</div>',o.indexOf('<span class="tag money">'))+6;return o.slice(0,k)+opsTob()+o.slice(k)}}
+/* live timers + state changes every second */
+setInterval(()=>{try{if(!S.empire)return;let ch=false;const t=nowT();
+  ch=vipTick()||ch;
+  if(S.fc&&S.fc.own){const m=fcNext();if(m.at<=t)ch=fcPlay()||ch}
+  const d=ops('def');if(d.ac&&d.ac.end<=t&&!d.ac.told){d.ac.told=1;toast('Contract ready to deliver: '+d.ac.c);ch=true}
+  const te=ops('tech');if(te.dev&&te.dev.end<=t&&!te.dev.told){te.dev.told=1;toast(TECHP[te.dev.i]+' is ready to launch');ch=true}
+  const sp=ops('space');if(sp.mis&&sp.mis.end<=t&&!sp.mis.told){sp.mis.told=1;toast(MISS[sp.mis.i][0]+' has landed. Check the result');ch=true}
+  if(ui.view!=='biz')return;
+  const ae=document.activeElement,typing=ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA');
+  if(ch&&OPSV[ui.biz]&&!ui.sheet&&!typing){const y=window.scrollY;render();window.scrollTo(0,y);return}
+  document.querySelectorAll('[data-cd]').forEach(e=>{const left=+e.dataset.cd-t;e.textContent=(e.dataset.pre||'')+mmss(left);if(left<=0&&!e.dataset.z){e.dataset.z=1;if(OPSV[ui.biz]&&!ui.sheet&&!typing)setTimeout(()=>{const y=window.scrollY;render();window.scrollTo(0,y)},50)}});
+  document.querySelectorAll('[data-pg]').forEach(e=>{const[a,b]=e.dataset.pg.split(':').map(Number);e.style.width=Math.min(100,(t-a)/(b-a)*100)+'%'});
+}catch(e){}},1000);
 
 /* ---------- loop ---------- */
 {const now=Date.now();
@@ -2784,7 +2996,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796029440';
+(function(){const BUILD='1796031221';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
