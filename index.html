@@ -348,7 +348,7 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 .tapinfo .btn{width:100%}#upTap{display:block}
 /* mini cards */
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.mini{display:grid;gap:4px;text-align:left;color:var(--ink);border:0;min-height:176px;align-content:start;position:relative;overflow:hidden}
+.minic{display:grid;gap:4px;text-align:left;color:var(--ink);border:0;min-height:176px;align-content:start;position:relative;overflow:hidden}
 .mh{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);justify-content:space-between}.mh>span:first-child{color:var(--ink)}
 .tok{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 11px "IBM Plex Sans",sans-serif}
 .mv{font-size:21px;font-weight:700;margin-top:8px}.mv small{font-size:12px;color:var(--mute);font-weight:500}.mc{font-size:13.5px;font-weight:500}
@@ -405,7 +405,7 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 #cash{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.brow .btn{flex:none}
 .sheet:has(.trd) .sheet-card{height:100dvh;max-height:100dvh;border-radius:0;border:0}
 .arow .grow{flex:1}.tapcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px}
-.mbars{height:34px}.mini{min-height:184px}
+.mbars{height:34px}.minic{min-height:184px}
 .top.compact #cash{font-size:24px!important}.top.compact .pnl{white-space:nowrap;flex:none}
 .nav{grid-template-columns:repeat(7,minmax(0,1fr));padding-left:2px;padding-right:2px}.nav button{font-size:10.5px;min-height:52px;letter-spacing:-.1px;white-space:nowrap}.nav button svg{width:23px;height:23px}
 .egrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}.egrid small{display:block;color:var(--mute);font-size:12px}.egrid b{font-size:16px;font-weight:600}
@@ -606,8 +606,8 @@ const taxiSvg=(c,empty)=>empty?`<svg viewBox="0 0 64 36"><path d="M6 22q0-6 6-7l
 `<svg viewBox="0 0 64 36"><ellipse cx="32" cy="32" rx="28" ry="2.5" fill="#0002"/><rect x="26" y="2" width="12" height="5" rx="1.5" fill="#1c1c1c"/><text x="32" y="6.2" font-size="3.6" fill="${c}" text-anchor="middle" font-family=""IBM Plex Sans",system-ui,sans-serif" font-weight="700">TAXI</text><path d="M6 22q0-6 6-7l6-7q2-2 6-2h16q4 0 6 2l6 7q6 1 6 7v5H6z" fill="${c}"/><path d="M20 15l4-6h7v6zM34 15V9h7l4 6z" fill="#cfe3f1"/><path d="M6 21h52" stroke="#0002"/><circle cx="17" cy="27" r="5" fill="#1b1b1b"/><circle cx="47" cy="27" r="5" fill="#1b1b1b"/><circle cx="17" cy="27" r="2" fill="#9aa"/><circle cx="47" cy="27" r="2" fill="#9aa"/><rect x="54" y="18" width="4" height="2.5" rx="1" fill="#fff6c8"/></svg>`;
 /* ---------- real photos (Unsplash, free licence). Blocked hosts fall back to the drawn art ---------- */
 const PH={air:'1758418947217-1de525922ffa',def:'1551796880-ddd03f861ae7',space:'1517976487492-5750f3195933',fc:'1522778119026-d647f0596c20',oil:'1578356058390-f58c575337a2',tob:'1505460932124-165b2d436f5c',sydney:'1692734762049-3cf70ef95cf5',tech:'1606857521015-7f9fcf423740',market:'1578916171728-46686eac8d58',team:'1781650104690-a5309d91a26b',bank:'1501167786227-4cba60f6d58f',casino:'1676854254200-895a9e6b8c4c',taxi:'1630717285906-29364ffacea0',p0:'1702014862053-946a122b920d',p1:'1783401735455-83e9119aaf60',p2:'1515263487990-61b07816b324',p3:'1781264896328-c7ce738762fc',p4:'1773536291669-37163d1279e3',p5:'1588880331179-bc9b93a8cb5e',p6:'1781797221329-c3d083ab6d99',p7:'1643297551340-19d8ad4f20ad',p8:'1776363284806-873eeef565a7',p9:'1706808849780-7a04fbac83ef',p10:'1551882547-ff40c63fe5fa',p11:'1621831337128-35676ca30868',p12:'1772760224872-db7c8f49404a',p13:'1758260193408-3d7164c318b0',p14:'1785433080117-8d31d0ef9031',c0:'1663852408695-f57f4d75a536',c1:'1580273916550-e323be2ae537',c2:'1767749995450-7b63ab7cd4fd',c3:'1781100881158-eab95d73bd36',c4:'1542362567-b07e54358753',c5:'1783888482392-37da973d2fdc',c6:'1652625177470-5cae32eeb2af',c7:'1770752522478-fca65a74a1c9',j0:'1636495111363-40fbd828496c',j1:'1474302770737-173ee21bab63',j2:'1783098269685-49990ec0f9c9',j3:'1616620418290-81a162f05e5d',j4:'1684838200815-36eef38f353c',j5:'1571086291540-b137111fa1c7',h0:'1757031009648-59e006583698',h1:'1559414059-34fe0a59e57a',h2:'1781122655222-961f6c9845a3',h3:'1613490493576-7fde63acd811',h4:'1786684937985-65302858505b',h5:'1516091877740-fde016699f2c',h6:'1561660152-87c5d8303d03',h7:'1680874261352-ed1ee3d1cf01'};
-const phUrl=(k,w)=>'https://images.unsplash.com/photo-'+PH[k]+'?w='+w+'&q=70&auto=format&fit=crop';
-const photo=(k,w,cls,fb)=>PH[k]?`<div class="ph ${cls||''}"><img src="${phUrl(k,w)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nf');this.parentNode.parentNode.classList.remove('hasph')">${fb?`<div class="fb">${fb}</div>`:''}</div>`:(fb||'');
+const phUrl=(k,w)=>'ph-'+k+'.jpg';
+const photo=(k,w,cls,fb)=>PH[k]?`<div class="ph ${cls||''}"><img src="${phUrl(k,w)}" alt="" onerror="this.parentNode.classList.add('nf');this.parentNode.parentNode.classList.remove('hasph')">${fb?`<div class="fb">${fb}</div>`:''}</div>`:(fb||'');
 const bldg0=i=>{const g=Math.floor(i/4),h=8+g*1.5,w=g>10?12:18,x=(32-w)/2;let win='';for(let y=32-h+3;y<30;y+=4)for(let xx=x+3;xx<x+w-2;xx+=5)win+=`<rect x="${xx}" y="${y}" width="2" height="2" fill="#fff9"/>`;
   return `<svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><rect width="32" height="32" rx="10" fill="var(--soft)"/><rect x="${x}" y="${32-h}" width="${w}" height="${h}" rx="1.5" fill="var(--brand)"/>${win}</svg>`};
 const bldg=i=>photo('p'+Math.floor(i/4),160,'pth',bldg0(i));
@@ -2025,9 +2025,9 @@ function vHome3(){const lv=S.tapLvl;
   <div id="homeStats">${vHomeStats()}</div>`}
 function homeCards(){const ih=HIST.map(h=>h.i),cur=ih[ih.length-1]||0,base=ih[Math.max(0,ih.length-13)]||cur,ch=base?(cur/base-1)*100:0;
   const me=netWorth(),rw=S.rv.w||1,p=me/rw,g0=HIST.slice(-8).map(h=>h.r?h.w/h.r:p),gaps=[...Array(Math.max(0,8-g0.length)).fill(g0[0]),...g0],mx=Math.max(...gaps,.0001);
-  return `<div class="duo"><button class="card mini" data-act="nav" data-v="biz"><div class="mh" style="justify-content:flex-start"><span class="tok" style="background:var(--brand);color:var(--brandInk)">${ico('coins',16)}</span><span style="color:var(--ink)">Income</span></div>
+  return `<div class="duo"><button class="card minic" data-act="nav" data-v="biz"><div class="mh" style="justify-content:flex-start"><span class="tok" style="background:var(--brand);color:var(--brandInk)">${ico('coins',16)}</span><span style="color:var(--ink)">Income</span></div>
     <b class="mv">${fmt(cur)}<small>/min</small></b><span class="${ch>=0?'upc':'dnc'} mc">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span>${area(ih.length>1?ih:[cur*.9,cur],150,54,ch>=0?'var(--up)':'var(--red)')}</button>
-  <button class="card mini" data-act="hq" data-v="rival"><div class="mh"><span>Rival race</span><span class="sub">›</span></div><div class="row" style="gap:8px;align-items:center;margin-top:6px"><span class="tok" style="background:#c0263b">${rvName().split(' ').map(x=>x[0]).join('').slice(0,2)}</span><b class="mv" style="font-size:17px">${esc(rvName().split(' ')[0])}</b></div>
+  <button class="card minic" data-act="hq" data-v="rival"><div class="mh"><span>Rival race</span><span class="sub">›</span></div><div class="row" style="gap:8px;align-items:center;margin-top:6px"><span class="tok" style="background:#c0263b">${rvName().split(' ').map(x=>x[0]).join('').slice(0,2)}</span><b class="mv" style="font-size:17px">${esc(rvName().split(' ')[0])}</b></div>
     <span class="${p>=1?'upc':'dnc'} mc">You're at ${(p*100).toFixed(1)}%</span><div class="mbars">${gaps.map((g,k)=>`<i style="height:${Math.max(8,g/mx*100)}%;background:${k&&g<gaps[k-1]?'var(--red)':'var(--up)'}"></i>`).join('')}</div><small class="sub">${fmt(Math.max(0,rw-me))} to pass</small></button></div>`}
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function homeCal(){const now=new Date(),dow=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-dow);
@@ -2172,12 +2172,12 @@ const bizPill=()=>`<div class="pill"><div><button class="${ui.view==='biz'?'on':
 /* ===== v3.1: empire-first home ===== */
 const BTOK={taxi:'TX',tob:'TB',market:'SM',team:'SB',oil:'OIL',def:'DEF',air:'AIR',casino:'CAS',tech:'TEC',bank:'BNK',fc:'FC',space:'SPC'};
 const bizInc=b=>b==='team'?0:(inc[b]?inc[b]()*bizMul(b)*incMult():0);
-const thumb=(k,fb)=>PH[k]?`<span class="tok ph thumb"><img src="${phUrl(k,120)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('nf')"><b class="fb">${fb}</b></span>`:`<span class="tok" style="background:${tokCol(fb)}">${fb}</span>`;
+const thumb=(k,fb)=>PH[k]?`<span class="tok ph thumb"><img src="${phUrl(k,120)}" alt="" onerror="this.parentNode.classList.add('nf')"><b class="fb">${fb}</b></span>`:`<span class="tok" style="background:${tokCol(fb)}">${fb}</span>`;
 function homeCards(){const ih=HIST.map(h=>h.i),cur=ih[ih.length-1]||0,base=ih[Math.max(0,ih.length-13)]||cur,ch=base?(cur/base-1)*100:0;
   const wh=HIST.map(h=>h.w),nw=netWorth(),w0=wh[Math.max(0,wh.length-13)]||nw,wc=w0?(nw/w0-1)*100:0;
-  return `<div class="duo"><button class="card mini" data-act="nav" data-v="biz"><div class="mh" style="justify-content:flex-start"><span class="tok" style="background:var(--brand);color:var(--brandInk)">${ico('coins',16)}</span><span style="color:var(--ink)">Income</span></div>
+  return `<div class="duo"><button class="card minic" data-act="nav" data-v="biz"><div class="mh" style="justify-content:flex-start"><span class="tok" style="background:var(--brand);color:var(--brandInk)">${ico('coins',16)}</span><span style="color:var(--ink)">Income</span></div>
     <b class="mv">${fmt(cur)}<small>/min</small></b><span class="${ch>=0?'upc':'dnc'} mc">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span>${area(ih.length>1?ih:[cur,cur],150,54,ch>=0?'var(--up)':'var(--red)')}</button>
-  <button class="card mini" data-act="nav" data-v="you"><div class="mh" style="justify-content:flex-start"><span class="tok" style="background:#2ebd85">${ico('wallet',16)}</span><span style="color:var(--ink)">Net worth</span></div>
+  <button class="card minic" data-act="nav" data-v="you"><div class="mh" style="justify-content:flex-start"><span class="tok" style="background:#2ebd85">${ico('wallet',16)}</span><span style="color:var(--ink)">Net worth</span></div>
     <b class="mv">${fmt(nw)}</b><span class="${wc>=0?'upc':'dnc'} mc">${wc>=0?'▲':'▼'} ${Math.abs(wc).toFixed(2)}%</span>${area(wh.length>1?wh:[nw,nw],150,54,'#3b82f6')}</button></div>`}
 function vEmpireOverview(){const rl=richList(),rank=rl.findIndex(x=>x.me)+1,ab=rank>1?rl[rank-2]:null,own=BIZK.filter(b=>S[b].own).length,props=S.props.filter(Boolean).length,tab=ui.etab||'biz';
   const tot=income()+autoRate()||1;
@@ -2205,7 +2205,7 @@ A.etab=d=>{ui.etab=d.v;const h=$('#homeStats');if(h)h.innerHTML=vHomeStats();ret
  if(offG>0)setTimeout(()=>toast('While you were away you earned '+fmt(offG)+offTxt()),400);
  if(S.team.tour&&S.team.tour.start<now-3600000)S.team.tour.start=now-3600000;
  processTour(now);}
-render();showStart();bootV2();
+window.__phCache=Object.keys(PH).map(k=>{const i=new Image();i.src=phUrl(k);return i});render();showStart();bootV2();
 /* earnings accrue continuously: every 5 ms of game time pays income/12000, drawn every screen frame */
 let lastAcc=Date.now();
 function accrue(){const now=Date.now(),dt=Math.min(now-lastAcc,5000);if(dt>=5){const steps=Math.floor(dt/5);earn(income()/12000*steps);lastAcc+=steps*5;$('#cash').textContent=cashText()}mapTick(now);requestAnimationFrame(accrue)}
@@ -2227,7 +2227,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796005351';
+(function(){const BUILD='1796005710';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
