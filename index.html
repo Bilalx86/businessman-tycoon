@@ -562,7 +562,7 @@ const BIZK=['taxi','tob','market','team','oil','def','air','casino'];
 const empirePct=()=>(BIZK.reduce((a,b)=>a+bizPct(b),0)+propPct())/(BIZK.length+1);
 const pctTxt=x=>{const v=x*100;return (v>=100?'100':v>=10||v===0?Math.floor(v):v.toFixed(1))+'%'};
 function doneCard(b){const own=S[b].own,x=bizPct(b),e=empirePct();
-  return `<div class="card done ${PH[b]?'hasph':''}">${photo(b,900,'pbg')}<div class="row"><div class="grow"><small class="sub">${BIZNAME[b]}</small><div class="big" style="font-size:26px">${own?pctTxt(x):'Not owned'}<span class="sub" style="font-size:13px;font-weight:500"> ${own?'complete':''}</span></div></div><div style="text-align:right"><small class="sub">Whole empire</small><div class="big" style="font-size:20px">${pctTxt(e)}</div></div></div>
+  return `<div class="card done ${PH[b]&&own?'hasph':''}">${own?photo(b,900,'pbg'):''}<div class="row"><div class="grow"><small class="sub">${BIZNAME[b]}</small><div class="big" style="font-size:26px">${own?pctTxt(x):'Not owned'}<span class="sub" style="font-size:13px;font-weight:500"> ${own?'complete':''}</span></div></div><div style="text-align:right"><small class="sub">Whole empire</small><div class="big" style="font-size:20px">${pctTxt(e)}</div></div></div>
   <div class="bar" style="margin-top:8px"><i style="width:${x*100}%;${x>=1?'background:var(--gold)':''}"></i></div></div>`}
 function vBiz(){
   const tabs=[['taxi','Taxi'],['tob','Tobacconist'],['market','Supermarket'],['team','Super Bowl'],['oil','Oil rigs'],['def','Weapons'],['air','Airline'],['casino','Casinos'],['tech','Tech'],['bank','Bank'],['fc','Football'],['space','Space']];
@@ -1910,7 +1910,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796004141';
+(function(){const BUILD='1796004279';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
