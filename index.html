@@ -498,9 +498,9 @@ const RIGS=[['Bass Strait',5e6,'#2b3a42'],['Timor Sea',12e6,'#34505c'],['North W
 const ARMS=[['Body armour',50e6,'#4a5563'],['Surveillance drones',120e6,'#3b6fd8'],['Radar systems',300e6,'#2f7d5b'],['Armoured vehicles',750e6,'#5b6b3a'],['Missile defence',1.8e9,'#a33a4f'],['Fighter jets',4.5e9,'#1f2a36'],['Naval destroyers',11e9,'#34505c'],['Satellites',28e9,'#6b5bb8']];
 const LINES={casino:{title:'Tycoon Casinos',unit:'casino',lines:CASINOS},market:{title:'FreshCo Supermarket',unit:'aisle',lines:AISLES},oil:{title:'Deepwell Oil',unit:'rig',lines:RIGS},def:{title:'Ironclad Defence',unit:'product line',lines:ARMS}};
 const AMAX=50,AG=1.1;
-const AGC=1.115;const lInc=(b,i)=>LINES[b].lines[i][1]*0.1*(b==='oil'?S.oil.p/80:1);
+const AGC=1.115;const lInc=(b,i)=>LINES[b].lines[i][1]*0.08*(b==='oil'?S.oil.p/80:1);
 const aCost=(b,i,l)=>nice(LINES[b].lines[i][1]*AGC**l);const aNext=(b,i,l)=>lInc(b,i)*AG**l;const aTot=(b,i,l)=>lInc(b,i)*(AG**l-1)/(AG-1);
-const TOBMAX=25;const tobCost=n=>nice(2000*1.15**n);const tobInc=n=>tobCost(n)*0.1;
+const TOBMAX=25;const tobCost=n=>nice(2000*1.15**n);const tobInc=n=>tobCost(n)*0.08;
 const TOBP=[['Rolling papers','Feather'],['Rolling papers','Kestrel'],['Rolling papers','Origami'],['Pre-rolls','Harbour Rolls'],['Pre-rolls','Ember'],['Pre-rolls','Dusk'],['Cigarettes','Corsa'],['Cigarettes','Ridgeway'],['Cigarettes','Brighton'],['Cigarettes','Sterling'],['Vapes','Cloudline'],['Vapes','Nimbus'],['Vapes','Volt Vapor'],['Vapes','Mistral']].map(([c,b],k)=>({c,b,cost:nice(1500*1.75**k)}));
 const TOBC={'Rolling papers':'#c98a3d','Pre-rolls':'#8a4a1f','Cigarettes':'#4a5563','Vapes':'#3b6fd8'};
 /* brand bonuses grow with each brand; the full chain with every brand stocked earns about $500K/min */
@@ -788,7 +788,7 @@ function vTob(){
   const n=T.n,m=tobMult(),got=T.p.filter(Boolean).length,all=got===TOBP.length;
   return `<div class="card row"><div class="grow"><h3>Corner Leaf Tobacconists</h3><p class="sub">${n} of ${TOBMAX} stores open · products ×${m.toFixed(2)} · hold to keep opening</p></div><span class="tag money">${pm(inc.tob())}</span></div>
   ${n<TOBMAX?`<div class="card row"><div class="mono" style="background:#8a4a1f">${n+1}</div><div class="grow"><b>Next store: ${SUBS[n]}</b><small class="sub money" style="display:block">+${pm(tobInc(n)*m)}</small></div><button class="btn" data-act="tob" ${S.cash<tobCost(n)?'disabled':''}>Open ${fmt(tobCost(n))}</button></div>`:'<div class="card"><h3>Every store is open</h3><p class="sub">Your chain covers all 25 suburbs.</p></div>'}
-  <div class="card"><div class="row"><div class="grow"><h3>Product range</h3><p class="sub">Each brand boosts every store's income, and pricier brands boost more. Stock all ${TOBP.length} and the whole chain earns ×3. A fully maxed chain makes about $250K/min.</p></div><div style="text-align:right"><div class="big" style="font-size:32px">×${m.toFixed(2)}</div><small class="sub">${got}/${TOBP.length} stocked</small></div></div>
+  <div class="card"><div class="row"><div class="grow"><h3>Product range</h3><p class="sub">Each brand boosts every store's income, and pricier brands boost more. Stock all ${TOBP.length} and the whole chain earns ×3. A fully maxed chain makes about $200K/min.</p></div><div style="text-align:right"><div class="big" style="font-size:32px">×${m.toFixed(2)}</div><small class="sub">${got}/${TOBP.length} stocked</small></div></div>
   <div class="bar" style="margin-top:10px"><i style="width:${got/TOBP.length*100}%;${all?'background:var(--gold)':''}"></i></div>
   <div class="list" style="margin-top:6px">${TOBP.map((p,k)=>`<div class="li"><div class="mono" style="background:${TOBC[p.c]}">${p.b.slice(0,2).toUpperCase()}</div><div class="grow"><b>${p.b}</b><small class="money">${p.c} · +${pct(TOBB[k])} all stores</small></div>${T.p[k]?'<span class="tag">Stocked</span>':`<button class="btn" data-act="tp" data-i="${k}" ${S.cash<p.cost?'disabled':''}>Stock ${fmt(p.cost)}</button>`}</div>`).join('')}</div></div>
   ${n?`<div class="card"><h3>Your stores</h3><div class="list">${Array.from({length:n},(_,k)=>`<div class="li"><div class="mono" style="background:#6b3f12">${k+1}</div><div class="grow"><b>${SUBS[k]}</b><small class="money">${pm(tobInc(k)*m)}</small></div></div>`).reverse().join('')}</div></div>`:''}`;
@@ -1942,7 +1942,7 @@ const MIS=[['tap1','Tap 100 times',()=>[S.taps,100],1e3],['auto','Buy an autocli
   ['rv1','Beat your first rival',()=>[S.rv.lvl,1],1e6],['rv2','Beat 5 rivals',()=>[S.rv.lvl,5],1e10],['coll','Complete a collection',()=>[COLL.filter(c=>{const[v,t]=c[2]();return v>=t}).length,1],1e9],
   ['daily7','Log in 7 days in a row',()=>[S.daily.best,7],1e7],
   ['reb','Sell your empire (pays every time)',()=>[(S.pres||0)>(S.rebClaimed||0)?1:0,1],5000]];
-const misRew=m=>m[0]==='reb'?5000:(S.pres||0)>0?Math.round((income()+autoRate())*2):Math.max(m[3],Math.round((income()+autoRate())*2));
+const misRew=m=>m[0]==='reb'?5000:(S.pres||0)>0?Math.round((income()+autoRate())*0.8):Math.round(Math.max(m[3]*0.4,(income()+autoRate())*0.8));
 const misState=m=>{if(m[0]==='reb')return (S.pres||0)>(S.rebClaimed||0)?'ready':(S.pres?'done':'open');if(S.ach[m[0]])return 'done';const[v,t]=m[2]();return v>=t?'ready':'open'};
 const misReady=()=>MIS.filter(m=>misState(m)==='ready').length;
 /* ---------- daily ---------- */
@@ -2418,7 +2418,7 @@ Object.assign(A,{
 {const mk=A.botmake,cb=A.cbuyx,csx=A.csellx;A.botmake=()=>{calm();setTimeout(()=>{mk();const bb=$('#botbox');if(bb&&bb.scrollIntoView)bb.scrollIntoView({block:'nearest'})},60)};A.cbuyx=()=>{const v=($('#camt')||{}).value;calm();const r=cb();return r};A.csellx=()=>{calm();return csx()}}
 
 /* ===== v3.2: harder economy ===== */
-TAXIS.forEach(t=>t[2]=nice(t[2]*.4));PLANES.forEach(t=>t[2]=nice(t[2]*.5));
+TAXIS.forEach(t=>t[2]=nice(t[2]*.4*.8));PLANES.forEach(t=>t[2]=nice(t[2]*.5*.8));
 PROPS.forEach(p=>p.rent=nice(p.rent*.6));STOCKS.forEach(s=>s.y=s.y/2);
 /* ===== blackjack: 3D table with dealer Sharlene ===== */
 const SHARLENE=`<svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true"><defs><radialGradient id="shSk" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f3c9a8"/><stop offset="1" stop-color="#d9a07a"/></radialGradient><linearGradient id="shHr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a3420"/><stop offset="1" stop-color="#2e1a10"/></linearGradient></defs>
@@ -2517,7 +2517,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796016338';
+(function(){const BUILD='1796016475';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
