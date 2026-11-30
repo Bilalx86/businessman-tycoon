@@ -2558,7 +2558,7 @@ function dragonSvg(s,w=250,anim=true,locked=false){
    <radialGradient id="${id}vg" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient>
    <linearGradient id="${id}bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.bg1}" stop-opacity=".2"/><stop offset=".5" stop-color="${P.bg2}" stop-opacity=".35"/><stop offset="1" stop-color="${P.bg1}" stop-opacity=".85"/></linearGradient>
    <linearGradient id="${id}gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".25" stop-color="#e9b92f"/><stop offset=".5" stop-color="#8a5a12"/><stop offset=".75" stop-color="#f6d66a"/><stop offset="1" stop-color="#a87412"/></linearGradient>
-   <linearGradient id="${id}fo" x1="0" y1="0" x2="1" y2=".6" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="150"><stop offset="0" stop-color="#ff4f7a"/><stop offset=".17" stop-color="#ffd23f"/><stop offset=".34" stop-color="#5fe07a"/><stop offset=".5" stop-color="#4fd0ff"/><stop offset=".67" stop-color="#7a6bff"/><stop offset=".84" stop-color="#ff5fd0"/><stop offset="1" stop-color="#ff4f7a"/>${anim?`<animateTransform attributeName="gradientTransform" type="translate" values="-250 -150;0 0;-250 -150" dur="6s" repeatCount="indefinite"/>`:''}</linearGradient>
+   <linearGradient id="${id}fo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="150"><stop offset="0" stop-color="#ff4f7a"/><stop offset=".17" stop-color="#ffd23f"/><stop offset=".34" stop-color="#5fe07a"/><stop offset=".5" stop-color="#4fd0ff"/><stop offset=".67" stop-color="#7a6bff"/><stop offset=".84" stop-color="#ff5fd0"/><stop offset="1" stop-color="#ff4f7a"/>${anim?`<animateTransform attributeName="gradientTransform" type="translate" values="-250 -150;0 0;-250 -150" dur="6s" repeatCount="indefinite"/>`:''}</linearGradient>
    <pattern id="${id}sc" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 6Q4 0 8 6" fill="none" stroke="${P.l}" stroke-opacity=".35" stroke-width=".8"/><path d="M-4 3Q0 -3 4 3M4 3Q8 -3 12 3" fill="none" stroke="${P.d}" stroke-opacity=".35" stroke-width=".8"/></pattern>
    <filter id="${id}gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
    <clipPath id="${id}cp"><rect x="9" y="9" width="232" height="332" rx="9"/></clipPath>
@@ -2614,7 +2614,7 @@ function dragonSvg(s,w=250,anim=true,locked=false){
    <rect x="9" y="9" width="232" height="332" rx="9" fill="none" stroke="#fff6c8" stroke-opacity=".7" stroke-width="1"/>
    ${[[14,14,0],[236,14,90],[236,336,180],[14,336,270]].map(([x,y,r])=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-2 -2H10L7 2H2V7L-2 10Z" fill="url(#${id}gd)" stroke="#5a3a08" stroke-width=".6"/>`).join('')}`;
   const top=`<rect x="9" y="9" width="232" height="40" fill="#000" opacity=".45"/>
-   ${T(20,31,17,'#fff',D.n,'font-weight="800" '+serif.slice(0)+' letter-spacing=".3"')}
+   ${T(20,31,17,'#fff',D.n,'font-weight="800" letter-spacing=".3"')}
    ${T(20,43,7.6,P.g,'DRAGON · '+D.t.toUpperCase(),'font-weight="700" letter-spacing=".6"')}
    ${T(196,32,8,'#fff','HP','font-weight="700" text-anchor="end"')}${T(226,33,16,'#fff','999','font-weight="800" text-anchor="end"')}
    ${elIcon(D.el,234,27,6)}`;
@@ -2674,14 +2674,15 @@ function phone2D(it,x,y,rot){const c=it.col,dk=tint(c,.6),st=it.st;
 const ccTex={};
 function cardTexture(v,mat){if(!v)return;if(ccTex[v]){mat.map=ccTex[v];mat.needsUpdate=true;return}
   const img=new Image();img.onload=()=>{const c=cv(250,350),g=c.getContext('2d');g.drawImage(img,0,0,250,350);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;ccTex[v]=t;mat.map=t;mat.color=new THREE.Color('#ffffff');mat.needsUpdate=true};
-  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ccSvg(v,250).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xmlSafe(ccSvg(v,250)).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}
+const xmlSafe=x=>x.replace(/<([a-zA-Z][\w:-]*)((?:\s+[\w:-]+="[^"]*")*)(\s*\/?)>/g,(m,tg,at,end)=>{const seen=new Set();return '<'+tg+at.replace(/\s+([\w:-]+)="[^"]*"/g,(q,n)=>seen.has(n)?'':(seen.add(n),q))+end+'>'});
 {const bf=buildFigure;buildFigure=function(){bf();const T=THREE,m=S.me,fig=R3.fig;if(!fig)return;
   const M=(c,o={})=>new T.MeshStandardMaterial({color:new T.Color(c),roughness:o.r??.5,metalness:o.m??0,emissive:new T.Color(o.e||'#000000'),emissiveIntensity:o.ei||0});
   const add=(geo,mat,p,rt=[0,0,0],par=fig)=>{const me=new T.Mesh(geo,mat);me.position.set(...p);me.rotation.set(...rt);me.castShadow=true;par.add(me);return me};
   if(m.neck==='cchain'&&S.own.cchain){const gold=M('#e9b92f',{m:.95,r:.18});
     for(let j=0;j<44;j++){const a=Math.PI*2*j/44;add(new T.TorusGeometry(.0075,.0028,6,12),gold,[Math.cos(a)*.086,1.445+Math.sin(a)*.086*Math.sin(.75),.03+Math.sin(a)*.086*Math.cos(.75)*.8],[0,a,j%2?Math.PI/2:0])}
-    const pg=new T.Group();pg.position.set(0,1.335,.118);pg.rotation.set(-.12,0,0);fig.add(pg);
-    add(new T.TorusGeometry(.009,.0028,8,16),gold,[0,.048,0],[0,0,0],pg);
+    const pg=new T.Group();pg.position.set(0,1.352,.112);pg.rotation.set(-.16,0,0);fig.add(pg);
+    add(new T.TorusGeometry(.009,.0028,8,16),gold,[0,.05,-.004],[0,0,0],pg);add(new T.TorusGeometry(.007,.0024,8,16),gold,[0,.062,-.01],[0,Math.PI/2,0],pg);
     add(new T.BoxGeometry(.062,.084,.006),gold,[0,0,-.002],[0,0,0],pg);
     const fm=new T.MeshStandardMaterial({color:new T.Color('#222'),roughness:.35,metalness:.1});add(new T.PlaneGeometry(.054,.0756),fm,[0,0,.0012],[0,0,0],pg);cardTexture(ccCard(),fm);
     add(new T.BoxGeometry(.066,.088,.002),M('#cfeeff',{r:.05,m:.1}),[0,0,-.0062],[0,0,0],pg)}
@@ -2783,7 +2784,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796029151';
+(function(){const BUILD='1796029329';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
