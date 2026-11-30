@@ -1726,7 +1726,7 @@ function vPlay(){
 }
 
 /* ---------- owner password for test purchases (only a hash is stored here) ---------- */
-const PW_SHA='d513f55f3ad2358e9f958253a42763f020185756de802c58efa7765a91e8dd7e',PW_FNV='b3acee95';
+const PW_SHA='8b190cc8f400f20503017a37f8bf9c277bb3da8aaa757eb7be8ce200daf0ea85',PW_FNV='a7fee677';
 async function pwHash(t){try{if(crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}let f=2166136261;for(const ch of t){f^=ch.charCodeAt(0);f=Math.imul(f,16777619)>>>0}return 'fnv:'+f.toString(16)}
 async function pwCheck(){const f=$('#pwIn'),m=$('#pwMsg');if(!f)return;const hsh=await pwHash(f.value);
   if(hsh===PW_SHA||hsh==='fnv:'+PW_FNV){ui.owner=true;const id=ui.sheet&&ui.sheet.id;ui.sheet=null;renderSheet();toast('Owner unlocked for this session');if(id)A.iap({id})}
@@ -2536,7 +2536,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796027210';
+(function(){const BUILD='1796027462';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
