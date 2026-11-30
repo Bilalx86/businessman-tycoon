@@ -498,7 +498,7 @@ function vHomeStats(){
   const src=[['Autoclicker',autoRate()],['Taxi fleet',inc.taxi()],['Tobacconists',inc.tob()],['Supermarket',inc.market()],['Oil rigs',inc.oil()],['Weapons',inc.def()],['Airline',inc.air()],['Casinos',inc.casino()],['Property rent',inc.prop()],['Stock dividends',inc.stocks()]];
   const tot=src.reduce((a,s)=>a+s[1],0)||1;
   return rich+`<div class="card"><h3>Your empire</h3><p class="sub">Income lands in your account continuously.</p>
-  <div class="stats"><div class="stat"><small>Per minute</small><b>${fmt(income()+autoRate())}</b></div><div class="stat"><small>Net worth</small><b>${fmt(netWorth())}</b></div><div class="stat"><small>Total earned</small><b>${fmt(S.earned)}</b></div></div>
+  <div class="row" style="margin:6px 0 4px"><span class="grow sub">Empire completion</span><b>${pctTxt(empirePct())}</b></div><div class="bar" style="margin-bottom:10px"><i style="width:${empirePct()*100}%"></i></div><div class="stats"><div class="stat"><small>Per minute</small><b>${fmt(income()+autoRate())}</b></div><div class="stat"><small>Net worth</small><b>${fmt(netWorth())}</b></div><div class="stat"><small>Total earned</small><b>${fmt(S.earned)}</b></div></div>
   <div class="bars">${src.map(([n,v])=>`<div><div class="bl"><span>${n}</span><span class="money">${pm(v)}</span></div><div class="bar"><i style="width:${(v/tot*100).toFixed(1)}%"></i></div></div>`).join('')}</div></div>`;
 }
 const planeSvg=(c,empty)=>empty?`<svg viewBox="0 0 64 36"><path d="M4 20q0-4 6-4h40q10 0 12 4-2 3-12 3H10q-6 0-6-3z" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 3"/></svg>`:
@@ -524,9 +524,21 @@ const DESC={taxi:'Start a taxi company with 4 slots (6 more to buy). Fill each w
   air:'Launch an airline with 3 routes out of Sydney (7 more to buy). Fly anything from a turboprop to a supersonic jet.'};
 const BIZNAME={taxi:'City Cabs',tob:'Corner Leaf Tobacconists',market:'FreshCo Supermarket',team:'Sydney Tycoons',oil:'Deepwell Oil',def:'Ironclad Defence',air:'Tycoon Airways',casino:'Tycoon Casinos'};
 const lockCard=b=>`<div class="card lock">${ART[b]}<h3>${BIZNAME[b]}</h3><p>${DESC[b]}</p><button class="btn" data-act="buyBiz" data-b="${b}" ${S.cash<BIZ[b]?'disabled':''}>Buy for ${fmt(BIZ[b])}</button></div>`;
+const bizPct=b=>{const T=S[b];if(!T||!T.own)return 0;
+  if(FLEET[b]){const F=FLEET[b];return Math.min(1,T.cars.reduce((a,t)=>a+(t+1),0)/((F.base+F.extra.length)*F.types.length))}
+  if(LINES[b])return T.lv.reduce((a,l)=>a+l,0)/(T.lv.length*AMAX);
+  if(b==='tob')return (T.n+T.p.filter(Boolean).length)/(TOBMAX+TOBP.length);
+  if(b==='team'){const r=T.roster;return Math.max(0,Math.min(1,(r.reduce((a,p)=>a+p.r,0)+(11-r.length)*50-550)/539))}return 0};
+const propPct=()=>(S.props.filter(Boolean).length+S.pu.reduce((a,u)=>a+u,0))/(S.props.length*5);
+const BIZK=['taxi','tob','market','team','oil','def','air','casino'];
+const empirePct=()=>(BIZK.reduce((a,b)=>a+bizPct(b),0)+propPct())/(BIZK.length+1);
+const pctTxt=x=>{const v=x*100;return (v>=100?'100':v>=10||v===0?Math.floor(v):v.toFixed(1))+'%'};
+function doneCard(b){const own=S[b].own,x=bizPct(b),e=empirePct();
+  return `<div class="card done"><div class="row"><div class="grow"><small class="sub">${BIZNAME[b]}</small><div class="big" style="font-size:26px">${own?pctTxt(x):'Not owned'}<span class="sub" style="font-size:13px;font-weight:500"> ${own?'complete':''}</span></div></div><div style="text-align:right"><small class="sub">Whole empire</small><div class="big" style="font-size:20px">${pctTxt(e)}</div></div></div>
+  <div class="bar" style="margin-top:8px"><i style="width:${x*100}%;${x>=1?'background:var(--gold)':''}"></i></div></div>`}
 function vBiz(){
   const tabs=[['taxi','Taxi'],['tob','Tobacconist'],['market','Supermarket'],['team','Super Bowl'],['oil','Oil rigs'],['def','Weapons'],['air','Airline'],['casino','Casinos']];
-  return `<div class="tabs scroll">${tabs.map(([k,n])=>`<button class="${ui.biz===k?'on':''}" data-act="biz" data-v="${k}">${n}${S[k==='market'?'market':k].own?'':' <small>'+fmt(BIZ[k])+'</small>'}</button>`).join('')}</div>`+
+  return `<div class="tabs scroll">${tabs.map(([k,n])=>`<button class="${ui.biz===k?'on':''}" data-act="biz" data-v="${k}">${n}${S[k].own?' <small>'+pctTxt(bizPct(k))+'</small>':' <small>'+fmt(BIZ[k])+'</small>'}</button>`).join('')}</div>`+doneCard(ui.biz)+
     ({taxi:()=>vFleet('taxi'),air:()=>vFleet('air'),tob:vTob,market:()=>vLines('market'),oil:()=>vLines('oil'),def:()=>vLines('def'),casino:()=>vLines('casino'),team:vTeam})[ui.biz]();
 }
 function vFleet(b){
@@ -1332,10 +1344,11 @@ function sheetRip(){
 /* ================= Casino games (play money only) ================= */
 const BETS=[10,100,1e3,1e4,1e5,1e6,1e7,1e8,1e9,1e10,1e11,1e12,1e13];
 const G={game:'slots',bet:1000,spinning:false,bj:null,bac:null,vp:null,lastWin:0};
-const betOk=()=>{if(G.bet>S.cash){toast('Not enough cash for that bet');return false}return true};
+const tableMax=()=>Math.max(1e4,Math.floor((income()+autoRate())*10/1e3)*1e3);
+const betOk=()=>{if(G.bet>tableMax()){G.bet=tableMax();S.bet=G.bet;drawGame();toast('Table limit is '+fmt(tableMax())+' (10 min of income)');return false}if(G.bet>S.cash){toast('Not enough cash for that bet');return false}return true};
 const gstat=(win,staked)=>{if(!S.gs)S.gs={played:0,won:0,staked:0,best:0};S.gs.played++;S.gs.staked+=staked;S.gs.won+=win;if(win-staked>S.gs.best)S.gs.best=win-staked};
 /* ---------- slot machine ---------- */
-const SYM=[{k:'cherry',w:6,p:15},{k:'lemon',w:6,p:18},{k:'coin',w:5,p:25},{k:'bar',w:4,p:38},{k:'bell',w:3,p:75},{k:'crown',w:2,p:150},{k:'gem',w:1.5,p:375},{k:'seven',w:1,p:1500}];
+const SYM=[{k:'cherry',w:6,p:13},{k:'lemon',w:6,p:16},{k:'coin',w:5,p:22},{k:'bar',w:4,p:34},{k:'bell',w:3,p:66},{k:'crown',w:2,p:130},{k:'gem',w:1.5,p:330},{k:'seven',w:1,p:1250}];
 const SYMW=SYM.reduce((a,s)=>a+s.w,0);
 const pickSym=()=>{let x=Math.random()*SYMW;for(let i=0;i<SYM.length;i++){if((x-=SYM[i].w)<=0)return i}return 0};
 function symSvg(k,s=64){
@@ -1358,7 +1371,7 @@ function vSlots(){
   <div class="cab"><div class="win3">${G.reels.map((col,r)=>`<div class="reel"><div class="strip" id="strip${r}">${col.map(i=>`<div class="sym">${symSvg(SYM[i].k)}</div>`).join('')}</div></div>`).join('')}<div class="payline"></div><div class="glass"></div></div>
   <button class="lever" data-act="spin" aria-label="Pull the lever"><span class="stick"><span class="knob"></span></span></button></div>
   <div class="slotbar"><div class="lcd"><small>WIN</small><b id="slotWin">${G.lastWin?fmt(G.lastWin):'—'}</b></div><button class="btn spinbtn" data-act="spin" id="spinBtn">SPIN</button></div></div>
-  <details class="card ptab"><summary>Paytable (middle line)</summary><div class="ptgrid">${SYM.slice().reverse().map(s=>`<span>${symSvg(s.k,26)}${symSvg(s.k,26)}${symSvg(s.k,26)}</span><b>${s.p}×</b>`).join('')}<span>${symSvg('cherry',26)}${symSvg('cherry',26)} any</span><b>2×</b><span>${symSvg('cherry',26)} first reel</span><b>0.5×</b></div><p class="sub">Returns about 96% of bets over time.</p></details>`;
+  <details class="card ptab"><summary>Paytable (middle line)</summary><div class="ptgrid">${SYM.slice().reverse().map(s=>`<span>${symSvg(s.k,26)}${symSvg(s.k,26)}${symSvg(s.k,26)}</span><b>${s.p}×</b>`).join('')}<span>${symSvg('cherry',26)}${symSvg('cherry',26)} any</span><b>2×</b><span>${symSvg('cherry',26)} first reel</span><b>0.5×</b></div><p class="sub">Returns about 86% of bets over time. The house always wins in the end.</p></details>`;
 }
 function spin(){
   if(G.spinning||!betOk())return;G.spinning=true;const bet=G.bet;S.cash-=bet;header(Date.now());
@@ -1379,7 +1392,7 @@ function spin(){
     document.querySelectorAll('#spinBtn,.lever').forEach(x=>x.disabled=false);
     if(mult>=15)document.querySelectorAll('.reel .sym:nth-child('+0+')');
     document.querySelectorAll('.reel').forEach(rl=>{const s=rl.querySelectorAll('.sym');const m=s[s.length-2];if(m&&mult>=2)m.classList.add('winsym')});
-    if(mult>=15)toast((mult>=375?'JACKPOT! ':'Big win! ')+fmt(win));save();header(Date.now());
+    if(mult>=15)toast((mult>=330?'JACKPOT! ':'Big win! ')+fmt(win));save();header(Date.now());
   });
 }
 function coinBurst(){const m=document.querySelector('.slotm');if(!m)return;for(let k=0;k<26;k++){const c=document.createElement('span');c.className='coinfx';c.innerHTML=symSvg('coin',22);c.style.left=(50+(Math.random()-.5)*20)+'%';c.style.setProperty('--dx',((Math.random()-.5)*320)+'px');c.style.setProperty('--dy',(-120-Math.random()*200)+'px');c.style.animationDelay=(k*.02)+'s';m.appendChild(c);setTimeout(()=>c.remove(),1600)}}
@@ -1393,20 +1406,20 @@ function pcard(c,opt={}){
 }
 const handRow=(cards,shown,hideIdx=-1)=>cards.map((c,k)=>pcard(c,{hidden:k===hideIdx,cls:k>=shown?'deal':'',st:k>=shown?`animation-delay:${(k-shown)*.18}s`:''})).join('');
 /* ---------- blackjack ---------- */
-const bjVal=h=>{let t=0,a=0;h.forEach(c=>{const v=c.r===0?11:Math.min(10,c.r+1);t+=v;if(c.r===0)a++});while(t>21&&a){t-=10;a--}return t};
+const bjSoft=h=>{let t=0,a=0;h.forEach(c=>{t+=c.r===0?11:Math.min(10,c.r+1);if(c.r===0)a++});while(t>21&&a){t-=10;a--}return a>0};const bjVal=h=>{let t=0,a=0;h.forEach(c=>{const v=c.r===0?11:Math.min(10,c.r+1);t+=v;if(c.r===0)a++});while(t>21&&a){t-=10;a--}return t};
 function bjDeal(){if(!betOk())return;const bet=G.bet;S.cash-=bet;const d=shoe();G.bj={d,p:[d.pop(),d.pop()],dl:[d.pop(),d.pop()],bet,stage:'play',msg:'',ps:0,ds:0};
   if(bjVal(G.bj.p)===21||bjVal(G.bj.dl)===21)bjEnd();drawGame()}
 function bjHit(){const B=G.bj;if(!B||B.stage!=='play')return;B.p.push(B.d.pop());if(bjVal(B.p)>21)bjEnd();drawGame()}
 function bjDouble(){const B=G.bj;if(!B||B.stage!=='play'||B.p.length!==2)return;if(S.cash<B.bet)return toast('Not enough cash to double');S.cash-=B.bet;B.bet*=2;B.p.push(B.d.pop());bjEnd();drawGame()}
 function bjStand(){const B=G.bj;if(!B||B.stage!=='play')return;bjEnd();drawGame()}
 function bjEnd(){const B=G.bj,pv=bjVal(B.p);let dv=bjVal(B.dl);const pbj=pv===21&&B.p.length===2,dbj=dv===21&&B.dl.length===2;
-  if(pv<=21&&!pbj&&!dbj)while(dv<17){B.dl.push(B.d.pop());dv=bjVal(B.dl)}
+  if(pv<=21&&!pbj&&!dbj)while(dv<17||(dv===17&&bjSoft(B.dl))){B.dl.push(B.d.pop());dv=bjVal(B.dl)}
   let pay=0,msg;
-  if(pbj&&!dbj){pay=B.bet*2.5;msg='Blackjack! Paid 3 to 2'}else if(dbj&&!pbj){msg='Dealer has blackjack'}else if(pbj&&dbj){pay=B.bet;msg='Both blackjack: push'}
+  if(pbj&&!dbj){pay=B.bet*2.2;msg='Blackjack! Paid 6 to 5'}else if(dbj&&!pbj){msg='Dealer has blackjack'}else if(pbj&&dbj){pay=B.bet;msg='Both blackjack: push'}
   else if(pv>21)msg='Bust';else if(dv>21){pay=B.bet*2;msg='Dealer busts, you win'}else if(pv>dv){pay=B.bet*2;msg='You win'}else if(pv===dv){pay=B.bet;msg='Push'}else msg='Dealer wins';
   if(pay)earn(pay);gstat(pay,B.bet);B.stage='done';B.msg=msg;B.pay=pay;save()}
 function vBJ(){const B=G.bj;
-  if(!B)return `<div class="felt"><p class="tmsg">Blackjack pays 3 to 2 · dealer stands on 17</p><div class="hand"></div><div class="hand"></div></div><div class="gbtns"><button class="btn" data-act="bjdeal">Deal</button></div>`;
+  if(!B)return `<div class="felt"><p class="tmsg">Blackjack pays 6 to 5 · dealer hits soft 17</p><div class="hand"></div><div class="hand"></div></div><div class="gbtns"><button class="btn" data-act="bjdeal">Deal</button></div>`;
   const play=B.stage==='play',ps=B.ps,ds=B.ds;B.ps=B.p.length;B.ds=B.dl.length;
   return `<div class="felt"><p class="tlabel">Dealer ${play?'':`· ${bjVal(B.dl)}`}</p><div class="hand">${handRow(B.dl,ds,play?1:-1)}</div>
   <p class="tlabel">You · ${bjVal(B.p)} · bet ${fmt(B.bet)}</p><div class="hand">${handRow(B.p,ps)}</div>
@@ -1418,11 +1431,11 @@ function bacDeal(side){if(!betOk())return;const bet=G.bet;S.cash-=bet;const d=sh
   if(pt<8&&bt<8){if(pt<=5){p3=d.pop();P.push(p3)}const pv=p3?bacV(p3):null;bt=bacT(Bk);
     const bd=p3===null?bt<=5:bt<=2||(bt===3&&pv!==8)||(bt===4&&pv>=2&&pv<=7)||(bt===5&&pv>=4&&pv<=7)||(bt===6&&pv>=6&&pv<=7);if(bd)Bk.push(d.pop())}
   pt=bacT(P);bt=bacT(Bk);const res=pt>bt?'player':bt>pt?'banker':'tie';
-  let pay=0;if(res==='tie')pay=side==='tie'?bet*9:bet;else if(res===side)pay=side==='banker'?bet*1.95:bet*2;
+  let pay=0;if(res==='tie')pay=side==='tie'?bet*9:bet;else if(res===side)pay=side==='banker'?bet*1.9:bet*1.95;
   if(pay)earn(pay);gstat(pay,bet);G.bac={P,Bk,pt,bt,res,side,bet,pay};save();drawGame()}
 function vBac(){const R=G.bac;
   return `<div class="felt bacfelt">${R?`<div class="bacrow"><div><p class="tlabel">Player · ${R.pt}</p><div class="hand">${handRow(R.P,0)}</div></div><div><p class="tlabel">Banker · ${R.bt}</p><div class="hand">${R.Bk.map((c,k)=>pcard(c,{cls:'deal',st:`animation-delay:${(k+R.P.length)*.18}s`})).join('')}</div></div></div>
-  <p class="tmsg big ${R.pay>R.bet?'gw':R.pay===R.bet?'':'gl'}" style="animation-delay:${(R.P.length+R.Bk.length)*.18}s">${R.res==='tie'?'Tie':R.res==='player'?'Player wins':'Banker wins'} · ${R.pay>R.bet?'you won '+fmt(R.pay):R.pay===R.bet?'bet returned':'you lost '+fmt(R.bet)}</p>`:`<p class="tmsg">Pick a side to deal. Player pays 1:1 · Banker pays 0.95:1 · Tie pays 8:1</p>`}</div>
+  <p class="tmsg big ${R.pay>R.bet?'gw':R.pay===R.bet?'':'gl'}" style="animation-delay:${(R.P.length+R.Bk.length)*.18}s">${R.res==='tie'?'Tie':R.res==='player'?'Player wins':'Banker wins'} · ${R.pay>R.bet?'you won '+fmt(R.pay):R.pay===R.bet?'bet returned':'you lost '+fmt(R.bet)}</p>`:`<p class="tmsg">Pick a side to deal. Player pays 0.95:1 · Banker pays 0.9:1 · Tie pays 8:1</p>`}</div>
   <div class="gbtns three"><button class="btn" data-act="bac" data-v="player"><span>Player</span></button><button class="btn" data-act="bac" data-v="banker"><span>Banker</span></button><button class="btn ghost" data-act="bac" data-v="tie"><span>Tie 8:1</span></button></div>`}
 /* ---------- Texas Hold'em vs 3 computer players (limit betting, blinds from your bet) ---------- */
 const HNAMES=['High card','Pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
@@ -1467,19 +1480,19 @@ function thFinish(show){const T=G.th,act=thActive();T.done=true;let win=[];
   if(act.length===1){win=[act[0]];T.res=(act[0].you?'You':act[0].name)+' win'+(act[0].you?'':'s')+' '+fmt(T.pot)+' · everyone else folded'}
   else{while(T.board.length<5)T.board.push(T.d.pop());act.forEach(p=>p.sc=best7([...p.cards,...T.board]));const top=act.reduce((m,p)=>cmpS(p.sc,m)>0?p.sc:m,act[0].sc);win=act.filter(p=>cmpS(p.sc,top)===0);
     T.res=(win.length>1?'Split pot':win.map(p=>p.you?'You win':p.name+' wins').join(''))+' with '+HNAMES[top[0]]+' · '+fmt(T.pot);T.show=true}
-  const share=T.pot/win.length;T.win=win.map(p=>p.name);const youWin=win.some(p=>p.you)?share:0;if(youWin)earn(youWin);gstat(youWin,T.mine);T.youWin=youWin;save()}
+  const share=T.pot/win.length;T.win=win.map(p=>p.name);const youWin=win.some(p=>p.you)?Math.round(share*.9):0;if(youWin)T.res+=' · 10% house rake';if(youWin)earn(youWin);gstat(youWin,T.mine);T.youWin=youWin;save()}
 function thRun(){const T=G.th;if(!T||T.done){drawGame();return}
   const p=T.seats[T.cur];
   if(p.you&&!p.folded){drawGame();return}
   const youOut=T.seats[0].folded;
   setTimeout(()=>{if(G.th!==T||T.done)return;const s=thStrength(p,T.board)+(Math.random()-.5)*.16,toCall=T.curBet-p.in,bluff=Math.random()<p.style;let k;
     if(toCall<=0)k=(s>.62||bluff)&&T.raises<4?'raise':'call';
-    else k=s>.78&&T.raises<4&&Math.random()<.6?'raise':(s>.33||bluff||(toCall<=T.B/2&&s>.2))?'call':'fold';
+    else k=s>.78&&T.raises<4&&Math.random()<.6?'raise':(s>.28||bluff||(toCall<=T.B/2&&s>.2))?'call':'fold';
     thAct(T.cur,k);if(G.game==='th')drawGame();thRun()},youOut?60:650)}
 function thYou(kind){const T=G.th;if(!T||T.done||T.cur!==0)return;const toCall=T.curBet-T.seats[0].in,step=T.street>=2?T.B*2:T.B;
   const need=kind==='call'?toCall:kind==='raise'?toCall+step:0;if(need>S.cash){toast('Not enough cash');return}thAct(0,kind);drawGame();thRun()}
 function vTH(){const T=G.th;
-  if(!T)return `<div class="ptable"><div class="pt-felt"><div class="pt-center"><p class="tmsg">Texas Hold'em against 3 players. Your bet sets the big blind. Limit betting: raises are 1× the blind before the turn and 2× after.</p></div></div></div><div class="gbtns"><button class="btn" data-act="thnew">Deal a hand</button></div>`;
+  if(!T)return `<div class="ptable"><div class="pt-felt"><div class="pt-center"><p class="tmsg">Texas Hold'em against 3 players. Your bet sets the big blind. Limit betting: raises are 1× the blind before the turn and 2× after. The house takes 10% of pots you win.</p></div></div></div><div class="gbtns"><button class="btn" data-act="thnew">Deal a hand</button></div>`;
   const pos=['s-you','s-left','s-top','s-right'],toCall=T.curBet-T.seats[0].in,step=T.street>=2?T.B*2:T.B,yourTurn=!T.done&&T.cur===0&&!T.seats[0].folded;
   const seat=(p,i)=>`<div class="pseat ${pos[i]} ${p.folded?'out':''} ${!T.done&&T.cur===i?'turn':''} ${T.done&&T.win&&T.win.includes(p.name)?'won':''}"><div class="pav" style="background:${p.you?'var(--brand)':p.c}">${p.you?avatarSvg(40,1):p.name.split(' ').map(w=>w[0]).join('')}</div><b>${p.you?(S.me.name||'You'):p.name}</b><small>${p.act||'&nbsp;'}</small>
     <div class="pcards">${p.cards.map((c,k)=>pcard(c,{hidden:!p.you&&!(T.show&&!p.folded),cls:(p.you&&T.seen<2)?'deal':'',st:p.you?`animation-delay:${k*.15}s`:''})).join('')}</div>${p.in?`<span class="pbet">${fmt(p.in)}</span>`:''}${T.btn===i?'<span class="dbtn">D</span>':''}${T.show&&!p.folded&&p.sc?`<span class="phand">${HNAMES[p.sc[0]]}</span>`:''}</div>`;
@@ -1490,7 +1503,7 @@ function vTH(){const T=G.th;
 }
 
 /* ---------- casino tab ---------- */
-function betBar(){return `<div class="betbar"><button class="btn ghost" data-act="betdn" aria-label="Lower bet">−</button><div class="betv"><small>Bet</small><b class="money">${fmt(G.bet)}</b></div><button class="btn ghost" data-act="betup" aria-label="Raise bet">+</button><button class="btn ghost" data-act="betmax">Max</button></div>`}
+function betBar(){return `<div class="betbar"><button class="btn ghost" data-act="betdn" aria-label="Lower bet">−</button><div class="betv"><small>Bet · limit ${fmt(tableMax())}</small><b class="money">${fmt(G.bet)}</b></div><button class="btn ghost" data-act="betup" aria-label="Raise bet">+</button><button class="btn ghost" data-act="betmax">Max</button></div>`}
 function drawGame(){const g=$('#gamebox');if(!g)return;g.innerHTML=({slots:vSlots,bj:vBJ,bac:vBac,th:vTH})[G.game]();const b=$('#betbox');if(b)b.innerHTML=betBar();const st=$('#gstats');if(st)st.innerHTML=gStats();header(Date.now())}
 const gStats=()=>{const s=S.gs||{played:0,won:0,staked:0,best:0};return `<div class="stat"><small>Games played</small><b>${s.played}</b></div><div class="stat"><small>Net result</small><b class="${s.won-s.staked>=0?'upc':'dnc'}">${fmt(s.won-s.staked)}</b></div><div class="stat"><small>Best win</small><b>${fmt(s.best)}</b></div>`};
 function vPlay(){
@@ -1621,9 +1634,9 @@ const A={
   ripall:()=>{const K=ensureTC(),s=ui.tcs===-1?-1:(ui.tcs||0),n=sealedOf(s);if(n<1)return;let cards=[];for(let k=0;k<n;k++)cards=cards.concat(s===-1?rollClassic():rollPack(s));addSealed(s,-n);ui.sheet={t:'rip',set:s,stage:'done',cards,idx:0,many:n};render()},
   game:d=>{if(G.spinning)return;if(G.th&&!G.th.done&&G.game==='th'&&d.v!=='th')return toast('Finish this hand first');G.game=d.v;render()},
   spin:()=>{spin();return 'nosave'},
-  betup:()=>{G.bet=BETS.find(b=>b>G.bet)||G.bet;S.bet=G.bet;drawGame()},
+  betup:()=>{G.bet=Math.min(tableMax(),BETS.find(b=>b>G.bet)||G.bet);S.bet=G.bet;drawGame()},
   betdn:()=>{G.bet=[...BETS].reverse().find(b=>b<G.bet)||BETS[0];S.bet=G.bet;drawGame()},
-  betmax:()=>{G.bet=Math.max(10,Math.floor(S.cash));S.bet=G.bet;drawGame()},
+  betmax:()=>{G.bet=Math.max(10,Math.min(tableMax(),Math.floor(S.cash)));S.bet=G.bet;drawGame()},
   bjdeal:()=>bjDeal(),bjhit:()=>bjHit(),bjstand:()=>bjStand(),bjdouble:()=>bjDouble(),
   bac:d=>bacDeal(d.v),
   empgo:()=>startEmpire(),
@@ -1690,7 +1703,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1795693606';
+(function(){const BUILD='1796002982';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
