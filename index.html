@@ -1970,14 +1970,18 @@ const evRate=()=>(income()+autoRate());
 function evApply(eff){if(eff.s>1)S.fx.push({k:eff.k,m:eff.m,until:Date.now()+eff.s*1000,txt:eff.txt})}
 const fxLive=()=>S.fx.filter(f=>f.until>Date.now());
 /* ---------- prestige ---------- */
-const presNeed=()=>1e12*(S.pres+1)**2;
-const presGain=()=>Math.floor(10*Math.sqrt(netWorth()/1e12));
+/* each empire sale needs ~90% of what a fully maxed empire is worth at that stage:
+   1st: everything up to Casinos maxed · 2nd: + Nimbus Tech · 3rd: + Harbour Bank · 4th: + Tycoon FC · 5th+: + Tycoon Space, then doubling */
+const maxVal=b=>LINES[b]?LINES[b].lines.reduce((a,l)=>a+l[1]*(AGC**50-1)/(AGC-1),0)+BIZ[b]:0;
+const PRES_STAGE=(()=>{const base=['market','oil','def','casino'].reduce((a,b)=>a+maxVal(b),0)+BIZ.air+20*PLANES[6][1]+PROPS.reduce((a,p)=>a+p.price,0);let s=base;return [s,s+=maxVal('tech'),s+=maxVal('bank'),s+=maxVal('fc'),s+=maxVal('space')].map(v=>nice(v*.9))})();
+const presNeed=()=>{const n=S.pres||0;return n<5?PRES_STAGE[n]:nice(PRES_STAGE[4]*2**(n-4))};
+const presGain=()=>Math.floor(10*Math.sqrt(netWorth()/PRES_STAGE[0]));
 function doPrestige(){if(netWorth()<presNeed())return;const g=presGain();
   const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me:S.me,own:S.own,tc:S.tc,ach:S.ach,daily:S.daily,gs:S.gs,legacy:(S.legacy||0)+g,pres:S.pres+1,seenVer:S.seenVer,bet:S.bet,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
   S=Object.assign(fresh(),keep);g2();ui.sheet=null;ui.view='home';save();render();toast('Empire sold. +'+g+' legacy stars: income now ×'+legacyMult().toFixed(2))}
 /* ---------- what's new ---------- */
 const VER=2;
-const NEWS=[['Sell your empire','Hit $1T net worth, sell up and start again with permanent legacy stars. Each star is +5% income forever.'],['Missions','Over 60 goals with cash rewards. Claim them in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them for a big prize, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
+const NEWS=[['Sell your empire','Max out your empire, sell up and start again with permanent legacy stars. Each star is +5% income forever.'],['Missions','Over 60 goals with cash rewards. Claim them in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them for a big prize, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
 function bootV2(){if(!S.empire){S.seenVer=VER;return}if((S.seenVer||0)<VER){ui.sheet={t:'news'};renderSheet()}else if(dailyReady()){ui.sheet={t:'daily'};renderSheet()}}
 /* ---------- sheets ---------- */
 function sheetV2(el){const s=ui.sheet;
@@ -2461,7 +2465,7 @@ setInterval(()=>{if(!S.empire)return;const L=richList(),r=L.findIndex(x=>x.me)+1
   if(!S.bestRank||r<S.bestRank)S.bestRank=r;S.lastRank=r},3000);
 
 /* ===== businesses after the airline need rebirths ===== */
-const REB={casino:1,tech:2,bank:3,fc:4,space:5};
+const REB={tech:1,bank:2,fc:3,space:4};
 const rebLocked=b=>REB[b]&&!S[b].own&&(S.pres||0)<REB[b];
 {const lc=lockCard;lockCard=b=>{if(!rebLocked(b))return lc(b);const need=REB[b],have=S.pres||0;
   return `<div class="card lock">${photo(b,800,'plock rebl',ART[b])}<h3>${BIZNAME[b]}</h3><p>${DESC[b]}</p><div class="rebneed">${ico('trophy',18)}<span>Sell your empire <b>${need} time${need>1?'s':''}</b> to unlock</span></div>
@@ -2498,7 +2502,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796012471';
+(function(){const BUILD='1796012704';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
