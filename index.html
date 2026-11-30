@@ -2220,7 +2220,7 @@ function tDo(side,q){const s=ui.sheet,T=tInfo();
     else{q=Math.min(q,T.o);if(q<=0)return toast('You don’t own any '+T.L.t);S.cr.cost[T.i]-=S.cr.cost[T.i]*(q/T.o);S.cr.own[T.i]-=q;S.cash+=q*T.p;if(S.cr.own[T.i]<1e-9){S.cr.own[T.i]=0;S.cr.cost[T.i]=0}}}
   if(!S.tlog)S.tlog=[];S.tlog.push({k:s.k,i:T.i,side,u:q,p:T.p,ts:Date.now()});if(S.tlog.length>40)S.tlog.shift();
   toast((side==='buy'?'Bought ':'Sold ')+(T.isS?q.toLocaleString()+' '+T.L.t+(q===1?' share':' shares'):fmtU(q)+' '+T.L.t)+' for '+fmt(q*T.p));
-  s.v=(s.v||0)+1;renderSheet();header(Date.now());save()}
+  tradeLive();header(Date.now());save()}
 function sheetTrade(el){const s=ui.sheet,T=tInfo(),canB=T.isS?Math.floor(S.cash/T.p):S.cash>=0.01?1:0,key='tr'+s.k+s.i+(s.v||0)+'|'+Math.min(canB,1001)+'|'+(T.o>0);
   if(el.dataset.k===key){tradeLive();return}el.dataset.k=key;
   const mx=T.isS?Math.max(0,Math.min(SHARES-T.o,canB)):0;
@@ -2286,10 +2286,11 @@ function tradeLive(){const s=ui.sheet;if(!s||s.t!=='trade')return;if(!S.bots)S.b
   const e=$('#camt'),pv=$('#cprev');if(e&&pv){const v=+e.value||0,cm=s.cm||'usd';if(v>0){const bu=cm==='usd'?v:S.cash*Math.min(100,v)/100,su=cm==='usd'?Math.min(val,v):val*Math.min(100,v)/100;
     pv.textContent='Buy ≈ '+(T.isS?Math.floor(bu/T.p).toLocaleString()+' shares':fmtU(bu/T.p)+' '+T.L.t)+' for '+fmt(T.isS?Math.floor(bu/T.p)*T.p:bu)+' · Sell ≈ '+fmt(su)}}}
 document.addEventListener('input',e=>{if(e.target.id==='camt')tradeLive()});
-function botTick(){if(!S.bots)S.bots=[];if(!S.bots.length)return;let ch=false;S.bots.forEach(b=>{if(b.st==='done')return;const p=S.cr.p[b.i],c=COINS[b.i];
+function botTick(){try{botTick0()}catch(e){console.error(e)}}
+function botTick0(){if(!S.bots)S.bots=[];if(!S.bots.length)return;let ch=false;S.bots.forEach(b=>{if(b.st==='done')return;const p=S.cr.p[b.i],c=COINS[b.i];
   if(b.st==='wait'&&p<=b.buy){const amt=Math.min(b.amt,S.cash);if(amt>=0.01){const u=amt/p;S.cash-=amt;S.cr.own[b.i]+=u;S.cr.cost[b.i]+=amt;b.u=u;b.cost=amt;b.st='hold';ch=true;toast('Bot bought '+fmtU(u)+' '+c.t+' at '+px2(p))}}
   else if(b.st==='hold'&&p>=b.sell){const u=Math.min(b.u,S.cr.own[b.i]),o=S.cr.own[b.i],v=u*p;if(o>0){S.cr.cost[b.i]-=S.cr.cost[b.i]*(u/o);S.cr.own[b.i]-=u;if(S.cr.own[b.i]<1e-9){S.cr.own[b.i]=0;S.cr.cost[b.i]=0}}S.cash+=v;b.pl+=v-b.cost;b.n++;b.u=0;b.st=b.rep?'wait':'done';ch=true;toast('Bot sold '+fmtU(u)+' '+c.t+' at '+px2(p)+' · '+sgn(v-b.cost))}});
-  if(ch){save();if(ui.sheet&&ui.sheet.t==='trade')renderSheet()}}
+  if(ch){save();if(ui.sheet&&ui.sheet.t==='trade')tradeLive()}}
 setInterval(botTick,1000);
 Object.assign(A,{
   cmode:d=>{ui.sheet.cm=d.v;const e=$('#camt');if(e)e.value='';renderSheet();return 'nosave'},
@@ -2302,6 +2303,40 @@ Object.assign(A,{
   botdel:d=>{const k=S.bots.findIndex(b=>b.id===+d.id);if(k<0)return;const b=S.bots[k];
     if(b.st==='hold'&&b.u>0){const p=S.cr.p[b.i],o=S.cr.own[b.i],u=Math.min(b.u,o),v=u*p;if(o>0){S.cr.cost[b.i]-=S.cr.cost[b.i]*(u/o);S.cr.own[b.i]-=u;if(S.cr.own[b.i]<1e-9){S.cr.own[b.i]=0;S.cr.cost[b.i]=0}}S.cash+=v;toast('Bot stopped, sold for '+fmt(v))}else toast('Bot deleted');
     S.bots.splice(k,1);renderSheet()}});
+
+/* ===== trade screen v4: stable layout (no full rebuilds while typing or when bots trade) ===== */
+function botList(T){return S.bots.filter(b=>b.i===T.i).map(b=>`<div class="bot"><div class="grow"><b>Buy ≤ ${px2(b.buy)} · Sell ≥ ${px2(b.sell)}</b><small>${fmt(b.amt)} per trade · ${b.rep?'repeats':'one round'} · ${b.n} round${b.n===1?'':'s'} done</small>
+  <small class="${b.st==='hold'?'upc':''}">${b.st==='wait'?'Waiting to buy':b.st==='hold'?'Holding '+fmtU(b.u)+' '+T.L.t+', waiting to sell':'Finished'} · profit <span class="${b.pl>=0?'upc':'dnc'}">${sgn(b.pl)}</span></small></div><button class="btn ghost sm" data-act="botdel" data-id="${b.id}">${b.st==='hold'?'Stop & sell':'Delete'}</button></div>`).join('')||'<p class="sub" style="font-size:13px">No bots on this coin yet.</p>'}
+function sheetTrade(el){if(!S.bots)S.bots=[];const s=ui.sheet,T=tInfo(),key='tr'+s.k+s.i+(s.v||0)+'|'+(s.cm||'usd')+'|'+(s.nb?1:0)+'|'+S.bots.length;
+  if(el.dataset.k===key){tradeLive();return}const kv=keepVals(['camt','bbuy','bsell','bamt','brep']);el.dataset.k=key;const cm=s.cm||'usd';
+  const buyB=T.isS?[['1','1'],['10','10'],['100','100'],['max','Max']]:[['.1','10%'],['.25','25%'],['.5','50%'],['1','All']];
+  const sellB=T.isS?[['1','1'],['10','10'],['100','100'],['all','All']]:[['.25','25%'],['.5','50%'],['1','All']];
+  $('#sheetBody').innerHTML=`<div class="trd simple"><div class="th"><button class="ib" data-act="close" aria-label="Back">${ico('back',22)}</button><span class="tok" style="background:${tokCol(T.L.t)}">${T.L.t.slice(0,2)}</span><div class="grow"><b>${T.L.n}</b><small class="sub">${T.L.t} · ${T.isS?'stock':'crypto'}</small></div></div>
+  <div id="tpx" class="spx"></div><div class="tchart" id="tchart"></div><div class="sgrid" id="tstat"></div>
+  <div class="sbox"><div class="sh"><b>Quick trade</b><span class="sub" id="tcash"></span></div><p class="snote" id="tneed" hidden></p>
+    <small class="sub">Buy</small><div class="sbtns">${buyB.map(([v,l])=>`<button class="btn buy" data-act="tb2" data-v="${v}">${l}</button>`).join('')}</div>
+    <small class="sub" style="display:block;margin-top:10px">Sell</small><div class="sbtns">${sellB.map(([v,l])=>`<button class="btn sell" data-act="ts2" data-v="${v}">${l}</button>`).join('')}</div></div>
+  <div class="sbox"><div class="sh"><b>Custom amount</b><div class="mtog"><button class="${cm==='usd'?'on':''}" data-act="cmode" data-v="usd">$</button><button class="${cm==='pct'?'on':''}" data-act="cmode" data-v="pct">%</button></div></div>
+    <div class="tin"><span class="pre">${cm==='usd'?'$':''}</span><input id="camt" inputmode="decimal" enterkeyhint="done" placeholder="${cm==='usd'?'Dollar amount':'Percent'}" value="${kv.camt??''}"><span class="pre">${cm==='pct'?'%':''}</span></div>
+    <small class="sub" id="cprev" style="display:block;margin:6px 0 8px">${cm==='usd'?'Buy spends this much cash. Sell sells this much worth.':'Buy spends this % of your cash. Sell sells this % of what you own.'}</small>
+    <div class="sbtns"><button class="btn buy" data-act="cbuyx">Buy</button><button class="btn sell" data-act="csellx">Sell</button></div></div>
+  ${T.isS?'':`<div class="sbox" id="botbox"><div class="sh"><b>Trading bots</b><span class="sub">Run while the game is open</span></div><div id="tbots">${botList(T)}</div>
+    ${s.nb?`<div class="bform"><label>Buy when price is at or below<input id="bbuy" inputmode="decimal" enterkeyhint="next" value="${kv.bbuy??+(T.p*.97).toPrecision(4)}"></label><label>Sell when price is at or above<input id="bsell" inputmode="decimal" enterkeyhint="next" value="${kv.bsell??+(T.p*1.05).toPrecision(4)}"></label>
+      <label>Amount to spend each time ($)<input id="bamt" inputmode="decimal" enterkeyhint="done" value="${kv.bamt??Math.max(1,Math.floor(S.cash*.25))}"></label><label class="chk"><input type="checkbox" id="brep" ${kv.brep===false?'':'checked'}> Keep repeating</label>
+      <div class="sbtns"><button class="btn ghost" data-act="botnew" data-v="0">Cancel</button><button class="btn" data-act="botmake">Start bot</button></div></div>`:`<button class="btn" style="width:100%;margin-top:10px" data-act="botnew" data-v="1">+ New bot</button>`}</div>`}</div>`;
+  tradeLive()}
+const _tl=tradeLive;
+tradeLive=function(){_tl();const s=ui.sheet;if(!s||s.t!=='trade')return;const T=tInfo(),mx=T.isS?Math.max(0,Math.min(SHARES-T.o,Math.floor(S.cash/T.p))):0;
+  document.querySelectorAll('[data-act=tb2]').forEach(b=>{const v=b.dataset.v;b.disabled=T.isS?(v==='max'?mx<1:mx<+v):S.cash<0.01;if(T.isS&&v==='max')b.textContent=mx?'Max ('+mx.toLocaleString()+')':'Max'});
+  document.querySelectorAll('[data-act=ts2]').forEach(b=>{const v=b.dataset.v;b.disabled=T.isS?(v==='all'?T.o<1:T.o<+v):T.o<=0});
+  const cs=$('[data-act=csellx]');if(cs)cs.disabled=T.o<=0;
+  const nd=$('#tneed');if(nd){const need=T.isS&&mx<1&&T.o<SHARES;nd.hidden=!need;if(need)nd.textContent='You need '+px2(T.p)+' to buy 1 share.'}
+  const tb=$('#tbots');if(tb){const v=botList(T);if(tb.dataset.v!==v){tb.dataset.v=v;tb.innerHTML=v}}};
+const calm=()=>{const a=document.activeElement;if(a&&a.blur&&/INPUT|TEXTAREA/.test(a.tagName))a.blur()};
+Object.assign(A,{
+  tb2:d=>{const T=tInfo(),v=d.v;calm();if(T.isS)tDo('buy',v==='max'?Math.min(SHARES-T.o,Math.floor(S.cash/T.p)):+v);else tDo('buy',S.cash*(+v)/T.p);return 'nosave'},
+  ts2:d=>{const T=tInfo(),v=d.v;calm();if(T.isS)tDo('sell',v==='all'?T.o:+v);else tDo('sell',+v===1?T.o:T.o*(+v));return 'nosave'}});
+{const mk=A.botmake,cb=A.cbuyx,csx=A.csellx;A.botmake=()=>{calm();setTimeout(()=>{mk();const bb=$('#botbox');if(bb&&bb.scrollIntoView)bb.scrollIntoView({block:'nearest'})},60)};A.cbuyx=()=>{const v=($('#camt')||{}).value;calm();const r=cb();return r};A.csellx=()=>{calm();return csx()}}
 
 /* ---------- loop ---------- */
 {const now=Date.now();
@@ -2333,7 +2368,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796009295';
+(function(){const BUILD='1796009658';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
