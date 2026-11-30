@@ -614,7 +614,7 @@ function processTour(now){
     while(t.round<ROUNDS&&now>=t.start+(t.round+1)*TOUR_MS/ROUNDS){playRound(t);ch=true}
     if(t.round<ROUNDS)break;
     const st=standings(t),place=st.findIndex(x=>x.n===ME)+1,me=t.tb[ME];
-    const prize=me[0]*60000+([3000000,1200000,500000][place-1]||0);
+    const rate=income()+autoRate(),late=now-(t.start+TOUR_MS)>5000;let prize=Math.max(1000*me[0],rate*(0.03*me[0]+([1,0.5,0.2][place-1]||0)));if(late)prize*=offRate();prize=Math.round(prize);
     earn(prize);S.team.last=last={place,w:me[0],l:me[1],prize};S.team.played++;if(place===1){S.team.titles++;titles++}
     S.team.tour=null;ch=true;runs++;won+=prize;
     if(S.team.auto&&S.team.autoOn)startTour(t.start+TOUR_MS,true);
@@ -801,8 +801,8 @@ function vTeam(){
     <div class="bar" style="margin-top:10px"><i id="tourBar" style="width:0"></i></div>
     <div class="res">${t.res.map(r=>`<span class="${r.w?'w':'l'}">${r.w?'W':'L'} vs ${r.o.split(' ')[0]}</span>`).join('')||'<span class="sub">First match coming up…</span>'}</div>
     <table><thead><tr><th>#</th><th>Team</th><th class="n">W</th><th class="n">L</th></tr></thead><tbody>${st.map((x,i)=>`<tr class="${x.n===ME?'me':''}"><td>${i+1}</td><td>${x.n}</td><td class="n">${x.w}</td><td class="n">${x.l}</td></tr>`).join('')}</tbody></table>
-    <p class="sub" style="margin-top:8px">Prizes: $60K per win, plus $3M for 1st, $1.2M for 2nd, $500K for 3rd.</p></div>`})():
-    `<div class="card row"><div class="grow"><h3>Tournament</h3><p class="sub">${T.last?`Last: #${T.last.place} (${T.last.w}–${T.last.l}), won ${fmt(T.last.prize)}`:'10 teams, 9 matches, 10 seconds each. $60K per win, $3M to the champion.'}</p></div><button class="btn" data-act="startTour" ${full<11?'disabled':''}>${full<11?'Need 11':'Start'}</button></div>`;
+    <p class="sub" style="margin-top:8px">Prizes grow with your income: 1st place pays 1 minute of income, 2nd 30 seconds, 3rd 12 seconds, plus a little per win. Tournaments that finish while you’re away pay at the offline rate.</p></div>`})():
+    `<div class="card row"><div class="grow"><h3>Tournament</h3><p class="sub">${T.last?`Last: #${T.last.place} (${T.last.w}–${T.last.l}), won ${fmt(T.last.prize)}`:'10 teams, 9 matches, 10 seconds each. The champion wins 1 minute of your income.'}</p></div><button class="btn" data-act="startTour" ${full<11?'disabled':''}>${full<11?'Need 11':'Start'}</button></div>`;
   const ros=T.roster.slice().sort((a,b)=>b.r-a.r);
   return `<div class="card"><div class="row"><div class="grow"><h3>Sydney Tycoons</h3><p class="sub">${T.titles} titles · ${T.played} tournaments · avg rating ${avgRating().toFixed(1)}</p></div><div style="text-align:right"><div class="big">${Math.round(p*100)}%</div><small class="sub">win chance</small></div></div><div class="bar" style="margin-top:10px"><i style="width:${p*100}%"></i></div></div>
   ${tour}
@@ -1955,7 +1955,7 @@ const RIVALS=['Victor Kane','Ivana Cross','Damon Wolfe','Lucia Marchetti','Raj M
 const rvName=()=>RIVALS[S.rv.lvl%RIVALS.length]+(S.rv.lvl>=RIVALS.length?' II':'');
 function rvSpawn(){S.rv.w=Math.max(5e4,netWorth()*(1.6+.4*Math.min(S.rv.lvl,10)));S.rv.t=Date.now()}
 function rvTick(sec){if(!S.empire)return;if(!S.rv.w)rvSpawn();S.rv.w+=S.rv.w*.00004*sec+(income()+autoRate())/60*.6*sec;
-  if(netWorth()>S.rv.w){const r=Math.max(2000,(income()+autoRate())*20*(S.rv.lvl+1)),n=rvName();earn(r);S.rv.lvl++;rvSpawn();toast('You beat '+n+'! +'+fmt(r)+'. A new rival appears: '+rvName());return true}}
+  if(netWorth()>S.rv.w){const r=Math.round(Math.max(1000,(income()+autoRate())*2)),n=rvName();earn(r);S.rv.lvl++;rvSpawn();toast('You beat '+n+'! +'+fmt(r)+'. A new rival appears: '+rvName());return true}}
 /* ---------- events ---------- */
 const EVS=[
  {id:'celeb',need:'casino',t:'Celebrity night',d:'A movie star is gambling at your casinos and the crowds follow.',auto:{k:'casino',m:3,s:120,txt:'Casino income ×3 for 2 minutes'}},
@@ -1995,7 +1995,7 @@ function doPrestige(){if(netWorth()<presNeed())return;
   S=Object.assign(fresh(),keep);g2();S.cash=5000;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. You get $5,000 and all income is now +'+Math.round((legacyMult()-1)*100)+'% forever')}
 /* ---------- what's new ---------- */
 const VER=2;
-const NEWS=[['Sell your empire','Max out your empire, sell up and start again. Each sale gives $5,000 and +10% income forever.'],['Achievements','Over 60 trophies to unlock in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them for a big prize, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
+const NEWS=[['Sell your empire','Max out your empire, sell up and start again. Each sale gives $5,000 and +10% income forever.'],['Achievements','Over 60 trophies to unlock in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them to win 2 minutes of income, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
 function bootV2(){if(!S.empire){S.seenVer=VER;return}if((S.seenVer||0)<VER){ui.sheet={t:'news'};renderSheet()}else if(dailyReady()){ui.sheet={t:'daily'};renderSheet()}}
 /* ---------- sheets ---------- */
 function sheetV2(el){const s=ui.sheet;
@@ -2032,7 +2032,7 @@ function vHQ(){const t=ui.hq||'mis',tabs=[['mis','Achievements'],['rival','Rival
       return `<div class="li"><div class="grow"><b>${m[1]}</b><small class="sub">${s==='done'?'Unlocked':'Achievement'}</small>${s==='open'?`<div class="bar mini"><i style="width:${p*100}%"></i></div>`:''}</div>${s==='ready'?`<button class="btn" data-act="claim" data-id="${m[0]}">Unlock</button>`:s==='done'?'<span class="tag">Done</span>':`<span class="sub">${Math.floor(p*100)}%</span>`}</div>`}).join('')}</div></div>`}
   if(t==='rival'){if(!S.rv.w)rvSpawn();const me=netWorth(),w=S.rv.w||1,p=Math.min(1,me/w);
     b=`<div class="card"><div class="row"><div class="mono" style="background:#c0263b">${rvName().split(' ').map(x=>x[0]).join('').slice(0,2)}</div><div class="grow"><h3>${esc(rvName())}</h3><p class="sub">Rival #${S.rv.lvl+1} · earns more the bigger you get</p></div></div>
-    <div class="stats"><div class="stat"><small>Their net worth</small><b>${fmt(w)}</b></div><div class="stat"><small>Yours</small><b>${fmt(me)}</b></div><div class="stat"><small>Prize</small><b>${fmt(Math.max(2000,(income()+autoRate())*20*(S.rv.lvl+1)))}</b></div></div>
+    <div class="stats"><div class="stat"><small>Their net worth</small><b>${fmt(w)}</b></div><div class="stat"><small>Yours</small><b>${fmt(me)}</b></div><div class="stat"><small>Prize</small><b>${fmt(Math.max(1000,(income()+autoRate())*2))}</b></div></div>
     <div class="bar" style="margin-top:12px"><i style="width:${p*100}%"></i></div><p class="sub" style="margin-top:8px">Pass their net worth to win. Each new rival starts further ahead. ${S.rv.lvl} beaten so far.</p></div>`}
   if(t==='mgr')b=`<div class="card"><h3>Managers</h3><p class="sub">Promote from Manager (×1.5) to Director (×2) to CEO (×3).</p><div class="list">${INCB.map(k=>{const m=S.mgr[k]||0;return `<div class="li"><div class="grow"><b>${BIZNAME[k]}</b><small>${!S[k].own?'Not owned yet':m?MGRR[m-1][0]+' '+MGRN[k]+' · ×'+MGRR[m-1][1]:'No manager'}</small></div>${!S[k].own?'':m<3?`<button class="btn" data-act="mgr" data-b="${k}" ${S.cash<mgrCost(k,m)?'disabled':''}>${MGRR[m][0]} ${fmt(mgrCost(k,m))}</button>`:'<span class="tag">CEO</span>'}</div>`}).join('')}</div></div>`;
   if(t==='coll')b=`<div class="card"><h3>Collections <small class="sub">+${Math.round((collMult()-1)*100)}% income</small></h3><p class="sub">Each completed collection gives a permanent bonus to all income.</p><div class="list">${COLL.map(([n,d,f,bo])=>{const[v,tg]=f(),ok=v>=tg;return `<div class="li"><div class="grow"><b>${n}</b><small>${d} · +${bo*100}% income</small><div class="bar mini"><i style="width:${Math.min(1,v/tg)*100}%;${ok?'background:var(--gold)':''}"></i></div></div>${ok?'<span class="tag">Complete</span>':`<span class="sub">${v}/${tg}</span>`}</div>`}).join('')}</div></div>`;
@@ -2517,7 +2517,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796023467';
+(function(){const BUILD='1796026091';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
