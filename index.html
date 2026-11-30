@@ -477,7 +477,7 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 {
 const KEY='businessman-tycoon-v1';
 const nice=x=>{if(x<100)return Math.round(x);const p=10**(Math.floor(Math.log10(x))-1);return Math.round(x/p)*p};
-const fmt=n=>{const a=Math.abs(n),s=n<0?'-':'';if(a<1000)return s+'$'+(a<10&&a%1?a.toFixed(2):Math.floor(a));const u=['K','M','B','T','Qa','Qi','Sx'];let i=-1,v=a;while(v>=1000&&i<u.length-1){v/=1000;i++}return s+'$'+v.toFixed(v<10?2:v<100?1:0)+u[i]};
+const fmt=n=>{const a=Math.abs(n),s=n<0?'-':'';if(a<1000)return s+'$'+(a<10&&a%1?a.toFixed(2):Math.floor(a));const u=['K','M','B','T','Qa','Qi','Sx','Sp','Oc','No'];let i=-1,v=a;while(v>=1000&&i<u.length-1){v/=1000;i++}return s+'$'+v.toFixed(v<10?2:v<100?1:0)+u[i]};
 const pm=n=>fmt(n)+'/min';
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -1970,10 +1970,13 @@ const evRate=()=>(income()+autoRate());
 function evApply(eff){if(eff.s>1)S.fx.push({k:eff.k,m:eff.m,until:Date.now()+eff.s*1000,txt:eff.txt})}
 const fxLive=()=>S.fx.filter(f=>f.until>Date.now());
 /* ---------- prestige ---------- */
-/* each empire sale needs ~90% of what a fully maxed empire is worth at that stage:
-   1st: everything up to Casinos maxed · 2nd: + Nimbus Tech · 3rd: + Harbour Bank · 4th: + Tycoon FC · 5th+: + Tycoon Space, then doubling */
+/* each empire sale needs 2 hours of what a fully maxed empire earns at that stage (CEO managers + all expansions, no legacy or shop boosts):
+   1st: everything up to Casinos · 2nd: + Nimbus Tech · 3rd: + Harbour Bank · 4th: + Tycoon FC · 5th+: + Tycoon Space, then doubling */
 const maxVal=b=>LINES[b]?LINES[b].lines.reduce((a,l)=>a+l[1]*(AGC**50-1)/(AGC-1),0)+BIZ[b]:0;
-const PRES_STAGE=(()=>{const base=['market','oil','def','casino'].reduce((a,b)=>a+maxVal(b),0)+BIZ.air+20*PLANES[6][1]+PROPS.reduce((a,p)=>a+p.price,0);let s=base;return [s,s+=maxVal('tech'),s+=maxVal('bank'),s+=maxVal('fc'),s+=maxVal('space')].map(v=>nice(v*.9))})();
+const MAXM=MGRR[2][1]*(1+.25*5);
+const maxInc=b=>{if(LINES[b])return LINES[b].lines.reduce((a,l,i)=>a+aTot(b,i,50),0)*MAXM;if(b==='taxi')return 10*TAXIS[9][2]*MAXM;if(b==='air')return Array.from({length:20},(_,i)=>PLANES[6][2]*rMult(i)).reduce((a,c)=>a+c,0)*MAXM;
+  if(b==='tob')return Array.from({length:25},(_,n)=>tobInc(n)).reduce((a,c)=>a+c,0)*(1+TOBB.reduce((a,c)=>a+c,0))*3*MAXM;if(b==='prop')return PROPS.reduce((a,p)=>a+p.rent*1.8,0);return 0};
+const PRES_STAGE=(()=>{let s=['taxi','tob','market','oil','def','air','casino','prop'].reduce((a,b)=>a+maxInc(b),0);return [s,s+=maxInc('tech'),s+=maxInc('bank'),s+=maxInc('fc'),s+=maxInc('space')].map(v=>nice(v*120))})();
 const presNeed=()=>{const n=S.pres||0;return n<5?PRES_STAGE[n]:nice(PRES_STAGE[4]*2**(n-4))};
 const presGain=()=>Math.floor(10*Math.sqrt(netWorth()/PRES_STAGE[0]));
 function doPrestige(){if(netWorth()<presNeed())return;const g=presGain();
@@ -2502,7 +2505,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796012750';
+(function(){const BUILD='1796012912';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
