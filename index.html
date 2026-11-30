@@ -1955,7 +1955,7 @@ const EVS=[
  {id:'celeb',need:'casino',t:'Celebrity night',d:'A movie star is gambling at your casinos and the crowds follow.',auto:{k:'casino',m:3,s:120,txt:'Casino income ×3 for 2 minutes'}},
  {id:'heat',need:'market',t:'Heatwave',d:'Sydney hits 44°C and everyone is buying ice and drinks.',auto:{k:'market',m:2.5,s:150,txt:'Supermarket income ×2.5 for 2.5 minutes'}},
  {id:'contract',need:'def',t:'Government contract',d:'Defence signs a rush order with Ironclad.',auto:{k:'def',m:3,s:120,txt:'Weapons income ×3 for 2 minutes'}},
- {id:'fans',need:'team',t:'Merch frenzy',d:'Your team is trending and fans are buying jerseys.',cash:10,txt:'Instant cash: 10 minutes of income'},
+ {id:'fans',need:'team',t:'Merch frenzy',d:'Your team is trending and fans are buying jerseys.',auto:{k:'all',m:1.2,s:90,txt:'All income +20% for 90 seconds'}},
  {id:'viral',need:'',t:'Viral marketing',d:'An agency pitches a campaign that could blow up across every business.',cost:5,ch:{k:'all',m:2,s:180,txt:'Pay 5 min of income: ×2 on everything for 3 minutes'}},
  {id:'strike',need:'taxi',t:'Taxi strike',d:'Your drivers want a bonus or they stop work.',cost:3,ch:{k:'taxi',m:1.5,s:180,txt:'Pay the bonus (3 min of income): taxis ×1.5 for 3 minutes'},bad:{k:'taxi',m:0,s:180,txt:'Refuse: taxis earn nothing for 3 minutes'}},
  {id:'storm',need:'air',t:'Storm warning',d:'A cyclone is closing in on your main routes.',cost:3,ch:{k:'air',m:1,s:1,txt:'Reroute flights (3 min of income): no disruption'},bad:{k:'air',m:0,s:150,txt:'Ground the fleet: airline earns nothing for 2.5 minutes'}},
@@ -2502,7 +2502,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796012704';
+(function(){const BUILD='1796012750';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
