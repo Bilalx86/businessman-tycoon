@@ -437,6 +437,19 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 .bjfelt .hand{justify-content:center}.bjfelt .pcard{box-shadow:0 6px 10px #0007,0 1px 0 #fff inset}
 .bjspot{width:64px;height:64px;margin:6px auto;border-radius:50%;border:2px dashed #f3d27a99;display:grid;place-items:center;color:#f3d27a99;font:700 11px "IBM Plex Sans",sans-serif}
 .chips3{position:relative;width:34px;height:34px}.chips3 i{position:absolute;left:0;bottom:0;width:34px;height:10px;border-radius:50%;box-shadow:0 2px 0 #0006,inset 0 0 0 2px #fff6}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}.pgrid button{border:0;background:var(--soft);color:var(--ink);border-radius:12px;padding:8px 2px;display:grid;justify-items:center;gap:2px}.pgrid b{font-size:12.5px}.pgrid small{color:var(--mute);font-size:10px;line-height:1.1;text-align:center}
+.pav{width:52px;height:52px;border-radius:50%;overflow:hidden;background:#2b3139;display:grid;place-items:center}.pav svg{width:52px;height:52px}
+.bacspots{display:flex;justify-content:center;gap:8px;margin:6px 0 10px}.bacspots span{border:1.5px solid #f3d27a88;color:#f3d27acc;border-radius:40px;padding:6px 12px;font:700 11px "IBM Plex Sans",sans-serif;letter-spacing:.06em}
+.bjfelt.bacfelt{min-height:300px}.bjfelt .bacrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* 3D slot machine */
+.slotm{transform:perspective(1100px) rotateX(8deg);transform-origin:50% 100%;box-shadow:inset 0 0 0 3px #e9b92f,inset 0 0 0 7px #7a1020,0 10px 0 #4a0a12,0 12px 0 #e9b92f55,0 30px 40px #000c!important;margin-bottom:22px}
+.slotm::before{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(90deg,#0006,transparent 12%,transparent 88%,#0006);pointer-events:none;z-index:3}
+.reel{box-shadow:inset 0 14px 18px #000a,inset 0 -14px 18px #000a}
+/* 3D poker table */
+.ptable{perspective:1000px;padding-bottom:20px}
+.pt-felt{transform:rotateX(16deg);transform-origin:50% 40%;border:14px solid #6b3f1d;background:radial-gradient(ellipse at 50% 35%,#23915a,#106a3c 60%,#0a4428)!important;box-shadow:inset 0 0 0 3px #c8921a,inset 0 20px 50px #0008,0 14px 0 #3e220f,0 30px 40px #000b!important}
+/* casino banner photo */
+.casinoban.hasph{position:relative;overflow:hidden;min-height:120px;align-items:end}.casinoban.hasph>:not(.pbg){position:relative;z-index:1}.casinoban.hasph .pbg::after{background:linear-gradient(90deg,#0b0e11ee 20%,#0b0e1166)}
 </style>
 </head>
 <body>
@@ -880,7 +893,10 @@ function avatarSvg(px,crop){
   <pattern id="${id}p" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="${hcD}"/></pattern></defs>`;
   let g=defs;
   /* long hair sits behind the head */
-  if(m.hair===3)g+=`<path d="M60 92C55 50 76 28 100 28C124 28 145 50 140 92L147 168C132 176 120 168 118 150H82C80 168 68 176 53 168Z" fill="url(#${id}h)"/>`;
+  if(m.hair===3||m.hair===11)g+=`<path d="M60 92C55 50 76 28 100 28C124 28 145 50 140 92L147 168C132 176 120 168 118 150H82C80 168 68 176 53 168Z" fill="url(#${id}h)"/>`;
+  if(m.hair===5)g+=`<path d="M62 96C58 60 76 34 100 34C124 34 142 60 138 96L146 156Q128 166 116 156H84Q72 166 54 156Z" fill="url(#${id}h)"/><path d="M60 140Q66 156 58 160M140 140Q134 156 142 160" stroke="${tint(hc,1.3)}" stroke-width="1.6" fill="none" opacity=".5"/>`;
+  if(m.hair===6)g+=`<path d="M128 70Q152 90 146 140Q142 160 132 166Q138 132 126 96Z" fill="url(#${id}h)"/>`;
+  if(m.hair===7)g+=`<path d="M58 96C54 56 76 30 101 30C128 30 148 56 142 96L144 138Q128 146 118 140H82Q72 146 56 138Z" fill="url(#${id}h)"/>`;
   /* hood behind neck */
   
   /* neck */
@@ -907,26 +923,53 @@ function avatarSvg(px,crop){
     if(k==='scarf')g+=`<path d="M78 160Q100 182 122 160L124 172Q100 194 76 172Z" fill="${col}"/><path d="M108 174L118 218H104L100 178Z" fill="${tint(col,.85)}"/><path d="M106 210h12M105 214h12" stroke="#fff5"/>`;
     if(nk.sparkle)g+=`<circle cx="92" cy="155" r="1.3" fill="#fff"/><circle cx="108" cy="155" r="1.3" fill="#fff"/>`}
   /* ears */
-  g+=`<ellipse cx="65" cy="100" rx="7" ry="12" fill="${skD}"/><ellipse cx="135" cy="100" rx="7" ry="12" fill="${skD}"/><path d="M64 94q4 6 0 12M136 94q-4 6 0 12" stroke="${skDD}" stroke-width="2" fill="none"/>`;
+  const ER=[[7,12],[5.5,9.5],[9,15]][m.er||0],FEM=m.g==='f',FH=m.fh!=null?m.fh:(m.beard?1:0);
+  g+=`<ellipse cx="65" cy="100" rx="${ER[0]}" ry="${ER[1]}" fill="${skD}"/><ellipse cx="135" cy="100" rx="${ER[0]}" ry="${ER[1]}" fill="${skD}"/><path d="M64 ${100-ER[1]/2}q4 ${ER[1]/2} 0 ${ER[1]}M136 ${100-ER[1]/2}q-4 ${ER[1]/2} 0 ${ER[1]}" stroke="${skDD}" stroke-width="2" fill="none"/>`;
+  if(FEM&&m.ear!==0)g+=`<circle cx="65" cy="${100+ER[1]-1}" r="2.6" fill="url(#${id}g)"/><circle cx="135" cy="${100+ER[1]-1}" r="2.6" fill="url(#${id}g)"/>`;
   /* face */
-  g+=`<path d="M66 92C64 60 80 42 100 42C120 42 136 60 134 92C133 108 130 120 124 130C116 142 108 150 100 151C92 150 84 142 76 130C70 120 67 108 66 92Z" fill="url(#${id}f)"/>`;
-  g+=`<path d="M70 112C74 128 86 146 100 151C114 146 126 128 130 112C126 130 114 144 100 146C86 144 74 130 70 112Z" fill="${skDD}" opacity=".25"/><ellipse cx="80" cy="114" rx="8" ry="5" fill="#e07a6a" opacity=".12"/><ellipse cx="120" cy="114" rx="8" ry="5" fill="#e07a6a" opacity=".12"/>`;
+  g+=FEM?`<path d="M68 92C66 60 81 43 100 43C119 43 134 60 132 92C131 108 127 120 121 129C114 140 107 147 100 148C93 147 86 140 79 129C73 120 69 108 68 92Z" fill="url(#${id}f)"/>`
+    :`<path d="M66 92C64 60 80 42 100 42C120 42 136 60 134 92C133 108 130 120 124 130C116 142 108 150 100 151C92 150 84 142 76 130C70 120 67 108 66 92Z" fill="url(#${id}f)"/>`;
+  g+=`<path d="M70 112C74 128 86 146 100 151C114 146 126 128 130 112C126 130 114 144 100 146C86 144 74 130 70 112Z" fill="${skDD}" opacity="${FEM?.15:.25}"/><ellipse cx="80" cy="114" rx="8" ry="5" fill="#e07a6a" opacity="${FEM?.22:.12}"/><ellipse cx="120" cy="114" rx="8" ry="5" fill="#e07a6a" opacity="${FEM?.22:.12}"/>`;
   /* hair on top */
+  const HSHORT=`<path d="M64 98C58 56 74 30 102 30C128 30 144 52 136 98C134 84 132 74 126 66C116 58 96 56 80 62C72 70 68 82 64 98Z" fill="url(#${id}h)"/>`,
+    HSLEEK=`<path d="M65 96C60 58 76 34 100 34C124 34 140 58 135 96C133 80 128 68 118 62C108 58 92 58 82 62C72 68 67 80 65 96Z" fill="url(#${id}h)"/><path d="M84 40C94 37 108 37 118 42" stroke="${hcL}" stroke-width="1.4" fill="none" opacity=".5"/>`,
+    HLONGTOP=`<path d="M62 100C56 54 76 30 102 30C130 30 146 54 138 100C136 80 128 64 112 58C100 70 82 74 70 72C66 80 64 90 62 100Z" fill="url(#${id}h)"/><path d="M112 58C108 48 96 40 80 44M118 62C114 50 104 40 92 38" stroke="${hcL}" stroke-width="1.6" fill="none" opacity=".5"/>`;
   const hairs=[
-    `<path d="M64 98C58 56 74 30 102 30C128 30 144 52 136 98C134 84 132 74 126 66C116 58 96 56 80 62C72 70 68 82 64 98Z" fill="url(#${id}h)"/><path d="M80 44C92 38 112 38 124 46M76 52C90 44 112 44 128 54M84 40C98 36 114 36 120 40" stroke="${hcL}" stroke-width="1.6" fill="none" opacity=".55"/>`,
+    HSHORT+`<path d="M80 44C92 38 112 38 124 46M76 52C90 44 112 44 128 54M84 40C98 36 114 36 120 40" stroke="${hcL}" stroke-width="1.6" fill="none" opacity=".55"/>`,
     `<path d="M66 90C64 56 80 40 100 40C122 40 136 56 134 90C131 72 124 60 100 58C78 60 70 72 66 90Z" fill="${hc}" opacity=".55"/><path d="M66 90C64 56 80 40 100 40C122 40 136 56 134 90C131 72 124 60 100 58C78 60 70 72 66 90Z" fill="url(#${id}p)" opacity=".35"/>`,
     Array.from({length:22},(_,k)=>{const a=Math.PI*(k/21),row=k%2,r=row?30:40,x=100-Math.cos(a)*(r+4),y=82-Math.sin(a)*(r+8);if(hd&&!['band','phones','laurel','crown'].includes(hd.st)&&y<70)return '';return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${row?9:10.5}" fill="url(#${id}h)"/>`}).join('')+(hd&&!['band','phones','laurel','crown'].includes(hd.st)?'':`<circle cx="100" cy="46" r="12" fill="url(#${id}h)"/><circle cx="86" cy="48" r="10" fill="url(#${id}h)"/><circle cx="114" cy="48" r="10" fill="url(#${id}h)"/>`),
-    `<path d="M62 100C56 54 76 30 102 30C130 30 146 54 138 100C136 80 128 64 112 58C100 70 82 74 70 72C66 80 64 90 62 100Z" fill="url(#${id}h)"/><path d="M112 58C108 48 96 40 80 44M118 62C114 50 104 40 92 38" stroke="${hcL}" stroke-width="1.6" fill="none" opacity=".5"/>`,
-    `<ellipse cx="90" cy="54" rx="14" ry="6" fill="#fff" opacity=".22" transform="rotate(-18 90 54)"/>`][m.hair];
+    HLONGTOP,
+    `<ellipse cx="90" cy="54" rx="14" ry="6" fill="#fff" opacity=".22" transform="rotate(-18 90 54)"/>`,
+    /* 5 mullet */ HSHORT+`<path d="M78 46C90 40 110 40 122 46" stroke="${hcL}" stroke-width="1.6" fill="none" opacity=".5"/>`,
+    /* 6 ponytail */ HSLEEK+`<path d="M126 60Q140 58 138 70" stroke="${hcD}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    /* 7 bob */ `<path d="M60 104C54 56 76 30 101 30C128 30 148 56 140 104C138 84 132 70 122 62C108 54 90 56 80 62C70 70 64 84 60 104Z" fill="url(#${id}h)"/><path d="M78 40C90 34 112 34 124 42" stroke="${hcL}" stroke-width="1.6" fill="none" opacity=".5"/>`,
+    /* 8 bun */ HSLEEK+`<circle cx="100" cy="27" r="14" fill="url(#${id}h)"/><path d="M90 24Q100 18 110 24" stroke="${hcL}" stroke-width="1.6" fill="none" opacity=".5"/>`,
+    /* 9 quiff */ `<path d="M64 96C58 60 70 36 92 30C104 18 128 20 134 36C142 50 141 76 136 96C134 80 128 70 120 64C108 60 90 60 80 64C72 72 68 82 64 96Z" fill="url(#${id}h)"/><path d="M92 32C104 24 120 24 128 34M96 40C108 32 122 32 130 42" stroke="${hcL}" stroke-width="1.6" fill="none" opacity=".55"/>`,
+    /* 10 side part */ `<path d="M64 98C58 58 76 32 104 32C130 32 144 54 136 98C134 82 130 72 124 66C110 58 96 58 84 64C74 72 68 86 64 98Z" fill="url(#${id}h)"/><path d="M88 34Q84 48 82 62" stroke="${hcD}" stroke-width="2" fill="none"/><path d="M92 36C104 34 118 38 128 50" stroke="${hcL}" stroke-width="1.6" fill="none" opacity=".5"/>`,
+    /* 11 hijab-free long waves */ HLONGTOP+`<path d="M66 84Q60 96 66 108M134 84Q140 96 134 108" stroke="${hcD}" stroke-width="3" fill="none" opacity=".6"/>`][m.hair]||'';
   g+=hairs;
-  /* beard */
-  if(m.beard)g+=`<path d="M67 100C66 128 80 150 100 155C120 150 134 128 133 100C130 118 124 128 116 130C110 125 90 125 84 130C76 128 70 118 67 100Z" fill="${hc}" opacity=".92"/><path d="M67 100C66 128 80 150 100 155C120 150 134 128 133 100C130 118 124 128 116 130C110 125 90 125 84 130C76 128 70 118 67 100Z" fill="url(#${id}p)" opacity=".5"/><path d="M85 128Q100 119 115 128Q100 125 85 128Z" fill="${hcD}"/>`;
+  /* facial hair */
+  const BEARD=`M67 100C66 128 80 150 100 155C120 150 134 128 133 100C130 118 124 128 116 130C110 125 90 125 84 130C76 128 70 118 67 100Z`;
+  if(!FEM){if(FH===1)g+=`<path d="${BEARD}" fill="${hc}" opacity=".92"/><path d="${BEARD}" fill="url(#${id}p)" opacity=".5"/><path d="M85 128Q100 119 115 128Q100 125 85 128Z" fill="${hcD}"/>`;
+    else if(FH===2)g+=`<path d="${BEARD}" fill="url(#${id}p)" opacity=".55"/><path d="M86 127Q100 121 114 127" stroke="${hc}" stroke-width="2.5" fill="none" opacity=".45"/>`;
+    else if(FH===3)g+=`<path d="M85 129Q92 122 100 125Q108 122 115 129Q108 127 100 128Q92 127 85 129Z" fill="${hc}"/>`;
+    else if(FH===4)g+=`<path d="M86 128Q100 121 114 128Q100 125 86 128Z" fill="${hc}"/><path d="M91 140Q100 156 109 140Q104 143 100 143Q96 143 91 140Z" fill="${hc}"/><path d="M91 140Q100 156 109 140" fill="url(#${id}p)" opacity=".5"/>`}
   /* brows, eyes, nose, mouth */
-  const bc=m.hair===4&&!m.beard?tint(hc,1):hc;
-  g+=`<path d="M71 87Q82 79 95 83Q83 82.5 72 90Z" fill="${bc}"/><path d="M129 87Q118 79 105 83Q117 82.5 128 90Z" fill="${bc}"/>`;
-  [[84,1],[116,-1]].forEach(([x,d])=>{g+=`<path d="M${x-11} 97Q${x} 89 ${x+11} 97Q${x} 102 ${x-11} 97Z" fill="#fbfbf8"/><circle cx="${x}" cy="96.3" r="4.8" fill="url(#${id}i)"/><circle cx="${x}" cy="96.3" r="2.2" fill="#111"/><circle cx="${x-1.6}" cy="94.8" r="1.2" fill="#fff"/><path d="M${x-11.5} 97Q${x} 87.5 ${x+11.5} 97" stroke="#2a1d16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M${x-9} 99.5Q${x} 103 ${x+9} 99.5" stroke="${skDD}" stroke-width="1" fill="none" opacity=".6"/><path d="M${x-10} 92Q${x} 86 ${x+10} 92" stroke="${skD}" stroke-width="1.2" fill="none" opacity=".7"/>`});
-  g+=`<path d="M97 98C96 108 93 115 92 120" stroke="${skDD}" stroke-width="1.6" fill="none" opacity=".55"/><path d="M92 120Q95 125 100 124Q105 125 108 120" stroke="${skDD}" stroke-width="1.6" fill="none" opacity=".8"/><ellipse cx="95.5" cy="121.5" rx="2.2" ry="1.2" fill="${skDD}" opacity=".7"/><ellipse cx="104.5" cy="121.5" rx="2.2" ry="1.2" fill="${skDD}" opacity=".7"/><path d="M101 100C103 108 104 113 103 118" stroke="${skL}" stroke-width="2" fill="none" opacity=".7"/>`;
-  g+=`<path d="M88 133Q94 129 100 131Q106 129 112 133Q100 135 88 133Z" fill="${lip}"/><path d="M89 133Q100 142 111 133Q100 136.5 89 133Z" fill="${tint(lip,1.15)}"/><path d="M88 133Q100 136 112 133" stroke="${tint(lip,.6)}" stroke-width="1.2" fill="none"/><path d="M96 138.5Q100 139.5 104 138.5" stroke="#fff" stroke-width="1" opacity=".35" fill="none"/>`;
+  const bc=m.hair===4&&!FH?tint(hc,1):hc,BR=m.br!=null?m.br:(FEM?2:0);
+  if(BR===1)g+=`<path d="M70 88Q82 77 96 82Q83 83 71 92Z" fill="${bc}"/><path d="M130 88Q118 77 104 82Q117 83 129 92Z" fill="${bc}"/>`;
+  else if(BR===2)g+=`<path d="M72 88Q82 78 95 82" stroke="${bc}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M128 88Q118 78 105 82" stroke="${bc}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  else g+=`<path d="M71 87Q82 79 95 83Q83 82.5 72 90Z" fill="${bc}"/><path d="M129 87Q118 79 105 83Q117 82.5 128 90Z" fill="${bc}"/>`;
+  const ES=[[89,102,4.8],[87,105,5.2],[92,100,4.2],[90,102,4.8]][m.es||0];
+  [[84,1],[116,-1]].forEach(([x,d])=>{g+=`<path d="M${x-11} 97Q${x} ${ES[0]} ${x+11} 97Q${x} ${ES[1]} ${x-11} 97Z" fill="#fbfbf8"/><circle cx="${x}" cy="96.3" r="${ES[2]}" fill="url(#${id}i)"/><circle cx="${x}" cy="96.3" r="2.2" fill="#111"/><circle cx="${x-1.6}" cy="94.8" r="1.2" fill="#fff"/><path d="M${x-11.5} 97Q${x} ${ES[0]-1.5} ${x+11.5} 97" stroke="#2a1d16" stroke-width="${FEM?2.4:1.8}" fill="none" stroke-linecap="round"/><path d="M${x-9} 99.5Q${x} ${ES[1]+1} ${x+9} 99.5" stroke="${skDD}" stroke-width="1" fill="none" opacity=".6"/><path d="M${x-10} 92Q${x} 86 ${x+10} 92" stroke="${skD}" stroke-width="1.2" fill="none" opacity=".7"/>`;
+    if((m.es||0)===3)g+=`<path d="M${x-11} 94Q${x} 89 ${x+11} 94" stroke="${skD}" stroke-width="3" fill="none" opacity=".8"/>`;
+    if(FEM)g+=`<path d="M${x+10*d} 96l${4*d} -3M${x+7*d} 93.5l${3*d} -3.5M${x+3*d} 92l${1.5*d} -3.5" stroke="#1a120c" stroke-width="1.3" stroke-linecap="round"/>`});
+  const NS=m.ns||0;
+  if(NS===1)g+=`<path d="M97 104C96 110 95 114 95 117" stroke="${skDD}" stroke-width="1.5" fill="none" opacity=".5"/><path d="M94 118Q97 122 100 121Q103 122 106 118" stroke="${skDD}" stroke-width="1.6" fill="none" opacity=".8"/><ellipse cx="97" cy="119" rx="1.8" ry="1" fill="${skDD}" opacity=".7"/><ellipse cx="103" cy="119" rx="1.8" ry="1" fill="${skDD}" opacity=".7"/><circle cx="100" cy="116" r="3" fill="${skL}" opacity=".5"/>`;
+  else if(NS===2)g+=`<path d="M97 98C96 108 92 115 90 120" stroke="${skDD}" stroke-width="1.7" fill="none" opacity=".55"/><path d="M88 120Q94 127 100 125Q106 127 112 120" stroke="${skDD}" stroke-width="1.8" fill="none" opacity=".85"/><ellipse cx="94" cy="122" rx="3" ry="1.5" fill="${skDD}" opacity=".7"/><ellipse cx="106" cy="122" rx="3" ry="1.5" fill="${skDD}" opacity=".7"/><path d="M101 100C103 108 105 113 104 118" stroke="${skL}" stroke-width="2.4" fill="none" opacity=".6"/>`;
+  else if(NS===3)g+=`<path d="M97 95C98 104 95 114 91 122" stroke="${skDD}" stroke-width="1.7" fill="none" opacity=".6"/><path d="M91 122Q95 127 100 125Q105 127 108 121" stroke="${skDD}" stroke-width="1.6" fill="none" opacity=".8"/><ellipse cx="96" cy="123" rx="2" ry="1.1" fill="${skDD}" opacity=".7"/><ellipse cx="104" cy="123" rx="2" ry="1.1" fill="${skDD}" opacity=".7"/><path d="M101 97C104 106 105 114 103 120" stroke="${skL}" stroke-width="2" fill="none" opacity=".7"/>`;
+  else g+=`<path d="M97 98C96 108 93 115 92 120" stroke="${skDD}" stroke-width="1.6" fill="none" opacity=".55"/><path d="M92 120Q95 125 100 124Q105 125 108 120" stroke="${skDD}" stroke-width="1.6" fill="none" opacity=".8"/><ellipse cx="95.5" cy="121.5" rx="2.2" ry="1.2" fill="${skDD}" opacity=".7"/><ellipse cx="104.5" cy="121.5" rx="2.2" ry="1.2" fill="${skDD}" opacity=".7"/><path d="M101 100C103 108 104 113 103 118" stroke="${skL}" stroke-width="2" fill="none" opacity=".7"/>`;
+  const lc0=FEM?tint('#b8455a',m.skin>2?.8:1):lip,LP=m.lp?1.35:1;
+  g+=`<g transform="translate(100 134) scale(1 ${LP}) translate(-100 -134)"><path d="M88 133Q94 129 100 131Q106 129 112 133Q100 135 88 133Z" fill="${lc0}"/><path d="M89 133Q100 142 111 133Q100 136.5 89 133Z" fill="${tint(lc0,1.15)}"/><path d="M88 133Q100 136 112 133" stroke="${tint(lc0,.6)}" stroke-width="1.2" fill="none"/><path d="M96 138.5Q100 139.5 104 138.5" stroke="#fff" stroke-width="1" opacity=".35" fill="none"/></g>`;
   if(eye){const lc=eye.lens==='clear'?'#ffffff':eye.lens,lo=eye.lens==='clear'?.18:.9,fc=eye.col,sh=eye.sh||eye.st;
     const L={round:x=>`<circle cx="${x}" cy="97" r="11" />`,square:x=>`<rect x="${x-13}" y="88" width="26" height="18" rx="4"/>`,aviator:x=>`<path d="M${x-13} 89H${x+13}Q${x+15} 89 ${x+14} 96Q${x+11} 107 ${x} 107Q${x-12} 107 ${x-14} 96Q${x-15} 89 ${x-13} 89Z"/>`}[eye.st];
     if(L){[84,116].forEach(x=>{g+=L(x).replace('/>',` fill="${lc}" fill-opacity="${lo}" stroke="${fc}" stroke-width="2"/>`)});g+=`<path d="M95 93Q100 89 105 93" stroke="${fc}" stroke-width="2" fill="none"/><path d="M71 93L64 95M129 93L136 95" stroke="${fc}" stroke-width="2"/>`}
@@ -1596,8 +1639,8 @@ function bacDeal(side){if(!betOk())return;const bet=G.bet;S.cash-=bet;const d=sh
   let pay=0;if(res==='tie')pay=side==='tie'?bet*9:bet;else if(res===side)pay=side==='banker'?bet*1.9:bet*1.95;
   if(pay)earn(pay);gstat(pay,bet);G.bac={P,Bk,pt,bt,res,side,bet,pay};save();drawGame()}
 function vBac(){const R=G.bac;
-  return `<div class="felt bacfelt">${R?`<div class="bacrow"><div><p class="tlabel">Player · ${R.pt}</p><div class="hand">${handRow(R.P,0)}</div></div><div><p class="tlabel">Banker · ${R.bt}</p><div class="hand">${R.Bk.map((c,k)=>pcard(c,{cls:'deal',st:`animation-delay:${(k+R.P.length)*.18}s`})).join('')}</div></div></div>
-  <p class="tmsg big ${R.pay>R.bet?'gw':R.pay===R.bet?'':'gl'}" style="animation-delay:${(R.P.length+R.Bk.length)*.18}s">${R.res==='tie'?'Tie':R.res==='player'?'Player wins':'Banker wins'} · ${R.pay>R.bet?'you won '+fmt(R.pay):R.pay===R.bet?'bet returned':'you lost '+fmt(R.bet)}</p>`:`<p class="tmsg">Pick a side to deal. Player pays 0.95:1 · Banker pays 0.9:1 · Tie pays 8:1</p>`}</div>
+  return `<div class="bj3"><div class="bjdealer">${SHARLENE}<div><b>Sharlene</b><small>Baccarat dealer</small></div><div class="tray">${Array.from({length:10},(_,k)=>`<i style="background:${['#c0263b','#2f63c8','#0d6b47','#e9b92f','#1f2a36'][k%5]}"></i>`).join('')}</div></div><div class="bjtable"><div class="bjfelt bacfelt"><div class="bjarc">BACCARAT · PLAYER · BANKER · TIE</div><div class="bacspots"><span>PLAYER</span><span>TIE 8:1</span><span>BANKER</span></div>${R?`<div class="bacrow"><div><p class="tlabel">Player · ${R.pt}</p><div class="hand">${handRow(R.P,0)}</div></div><div><p class="tlabel">Banker · ${R.bt}</p><div class="hand">${R.Bk.map((c,k)=>pcard(c,{cls:'deal',st:`animation-delay:${(k+R.P.length)*.18}s`})).join('')}</div></div></div>
+  <p class="tmsg big ${R.pay>R.bet?'gw':R.pay===R.bet?'':'gl'}" style="animation-delay:${(R.P.length+R.Bk.length)*.18}s">${R.res==='tie'?'Tie':R.res==='player'?'Player wins':'Banker wins'} · ${R.pay>R.bet?'you won '+fmt(R.pay):R.pay===R.bet?'bet returned':'you lost '+fmt(R.bet)}</p>`:`<p class="tmsg">Pick a side to deal. Player pays 0.95:1 · Banker pays 0.9:1 · Tie pays 8:1</p>`}</div></div></div>
   <div class="gbtns three"><button class="btn" data-act="bac" data-v="player"><span>Player</span></button><button class="btn" data-act="bac" data-v="banker"><span>Banker</span></button><button class="btn ghost" data-act="bac" data-v="tie"><span>Tie 8:1</span></button></div>`}
 /* ---------- Texas Hold'em vs 3 computer players (limit betting, blinds from your bet) ---------- */
 const HNAMES=['High card','Pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
@@ -1671,7 +1714,7 @@ const gStats=()=>{const s=S.gs||{played:0,won:0,staked:0,best:0};return `<div cl
 function vPlay(){
   if(S.bet&&!G.init){G.bet=S.bet}G.init=1;
   const tabs=[['slots','Slots'],['bj','Blackjack'],['bac','Baccarat'],['th','Hold\'em']];
-  return `<div class="card casinoban"><div class="grow"><h3>Tycoon Casino</h3><p class="sub">Play money only: bets use your game cash.</p></div><div class="chipstack">${['#c0263b','#2f63c8','#0d6b47','#e9b92f'].map((c,k)=>`<i style="background:${c};transform:translateY(${-k*5}px)"></i>`).join('')}</div></div>
+  return `<div class="card casinoban hasph">${photo('casino',900,'pbg')}<div class="grow"><h3>Tycoon Casino</h3><p class="sub">Play money only: bets use your game cash.</p></div><div class="chipstack">${['#c0263b','#2f63c8','#0d6b47','#e9b92f'].map((c,k)=>`<i style="background:${c};transform:translateY(${-k*5}px)"></i>`).join('')}</div></div>
   <div class="seg">${tabs.map(([k,n])=>`<button class="${G.game===k?'on':''}" data-act="game" data-v="${k}">${n}</button>`).join('')}</div>
   <div id="betbox">${betBar()}</div><div id="gamebox">${({slots:vSlots,bj:vBJ,bac:vBac,th:vTH})[G.game]()}</div>
   <div class="card"><div class="stats" id="gstats" style="margin:0">${gStats()}</div></div>`;
@@ -2373,6 +2416,46 @@ function vBJ(){const B=G.bj,play=B&&B.stage==='play';let ps=0,ds=0;if(B){ps=B.ps
   </div></div></div>
   <div class="gbtns">${play?`<button class="btn" data-act="bjhit">Hit</button><button class="btn ghost" data-act="bjstand">Stand</button><button class="btn ghost" data-act="bjdouble" ${B.p.length!==2||S.cash<B.bet?'disabled':''}>Double</button>`:`<button class="btn" data-act="bjdeal">${B?'Deal again':'Deal'}</button>`}</div>`}
 
+/* ===== characters: presets + more customisation ===== */
+HAIRS.push('Mullet','Ponytail','Bob','Bun','Quiff','Side part','Long waves');
+HAIRC.push('#8e3b1f','#e8e1cf','#6b2f1a');SKIN.push('#fbe7d6','#3d2416');
+const PRESETS=[
+ {name:'Ahmad',tag:'Pakistani',g:'m',skin:2,hair:0,hc:0,ec:0,es:0,ns:3,er:0,br:1,lp:0,fh:1},
+ {name:'Gabriel',tag:'White',g:'m',skin:0,hair:10,hc:1,ec:2,es:0,ns:0,er:0,br:0,lp:0,fh:0},
+ {name:'Trish',tag:'Indian',g:'f',skin:2,hair:11,hc:0,ec:0,es:0,ns:0,er:1,br:2,lp:1,fh:0,ear:1},
+ {name:'Gauri',tag:'Indian',g:'f',skin:3,hair:8,hc:0,ec:1,es:1,ns:1,er:1,br:2,lp:0,fh:0,ear:1},
+ {name:'Jack',tag:'White · mullet',g:'m',skin:0,hair:5,hc:2,ec:2,es:2,ns:0,er:2,br:0,lp:0,fh:2},
+ {name:'Mei',tag:'East Asian',g:'f',skin:5,hair:7,hc:0,ec:0,es:2,ns:1,er:1,br:2,lp:0,fh:0,ear:1},
+ {name:'Kwame',tag:'Ghanaian',g:'m',skin:4,hair:1,hc:0,ec:0,es:1,ns:2,er:0,br:1,lp:1,fh:4},
+ {name:'Sofia',tag:'Latina',g:'f',skin:1,hair:2,hc:1,ec:1,es:1,ns:0,er:0,br:2,lp:1,fh:0,ear:1},
+ {name:'Omar',tag:'Lebanese',g:'m',skin:1,hair:9,hc:0,ec:1,es:3,ns:3,er:0,br:1,lp:0,fh:3},
+ {name:'Ruby',tag:'Irish',g:'f',skin:5,hair:6,hc:5,ec:3,es:0,ns:1,er:0,br:2,lp:0,fh:0,ear:1}];
+const withMe=(m,fn)=>{const real=S.me;S.me={...real,...m,outfit:real.outfit,eyes:'',neck:'',head:''};try{return fn()}finally{S.me=real}};
+const OPTS=[['es','Eye shape',['Almond','Round','Narrow','Hooded']],['br','Eyebrows',['Natural','Thick','Thin arched']],['ns','Nose',['Straight','Button','Wide','Long']],['er','Ears',['Medium','Small','Large']],['lp','Lips',['Natural','Full']]];
+function vStyle(){const m=S.me,fh=m.fh!=null?m.fh:(m.beard?1:0),fem=m.g==='f';
+  const chip=(k,v,l,on)=>`<button class="${on?'on':''}" data-act="me" data-k="${k}" data-v="${v}">${l}</button>`;
+  return `<div class="card"><h3>Presets</h3><p class="sub">Tap one to use it, then fine-tune below.</p><div class="pgrid">${PRESETS.map((p,i)=>`<button data-act="preset" data-i="${i}"><span class="pav">${withMe(p,()=>avatarSvg(64,1))}</span><b>${p.name}</b><small>${p.tag}</small></button>`).join('')}</div></div>
+  <div class="card"><h3>Your look</h3><p class="sub">Free to change any time.</p>
+  <div class="lab" style="margin-top:10px">Gender</div><div class="opt">${chip('g','m','Male',!fem)}${chip('g','f','Female',fem)}</div>
+  <div class="lab">Skin tone</div><div class="sw">${SKIN.map((c,i)=>`<button class="${m.skin===i?'on':''}" style="background:${c}" data-act="me" data-k="skin" data-v="${i}" aria-label="Skin tone ${i+1}"></button>`).join('')}</div>
+  <div class="lab">Hair style</div><div class="opt">${HAIRS.map((n,i)=>chip('hair',i,n,m.hair===i)).join('')}</div>
+  <div class="lab">Hair colour</div><div class="sw">${HAIRC.map((c,i)=>`<button class="${m.hc===i?'on':''}" style="background:${c}" data-act="me" data-k="hc" data-v="${i}" aria-label="Hair colour ${i+1}"></button>`).join('')}</div>
+  <div class="lab">Eye colour</div><div class="sw">${EYEC.map((c,i)=>`<button class="${(m.ec||0)===i?'on':''}" style="background:${c}" data-act="me" data-k="ec" data-v="${i}" aria-label="${EYEN[i]} eyes"></button>`).join('')}</div>
+  ${OPTS.map(([k,t,L])=>`<div class="lab">${t}</div><div class="opt">${L.map((n,i)=>chip(k,i,n,(m[k]!=null?m[k]:(k==='br'&&fem?2:0))===i)).join('')}</div>`).join('')}
+  ${fem?`<div class="lab">Earrings</div><div class="opt">${chip('ear',1,'Gold studs',m.ear!==0)}${chip('ear',0,'None',m.ear===0)}</div>`
+    :`<div class="lab">Facial hair</div><div class="opt">${['Clean shaven','Full beard','Stubble','Moustache','Goatee'].map((n,i)=>chip('fh',i,n,fh===i)).join('')}</div>`}</div>`}
+const H3={5:0,6:0,7:3,8:0,9:0,10:0,11:3};
+const _bf=buildFigure;
+buildFigure=function(){const real=S.me,fh=real.fh!=null?real.fh:(real.beard?1:0);S.me={...real,hair:H3[real.hair]??real.hair,beard:real.g!=='f'&&fh===1,skin:Math.min(real.skin,4)};try{_bf()}finally{S.me=real}};
+Object.assign(A,{
+  me:d=>{const k=d.k;S.me[k]=k==='beard'?d.v==='1':k==='g'?d.v:+d.v;if(k==='fh')S.me.beard=+d.v===1;if(k==='g'&&d.v==='f'){S.me.beard=false}render()},
+  preset:d=>{const p=PRESETS[+d.i];Object.assign(S.me,{...p,beard:p.fh===1});delete S.me.tag;toast('Look set to '+p.name+'. Your name is now '+p.name+'.');render()}});
+/* ===== rich list: alert when you pass someone ===== */
+setInterval(()=>{if(!S.empire)return;const L=richList(),r=L.findIndex(x=>x.me)+1;
+  if(S.lastRank&&r<S.lastRank){const passed=L.slice(r,r+(S.lastRank-r)).map(x=>x.n);toast(passed.length===1?'You passed '+passed[0]+'! You’re now #'+r+' on the rich list':'You passed '+passed.length+' people! You’re now #'+r+' on the rich list');
+    if(r<=10&&(S.bestRank||99)>r)setTimeout(()=>toast('Top 10! Only '+(r-1)+' people are richer than you'),2800)}
+  if(!S.bestRank||r<S.bestRank)S.bestRank=r;S.lastRank=r},3000);
+
 /* ---------- loop ---------- */
 {const now=Date.now();
  let offG=0;if(S.nextPay<now){const n=Math.min(Math.floor((now-S.nextPay)/1000)+1,3600),g=income()/60*n*offRate();earn(g);offG+=n>2?g:0;S.nextPay=now+1000}
@@ -2403,7 +2486,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796010905';
+(function(){const BUILD='1796011948';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
