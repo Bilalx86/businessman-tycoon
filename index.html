@@ -1851,7 +1851,6 @@ const A={
   thnew:()=>thNew(),thfold:()=>thYou('fold'),thcall:()=>thYou('call'),thraise:()=>thYou('raise'),
   pwgo:()=>pwCheck(),
   iap:d=>{const it=IAPS.find(x=>x.id===d.id);if(!it||(it.one&&iapOwned(it)))return;if(it.can&&it.can())return toast(it.can());if(!ui.owner){ui.sheet={t:'pw',id:it.id};renderSheet();setTimeout(()=>{const f=$('#pwIn');if(f)f.focus()},120);return}if(!S.iap)S.iap={};const msg=it.grant();if(it.one)S.iap[it.id]=true;ui.sheet={t:'buy',name:it.name,price:it.price,msg};render()},
-  pack:d=>{const[n,v]=PACKS[+d.i];S.cash+=v;toast(n+': +'+fmt(v));render()},
   askReset:()=>{ui.sheet={t:'reset'};renderSheet()},
   reset:()=>{setTimeout(showStart,300);S=fresh();g2();ui.sheet=null;ui.view='home';ui.open=-1;ui.copen=-1;save();render();toast('Fresh start')},
   watchAd:()=>{S.boostUntil=Math.max(Date.now(),S.boostUntil||0)+BOOST_MS;toast('Boost on: +'+BOOST_TPS+' taps/sec for 1 minute');live(Date.now())},
@@ -1908,10 +1907,15 @@ const MGRN={taxi:'Rita Okafor',tob:'Sam Patel',market:'Grace Liu',oil:'Hank Morr
 const g2=()=>{if(!S.exp)S.exp={};if(!S.mgr)S.mgr={};if(!S.ach)S.ach={};if(!S.fx)S.fx=[];if(!S.daily)S.daily={last:'',streak:0,best:0};if(!S.rv)S.rv={lvl:0,w:0,t:Date.now()};if(!S.bots)S.bots=[];if(S.legacy==null)S.legacy=0;if(S.pres==null)S.pres=0;
   Object.keys(NEWB).forEach(k=>{if(!S[k])S[k]={own:false,lv:Array(8).fill(0)}})};
 g2();
-if(S.ach&&S.ach.pres1&&!S.fixPres1){S.cash=0;S.fixPres1=1;setTimeout(()=>toast('The $1T empire-sale bonus was a mistake and has been removed. Cash reset to $0.'),1200)}
+if(S.ach&&S.ach.pres1&&!S.fixPres1){S.cash=0;S.fixPres1=1}
+if((S.pres||0)>=1&&!S.fixPres2){/* sold under an older version that let cards, items or cash carry over: redo the sale properly */
+  const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});const me={...S.me};['outfit','eyes','neck','head'].forEach(k=>{if(me[k]&&!paid[me[k]])me[k]=k==='outfit'?'tee':''});
+  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
+  S=Object.assign(fresh(),keep);g2();S.cash=0;S.bots=[];S.tlog=[];save();
+  setTimeout(()=>toast('Your last empire sale carried over money it shouldn\u2019t have. It has been redone: claim your $5,000 in Missions.'),1200)}
 const fxMul=k=>S.fx.reduce((a,f)=>a*(f.until>Date.now()&&(f.k==='all'||f.k===k)?f.m:1),1);
 function bizMul(k){return (S.mgr[k]?MGRR[S.mgr[k]-1][1]:1)*(1+.25*(S.exp[k]||0))*fxMul(k)}
-const legacyMult=()=>1+.05*(S.legacy||0);
+const legacyMult=()=>1+.1*(S.pres||0);
 /* ---------- collections ---------- */
 const tcOwn=()=>(S.tc&&S.tc.own)||{};
 const COLL=[['Car collector','Own every car',()=>[LIFE.cars.filter((_,i)=>S.own['cars'+i]).length,LIFE.cars.length],.05],
@@ -1938,20 +1942,20 @@ const MIS=[['tap1','Tap 100 times',()=>[S.taps,100],1e3],['auto','Buy an autocli
   ['rv1','Beat your first rival',()=>[S.rv.lvl,1],1e6],['rv2','Beat 5 rivals',()=>[S.rv.lvl,5],1e10],['coll','Complete a collection',()=>[COLL.filter(c=>{const[v,t]=c[2]();return v>=t}).length,1],1e9],
   ['daily7','Log in 7 days in a row',()=>[S.daily.best,7],1e7],
   ['reb','Sell your empire (pays every time)',()=>[(S.pres||0)>(S.rebClaimed||0)?1:0,1],5000]];
-const misRew=m=>m[0]==='reb'?5000:Math.max(m[3],Math.round((income()+autoRate())*2));
+const misRew=m=>m[0]==='reb'?5000:(S.pres||0)>0?Math.round((income()+autoRate())*2):Math.max(m[3],Math.round((income()+autoRate())*2));
 const misState=m=>{if(m[0]==='reb')return (S.pres||0)>(S.rebClaimed||0)?'ready':(S.pres?'done':'open');if(S.ach[m[0]])return 'done';const[v,t]=m[2]();return v>=t?'ready':'open'};
 const misReady=()=>MIS.filter(m=>misState(m)==='ready').length;
 /* ---------- daily ---------- */
 const dayStr=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const dailyReady=()=>S.empire&&S.daily.last!==dayStr();
 const dailyNextStreak=()=>{const y=new Date();y.setDate(y.getDate()-1);return S.daily.last===dayStr(y)?S.daily.streak+1:1};
-const dailyRew=n=>Math.max(5000*n,(income()+autoRate())*1.5*Math.min(n,7))*(n%7===0?2:1);
+const dailyRew=n=>Math.max((S.pres||0)>0?0:300*Math.min(n,7),(income()+autoRate())*1.5*Math.min(n,7))*(n%7===0?2:1);
 /* ---------- rival ---------- */
 const RIVALS=['Victor Kane','Ivana Cross','Damon Wolfe','Lucia Marchetti','Raj Malhotra','Chen Bao','Natasha Volkov','Sterling Group','Omar Haddad','The Blackwood Trust'];
 const rvName=()=>RIVALS[S.rv.lvl%RIVALS.length]+(S.rv.lvl>=RIVALS.length?' II':'');
 function rvSpawn(){S.rv.w=Math.max(5e4,netWorth()*(1.6+.4*Math.min(S.rv.lvl,10)));S.rv.t=Date.now()}
 function rvTick(sec){if(!S.empire)return;if(!S.rv.w)rvSpawn();S.rv.w+=S.rv.w*.00004*sec+(income()+autoRate())/60*.6*sec;
-  if(netWorth()>S.rv.w){const r=Math.max(1e5,(income()+autoRate())*20)*(S.rv.lvl+1),n=rvName();earn(r);S.rv.lvl++;rvSpawn();toast('You beat '+n+'! +'+fmt(r)+'. A new rival appears: '+rvName());return true}}
+  if(netWorth()>S.rv.w){const r=Math.max(2000,(income()+autoRate())*20*(S.rv.lvl+1)),n=rvName();earn(r);S.rv.lvl++;rvSpawn();toast('You beat '+n+'! +'+fmt(r)+'. A new rival appears: '+rvName());return true}}
 /* ---------- events ---------- */
 const EVS=[
  {id:'celeb',need:'casino',t:'Celebrity night',d:'A movie star is gambling at your casinos and the crowds follow.',auto:{k:'casino',m:3,s:120,txt:'Casino income ×3 for 2 minutes'}},
@@ -1980,17 +1984,18 @@ const maxInc=b=>{if(LINES[b])return LINES[b].lines.reduce((a,l,i)=>a+aTot(b,i,50
   if(b==='tob')return Array.from({length:25},(_,n)=>tobInc(n)).reduce((a,c)=>a+c,0)*(1+TOBB.reduce((a,c)=>a+c,0))*3*MAXM;if(b==='prop')return PROPS.reduce((a,p)=>a+p.rent*1.8,0);return 0};
 const PRES_STAGE=(()=>{const base=['market','oil','def','casino'].reduce((a,b)=>a+maxVal(b),0)+BIZ.air+20*PLANES[6][1]+PROPS.reduce((a,p)=>a+p.price,0);let s=base;return [s,s+=maxVal('tech'),s+=maxVal('bank'),s+=maxVal('fc'),s+=maxVal('space')].map(v=>nice(v*.9))})();
 const presNeed=()=>{const n=S.pres||0;return n<5?PRES_STAGE[n]:nice(PRES_STAGE[4]*2**(n-4))};
-const presGain=()=>Math.floor(10*Math.sqrt(netWorth()/PRES_STAGE[0]));
-function doPrestige(){if(netWorth()<presNeed())return;const g=presGain();
+
+function doPrestige(){if(netWorth()<presNeed())return;
   /* a sale wipes everything: cash, businesses, property, stocks, crypto, cards, cars, jets, homes, clothes, bots.
-     Kept: legacy stars, number of sales, empire name, look, missions done, and anything bought with real money */
+     Kept: number of sales, empire name, look, missions done, and anything bought with real money */
   const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});
   const me={...S.me};['outfit','eyes','neck','head'].forEach(k=>{if(me[k]&&!paid[me[k]])me[k]=k==='outfit'?'tee':''});
-  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:(S.legacy||0)+g,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,fixPres1:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
-  S=Object.assign(fresh(),keep);g2();S.cash=0;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. +'+g+' legacy stars (income ×'+legacyMult().toFixed(2)+'). Claim your $5,000 in Missions')}
+  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
+  MIS.forEach(m=>{if(m[0]!=='reb'&&!S.ach[m[0]]){try{const[v,t]=m[2]();if(v>=t)S.ach[m[0]]=1}catch(e){}}});keep.ach=S.ach;
+  S=Object.assign(fresh(),keep);g2();S.cash=0;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. All income is now +'+Math.round((legacyMult()-1)*100)+'% forever. Claim your $5,000 in Missions')}
 /* ---------- what's new ---------- */
 const VER=2;
-const NEWS=[['Sell your empire','Max out your empire, sell up and start again with permanent legacy stars. Each star is +5% income forever.'],['Missions','Over 60 goals with cash rewards. Claim them in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them for a big prize, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
+const NEWS=[['Sell your empire','Max out your empire, sell up and start again. Each sale gives $5,000 and +10% income forever.'],['Missions','Over 60 goals with cash rewards. Claim them in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them for a big prize, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
 function bootV2(){if(!S.empire){S.seenVer=VER;return}if((S.seenVer||0)<VER){ui.sheet={t:'news'};renderSheet()}else if(dailyReady()){ui.sheet={t:'daily'};renderSheet()}}
 /* ---------- sheets ---------- */
 function sheetV2(el){const s=ui.sheet;
@@ -2007,14 +2012,14 @@ function sheetV2(el){const s=ui.sheet;
     else if(e.rival)body=`<p class="evfx">${e.bad.txt}</p><button class="btn" style="width:100%" data-act="evgo" data-v="ok">We'll get them back</button>`;
     else body=`<div class="evch"><button class="btn" data-act="evgo" data-v="a" ${S.cash<r*e.cost?'disabled':''}>${e.ch.txt.replace(/\(.*?\)/,'('+fmt(Math.max(1e3,r*e.cost))+')')}</button><button class="btn ghost" data-act="evgo" data-v="b">${e.bad?e.bad.txt:'No thanks'}</button></div>`;
     $('#sheetBody').innerHTML=`<div style="text-align:center"><span class="tag" style="background:var(--soft);color:var(--brand)">Event</span><h3 style="margin:10px 0 4px">${e.t}</h3><p class="sub" style="margin-bottom:10px">${e.rival?esc(rvName())+' is coming after your customers.':e.d}</p>${body}</div>`;return 1}
-  if(s.t==='pres'){if(el.dataset.k==='pres')return 1;el.dataset.k='pres';const g=presGain();$('#sheetBody').innerHTML=`<div style="text-align:center"><h3>Sell your empire?</h3><p class="sub" style="margin:8px 0">You'll get <b style="color:var(--brand)">${g} legacy stars</b> (+${g*5}% income forever). Cash, businesses, property, shares, crypto, managers and your team reset. Everything you own resets to zero: cash, businesses, property, stocks, crypto, cards, cars, jets, homes and clothes. You keep your stars, look, completed missions and shop purchases, and a mission pays you $5,000 to restart.</p><div class="ripbar"><button class="btn ghost" data-act="close">Not yet</button><button class="btn" data-act="presgo">Sell for ${g} stars</button></div></div>`;return 1}
+  if(s.t==='pres'){if(el.dataset.k==='pres')return 1;el.dataset.k='pres';const nx=Math.round(.1*((S.pres||0)+1)*100);$('#sheetBody').innerHTML=`<div style="text-align:center"><h3>Sell your empire?</h3><p class="sub" style="margin:8px 0">You'll get <b style="color:var(--brand)">$5,000</b> and <b style="color:var(--brand)">+10% income forever</b> (+${nx}% in total). Everything you own resets to zero: cash, businesses, property, stocks, crypto, cards, cars, jets, homes and clothes. You keep your look, completed missions and shop purchases.</p><div class="ripbar"><button class="btn ghost" data-act="close">Not yet</button><button class="btn" data-act="presgo">Sell my empire</button></div></div>`;return 1}
   return 0}
 /* ---------- views ---------- */
 function growthCard(b){if(!S[b].own||b==='team')return '';const m=S.mgr[b]||0,e=S.exp[b]||0,E=EXPN[b];
   return `<div class="card"><div class="row"><div class="mono" style="background:#6b5bb8">${MGRN[b].split(' ').map(w=>w[0]).join('').slice(0,2)}</div><div class="grow"><b>${m?MGRR[m-1][0]+': '+MGRN[b]:'No manager'}</b><small class="sub" style="display:block">${m?'×'+MGRR[m-1][1]+' income':'Hire one for ×1.5 income'}${m<3?' · next: '+MGRR[m][0]+' ×'+MGRR[m][1]:''}</small></div>${m<3?`<button class="btn" data-act="mgr" data-b="${b}" ${S.cash<mgrCost(b,m)?'disabled':''}>${fmt(mgrCost(b,m))}</button>`:'<span class="tag">Top rank</span>'}</div>
   <h3 style="margin-top:14px">Expansions <small class="sub">${e}/5 · +${e*25}% income</small></h3><div class="list">${E.map((n,k)=>`<div class="li"><div class="rt ${k<e?'r4':'r1'}">${k+1}</div><div class="grow"><b>${n}</b><small>+25% ${BIZNAME[b]} income</small></div>${k<e?'<span class="tag">Built</span>':k===e?`<button class="btn" data-act="exp" data-b="${b}" ${S.cash<expCost(b,k)?'disabled':''}>${fmt(expCost(b,k))}</button>`:'<span class="sub">Locked</span>'}</div>`).join('')}</div></div>`}
 const hqTiles=()=>{if(S.empire&&!S.rv.w)rvSpawn();const mr=misReady(),fx=fxLive(),cm=collMult(),nm=Object.keys(S.mgr).length;
-  return [['mis','Missions',mr?mr+' to claim':MIS.filter(m=>S.ach[m[0]]).length+'/'+MIS.length+' done',mr],['daily','Daily reward',dailyReady()?'Ready to claim':'Streak '+S.daily.streak,dailyReady()],['rival','Rival',S.rv.w?(netWorth()/S.rv.w*100).toFixed(0)+'% of '+rvName().split(' ')[0]:'—',0],['mgr','Managers',nm+' hired',0],['coll','Collections','+'+Math.round((cm-1)*100)+'% income',0],['pres','Legacy',S.legacy+' stars · ×'+legacyMult().toFixed(2),netWorth()>=presNeed()]]};
+  return [['mis','Missions',mr?mr+' to claim':MIS.filter(m=>S.ach[m[0]]).length+'/'+MIS.length+' done',mr],['daily','Daily reward',dailyReady()?'Ready to claim':'Streak '+S.daily.streak,dailyReady()],['rival','Rival',S.rv.w?(netWorth()/S.rv.w*100).toFixed(0)+'% of '+rvName().split(' ')[0]:'—',0],['mgr','Managers',nm+' hired',0],['coll','Collections','+'+Math.round((cm-1)*100)+'% income',0],['pres','Legacy',(S.pres||0)+' sales · +'+Math.round((legacyMult()-1)*100)+'% income',netWorth()>=presNeed()]]};
 function vHomeHQ(){const fx=fxLive(),q=S.evq&&EVS.find(x=>x.id===S.evq.id);
   return `${q?`<button class="card evbanner" data-act="evopen"><b>${q.t}</b><span>Tap to respond</span></button>`:''}${fx.map(f=>`<div class="card fxline"><span class="tag">Live</span><b class="grow">${f.txt}</b><span class="sub">${Math.ceil((f.until-Date.now())/1000)}s</span></div>`).join('')}
   <div class="card"><div class="row"><h3 class="grow">Headquarters</h3><span class="sub">Empire ${pctTxt(empirePct())} complete</span></div><div class="hqgrid">${hqTiles().map(([k,n,s,hot])=>`<button class="hqt ${hot?'hot':''}" data-act="hq" data-v="${k}"><b>${n}</b><small>${s}</small></button>`).join('')}</div></div>`}
@@ -2027,14 +2032,14 @@ function vHQ(){const t=ui.hq||'mis',tabs=[['mis','Missions'],['rival','Rival'],[
       return `<div class="li"><div class="grow"><b>${m[1]}</b><small class="money">Reward ${fmt(misRew(m))}</small>${s==='open'?`<div class="bar mini"><i style="width:${p*100}%"></i></div>`:''}</div>${s==='ready'?`<button class="btn" data-act="claim" data-id="${m[0]}">Claim</button>`:s==='done'?'<span class="tag">Done</span>':`<span class="sub">${Math.floor(p*100)}%</span>`}</div>`}).join('')}</div></div>`}
   if(t==='rival'){if(!S.rv.w)rvSpawn();const me=netWorth(),w=S.rv.w||1,p=Math.min(1,me/w);
     b=`<div class="card"><div class="row"><div class="mono" style="background:#c0263b">${rvName().split(' ').map(x=>x[0]).join('').slice(0,2)}</div><div class="grow"><h3>${esc(rvName())}</h3><p class="sub">Rival #${S.rv.lvl+1} · earns more the bigger you get</p></div></div>
-    <div class="stats"><div class="stat"><small>Their net worth</small><b>${fmt(w)}</b></div><div class="stat"><small>Yours</small><b>${fmt(me)}</b></div><div class="stat"><small>Prize</small><b>${fmt(Math.max(1e5,(income()+autoRate())*20)*(S.rv.lvl+1))}</b></div></div>
+    <div class="stats"><div class="stat"><small>Their net worth</small><b>${fmt(w)}</b></div><div class="stat"><small>Yours</small><b>${fmt(me)}</b></div><div class="stat"><small>Prize</small><b>${fmt(Math.max(2000,(income()+autoRate())*20*(S.rv.lvl+1)))}</b></div></div>
     <div class="bar" style="margin-top:12px"><i style="width:${p*100}%"></i></div><p class="sub" style="margin-top:8px">Pass their net worth to win. Each new rival starts further ahead. ${S.rv.lvl} beaten so far.</p></div>`}
   if(t==='mgr')b=`<div class="card"><h3>Managers</h3><p class="sub">Promote from Manager (×1.5) to Director (×2) to CEO (×3).</p><div class="list">${INCB.map(k=>{const m=S.mgr[k]||0;return `<div class="li"><div class="grow"><b>${BIZNAME[k]}</b><small>${!S[k].own?'Not owned yet':m?MGRR[m-1][0]+' '+MGRN[k]+' · ×'+MGRR[m-1][1]:'No manager'}</small></div>${!S[k].own?'':m<3?`<button class="btn" data-act="mgr" data-b="${k}" ${S.cash<mgrCost(k,m)?'disabled':''}>${MGRR[m][0]} ${fmt(mgrCost(k,m))}</button>`:'<span class="tag">CEO</span>'}</div>`}).join('')}</div></div>`;
   if(t==='coll')b=`<div class="card"><h3>Collections <small class="sub">+${Math.round((collMult()-1)*100)}% income</small></h3><p class="sub">Each completed collection gives a permanent bonus to all income.</p><div class="list">${COLL.map(([n,d,f,bo])=>{const[v,tg]=f(),ok=v>=tg;return `<div class="li"><div class="grow"><b>${n}</b><small>${d} · +${bo*100}% income</small><div class="bar mini"><i style="width:${Math.min(1,v/tg)*100}%;${ok?'background:var(--gold)':''}"></i></div></div>${ok?'<span class="tag">Complete</span>':`<span class="sub">${v}/${tg}</span>`}</div>`}).join('')}</div></div>`;
   if(t==='pres'){const nw=netWorth(),need=presNeed(),ok=nw>=need;
-    b=`<div class="card"><div class="row"><div class="grow"><h3>Legacy</h3><p class="sub">${S.pres} empires sold · ${S.legacy} stars</p></div><div style="text-align:right"><div class="big" style="font-size:30px">×${legacyMult().toFixed(2)}</div><small class="sub">income forever</small></div></div></div>
-    <div class="card"><h3>Sell your empire</h3><p class="sub" style="margin:6px 0 10px">Start again from scratch with legacy stars. Each star adds +5% to all income, forever. Everything else resets to zero: cash, businesses, property, stocks, crypto, cards, cars, jets, homes and clothes. You keep your stars, look, completed missions and shop purchases.</p>
-    <div class="stats"><div class="stat"><small>Needed</small><b>${fmt(need)}</b></div><div class="stat"><small>Your net worth</small><b>${fmt(nw)}</b></div><div class="stat"><small>Stars if sold</small><b>${ok?presGain():'—'}</b></div></div>
+    b=`<div class="card"><div class="row"><div class="grow"><h3>Legacy</h3><p class="sub">${S.pres||0} empire${(S.pres||0)===1?'':'s'} sold · +10% income each</p></div><div style="text-align:right"><div class="big" style="font-size:30px">×${legacyMult().toFixed(2)}</div><small class="sub">income forever</small></div></div></div>
+    <div class="card"><h3>Sell your empire</h3><p class="sub" style="margin:6px 0 10px">Start again from scratch. Each sale gives you $5,000 (claim it in Missions) and +10% to all income, forever. Everything else resets to zero: cash, businesses, property, stocks, crypto, cards, cars, jets, homes and clothes. You keep your look, completed missions and shop purchases.</p>
+    <div class="stats"><div class="stat"><small>Needed</small><b>${fmt(need)}</b></div><div class="stat"><small>Your net worth</small><b>${fmt(nw)}</b></div><div class="stat"><small>Income bonus after</small><b>+${Math.round(.1*((S.pres||0)+1)*100)}%</b></div></div>
     <div class="bar" style="margin:12px 0"><i style="width:${Math.min(1,nw/need)*100}%"></i></div><button class="btn" style="width:100%" data-act="presask" ${ok?'':'disabled'}>${ok?'Sell my empire':'Reach '+fmt(need)+' to sell'}</button></div>`}
   return head+b}
 /* ---------- actions ---------- */
@@ -2222,7 +2227,7 @@ function sheetInbox(el){const items=[];if(S.evq){const e=EVS.find(x=>x.id===S.ev
   if(dailyReady())items.push(['gift','Daily reward ready','Day '+dailyNextStreak()+' streak','dailyopen',''])
   if(misReady())items.push(['target',misReady()+' missions to claim','Collect your cash rewards','hq','mis']);
   fxLive().forEach(f=>items.push(['star',f.txt,Math.ceil((f.until-Date.now())/1000)+'s left','noop','']));
-  if(netWorth()>=presNeed())items.push(['trophy','You can sell your empire','Earn '+presGain()+' legacy stars','hq','pres']);
+  if(netWorth()>=presNeed())items.push(['trophy','You can sell your empire','Get $5,000 and +10% income forever','hq','pres']);
   items.push(['sword','Rival: '+rvName(),fmt(Math.max(0,(S.rv.w||0)-netWorth()))+' ahead of you','hq','rival']);
   const k='inb'+items.map(x=>x[1]).join('|');if(el.dataset.k===k)return;el.dataset.k=k;
   $('#sheetBody').innerHTML=`<h3 style="margin-bottom:6px">Notifications</h3><div class="list">${items.map(([i,t,s,a,v])=>`<button class="arow" data-act="${a}" data-v="${v}">${ico(i,20)}<span class="grow"><b>${esc(t)}</b><small class="sub" style="display:block">${s}</small></span></button>`).join('')}</div>`}
@@ -2481,6 +2486,7 @@ const rebLocked=b=>REB[b]&&!S[b].own&&(S.pres||0)<REB[b];
   <div class="bar" style="margin:10px auto 6px;max-width:260px"><i style="width:${Math.min(1,have/need)*100}%"></i></div><p class="sub" style="margin:0 auto 14px">${have} of ${need} empire sales · then costs ${fmt(BIZ[b])}</p><button class="btn ghost" data-act="hq" data-v="pres">Go to Legacy</button></div>`}}
 {const bb=A.buyBiz;A.buyBiz=d=>{if(rebLocked(d.b))return toast('Sell your empire '+REB[d.b]+' time'+(REB[d.b]>1?'s':'')+' to unlock '+BIZNAME[d.b]);return bb(d)}}
 
+['tb2','ts2','cmode','cbuyx','csellx','botnew','botmake','botdel','tb','ts','tside','tpct','tstep','texec'].forEach(k=>{const f=A[k];if(f)A[k]=(d,e)=>{if(!ui.sheet||ui.sheet.t!=='trade')return 'nosave';return f(d,e)}});
 /* ---------- loop ---------- */
 {const now=Date.now();
  let offG=0;if(S.nextPay<now){const n=Math.min(Math.floor((now-S.nextPay)/1000)+1,3600),g=income()/60*n*offRate();earn(g);offG+=n>2?g:0;S.nextPay=now+1000}
@@ -2511,7 +2517,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796015407';
+(function(){const BUILD='1796016338';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
