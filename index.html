@@ -454,6 +454,7 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 .rebneed{display:inline-flex;align-items:center;gap:8px;background:#2b2510;border:1px solid var(--brand);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px}.rebneed .ic{color:var(--brand)}
 .plock.rebl img{filter:grayscale(.7) brightness(.6)}
 .lock .rebneed svg{width:20px!important;height:20px!important;margin:0!important;flex:none}
+.bnm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rnb{display:inline-flex;align-items:center;gap:4px;border:0;background:#0b0e1199;color:var(--ink);border-radius:8px;padding:4px 8px;font:600 12px "IBM Plex Sans",sans-serif;min-height:28px}
 </style>
 </head>
 <body>
@@ -713,7 +714,7 @@ const BIZK=['taxi','tob','market','team','oil','def','air','casino'];
 const empirePct=()=>(BIZK.reduce((a,b)=>a+bizPct(b),0)+propPct())/(BIZK.length+1);
 const pctTxt=x=>{const v=x*100;return (v>=100?'100':v>=10||v===0?Math.floor(v):v.toFixed(1))+'%'};
 function doneCard(b){const own=S[b].own,x=bizPct(b),e=empirePct();
-  return `<div class="card done ${PH[b]&&own?'hasph':''}">${own?photo(b,900,'pbg'):''}<div class="row"><div class="grow"><small class="sub">${BIZNAME[b]}</small><div class="big" style="font-size:26px">${own?pctTxt(x):(typeof rebLocked==='function'&&rebLocked(b)?'Locked':'Not owned')}<span class="sub" style="font-size:13px;font-weight:500"> ${own?'complete':''}</span></div></div><div style="text-align:right"><small class="sub">Whole empire</small><div class="big" style="font-size:20px">${pctTxt(e)}</div></div></div>
+  return `<div class="card done ${PH[b]&&own?'hasph':''}">${own?photo(b,900,'pbg'):''}<div class="row"><div class="grow"><small class="sub bnm">${esc(BIZNAME[b])}${own?`<button class="rnb" data-act="rename" data-b="${b}" aria-label="Rename ${esc(BIZNAME[b])}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Rename</button>`:''}</small><div class="big" style="font-size:26px">${own?pctTxt(x):(typeof rebLocked==='function'&&rebLocked(b)?'Locked':'Not owned')}<span class="sub" style="font-size:13px;font-weight:500"> ${own?'complete':''}</span></div></div><div style="text-align:right"><small class="sub">Whole empire</small><div class="big" style="font-size:20px">${pctTxt(e)}</div></div></div>
   <div class="bar" style="margin-top:8px"><i style="width:${x*100}%;${x>=1?'background:var(--gold)':''}"></i></div></div>`}
 function vBiz(){
   const tabs=[['taxi','Taxi'],['tob','Tobacconist'],['market','Supermarket'],['team','Super Bowl'],['oil','Oil rigs'],['def','Weapons'],['air','Airline'],['casino','Casinos'],['tech','Tech'],['bank','Bank'],['fc','Football'],['space','Space']];
@@ -786,7 +787,7 @@ function vLines(b){
 function vTob(){
   const T=S.tob;if(!T.own)return lockCard('tob');
   const n=T.n,m=tobMult(),got=T.p.filter(Boolean).length,all=got===TOBP.length;
-  return `<div class="card row"><div class="grow"><h3>Corner Leaf Tobacconists</h3><p class="sub">${n} of ${TOBMAX} stores open · products ×${m.toFixed(2)} · hold to keep opening</p></div><span class="tag money">${pm(inc.tob())}</span></div>
+  return `<div class="card row"><div class="grow"><h3>${esc(BIZNAME.tob)}</h3><p class="sub">${n} of ${TOBMAX} stores open · products ×${m.toFixed(2)} · hold to keep opening</p></div><span class="tag money">${pm(inc.tob())}</span></div>
   ${n<TOBMAX?`<div class="card row"><div class="mono" style="background:#8a4a1f">${n+1}</div><div class="grow"><b>Next store: ${SUBS[n]}</b><small class="sub money" style="display:block">+${pm(tobInc(n)*m)}</small></div><button class="btn" data-act="tob" ${S.cash<tobCost(n)?'disabled':''}>Open ${fmt(tobCost(n))}</button></div>`:'<div class="card"><h3>Every store is open</h3><p class="sub">Your chain covers all 25 suburbs.</p></div>'}
   <div class="card"><div class="row"><div class="grow"><h3>Product range</h3><p class="sub">Each brand boosts every store's income, and pricier brands boost more. Stock all ${TOBP.length} and the whole chain earns ×3. A fully maxed chain makes about $250K/min.</p></div><div style="text-align:right"><div class="big" style="font-size:32px">×${m.toFixed(2)}</div><small class="sub">${got}/${TOBP.length} stocked</small></div></div>
   <div class="bar" style="margin-top:10px"><i style="width:${got/TOBP.length*100}%;${all?'background:var(--gold)':''}"></i></div>
@@ -800,7 +801,7 @@ function vTeam(){
   const tour=t?(()=>{const st=standings(t);return `<div class="card"><div class="row"><div class="grow"><h3>Tournament live</h3><p class="sub">Match ${Math.min(t.round+1,9)} of 9 · next result in <b id="tourCd">—</b></p></div><span class="tag">${t.tb[ME][0]}–${t.tb[ME][1]}</span></div>
     <div class="bar" style="margin-top:10px"><i id="tourBar" style="width:0"></i></div>
     <div class="res">${t.res.map(r=>`<span class="${r.w?'w':'l'}">${r.w?'W':'L'} vs ${r.o.split(' ')[0]}</span>`).join('')||'<span class="sub">First match coming up…</span>'}</div>
-    <table><thead><tr><th>#</th><th>Team</th><th class="n">W</th><th class="n">L</th></tr></thead><tbody>${st.map((x,i)=>`<tr class="${x.n===ME?'me':''}"><td>${i+1}</td><td>${x.n}</td><td class="n">${x.w}</td><td class="n">${x.l}</td></tr>`).join('')}</tbody></table>
+    <table><thead><tr><th>#</th><th>Team</th><th class="n">W</th><th class="n">L</th></tr></thead><tbody>${st.map((x,i)=>`<tr class="${x.n===ME?'me':''}"><td>${i+1}</td><td>${x.n===ME?esc(BIZNAME.team):x.n}</td><td class="n">${x.w}</td><td class="n">${x.l}</td></tr>`).join('')}</tbody></table>
     <p class="sub" style="margin-top:8px">Prizes grow with your income: 1st place pays 1 minute of income, 2nd 30 seconds, 3rd 12 seconds, plus a little per win. Tournaments that finish while you’re away pay at the offline rate.</p></div>`})():
     `<div class="card row"><div class="grow"><h3>Tournament</h3><p class="sub">${T.last?`Last: #${T.last.place} (${T.last.w}–${T.last.l}), won ${fmt(T.last.prize)}`:'10 teams, 9 matches, 10 seconds each. The champion wins 1 minute of your income.'}</p></div><button class="btn" data-act="startTour" ${full<11?'disabled':''}>${full<11?'Need 11':'Start'}</button></div>`;
   const ros=T.roster.slice().sort((a,b)=>b.r-a.r);
@@ -1737,7 +1738,7 @@ function startEmpire(){const i=$('#empIn');const n=(i&&i.value.trim())||'';if(!n
 
 /* ---------- render ---------- */
 const $=s=>document.querySelector(s);
-function render(){
+function render(){if(typeof applyNames==='function')applyNames();
   const tb=$('.tabs');if(tb)ui.tx[ui.view]=tb.scrollLeft;
   $('#main').innerHTML=({hq:vHQ,home:vHome3,biz:vBiz,prop:vProp,markets:vMarkets3,cards:vCards,shop:vShop,you:vYou,play:vPlay})[ui.view]();
   const nt=$('.tabs');if(nt)nt.scrollLeft=ui.tx[ui.view]||0;
@@ -1910,7 +1911,7 @@ g2();
 if(S.ach&&S.ach.pres1&&!S.fixPres1){S.cash=0;S.fixPres1=1}
 if((S.pres||0)>=1&&!S.fixPres2){/* sold under an older version that let cards, items or cash carry over: redo the sale properly */
   const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});const me={...S.me};['outfit','eyes','neck','head'].forEach(k=>{if(me[k]&&!paid[me[k]])me[k]=k==='outfit'?'tee':''});
-  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
+  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,bname:S.bname,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
   S=Object.assign(fresh(),keep);g2();S.cash=5000;S.bots=[];S.tlog=[];save();
   setTimeout(()=>toast('Your last empire sale carried over money it shouldn\u2019t have. It has been redone and you restart with $5,000.'),1200)}
 const fxMul=k=>S.fx.reduce((a,f)=>a*(f.until>Date.now()&&(f.k==='all'||f.k===k)?f.m:1),1);
@@ -1990,7 +1991,7 @@ function doPrestige(){if(netWorth()<presNeed())return;
      Kept: number of sales, empire name, look, missions done, and anything bought with real money */
   const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});
   const me={...S.me};['outfit','eyes','neck','head'].forEach(k=>{if(me[k]&&!paid[me[k]])me[k]=k==='outfit'?'tee':''});
-  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
+  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,bname:S.bname,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
   MIS.forEach(m=>{if(m[0]!=='reb'&&!S.ach[m[0]]){try{const[v,t]=m[2]();if(v>=t)S.ach[m[0]]=1}catch(e){}}});keep.ach=S.ach;
   S=Object.assign(fresh(),keep);g2();S.cash=5000;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. You get $5,000 and all income is now +'+Math.round((legacyMult()-1)*100)+'% forever')}
 /* ---------- what's new ---------- */
@@ -2487,6 +2488,24 @@ const rebLocked=b=>REB[b]&&!S[b].own&&(S.pres||0)<REB[b];
 {const bb=A.buyBiz;A.buyBiz=d=>{if(rebLocked(d.b))return toast('Sell your empire '+REB[d.b]+' time'+(REB[d.b]>1?'s':'')+' to unlock '+BIZNAME[d.b]);return bb(d)}}
 
 ['tb2','ts2','cmode','cbuyx','csellx','botnew','botmake','botdel','tb','ts','tside','tpct','tstep','texec'].forEach(k=>{const f=A[k];if(f)A[k]=(d,e)=>{if(!ui.sheet||ui.sheet.t!=='trade')return 'nosave';return f(d,e)}});
+/* ===== name your own businesses ===== */
+const DEFNAME={...BIZNAME};
+const cleanName=s=>String(s||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,26);
+function applyNames(){const N=S.bname||{};Object.keys(DEFNAME).forEach(b=>{const n=N[b]||DEFNAME[b];BIZNAME[b]=n;if(LINES[b])LINES[b].title=n;if(FLEET[b])FLEET[b].name=n})}
+applyNames();
+function sheetRename(el){const b=ui.sheet.b,k='rn'+b;if(el.dataset.k===k)return;el.dataset.k=k;
+  $('#sheetBody').innerHTML=`<h3>Rename business</h3><p class="sub" style="margin:4px 0 12px">Original name: ${esc(DEFNAME[b])}</p>
+  <div class="srbox"><input id="rnIn" maxlength="26" autocomplete="off" enterkeyhint="done" value="${esc(BIZNAME[b])}" placeholder="${esc(DEFNAME[b])}"></div>
+  <div class="sbtns" style="margin-top:12px"><button class="btn ghost" data-act="rnreset">Use original</button><button class="btn" data-act="rnsave">Save name</button></div>`;
+  setTimeout(()=>{const i=$('#rnIn');if(i){i.focus();i.select()}},150)}
+{const sv=sheetV2;sheetV2=function(el){if(ui.sheet&&ui.sheet.t==='rename'){sheetRename(el);return 1}return sv(el)}}
+const setName=(b,n)=>{if(!S.bname)S.bname={};if(n&&n!==DEFNAME[b])S.bname[b]=n;else delete S.bname[b];applyNames()};
+Object.assign(A,{
+  rename:d=>{ui.sheet={t:'rename',b:d.b};renderSheet()},
+  rnsave:()=>{if(!ui.sheet||ui.sheet.t!=='rename')return 'nosave';const b=ui.sheet.b,i=$('#rnIn'),n=cleanName(i&&i.value);if(!n)return toast('Type a name first');if(i)i.blur();setName(b,n);ui.sheet=null;toast('Renamed to '+n);render()},
+  rnreset:()=>{if(!ui.sheet||ui.sheet.t!=='rename')return 'nosave';const b=ui.sheet.b;setName(b,'');ui.sheet=null;toast('Back to '+DEFNAME[b]);render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rnIn'){A.rnsave();save()}});
+
 /* ---------- loop ---------- */
 {const now=Date.now();
  let offG=0;if(S.nextPay<now){const n=Math.min(Math.floor((now-S.nextPay)/1000)+1,3600),g=income()/60*n*offRate();earn(g);offG+=n>2?g:0;S.nextPay=now+1000}
@@ -2517,7 +2536,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796026091';
+(function(){const BUILD='1796026522';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
