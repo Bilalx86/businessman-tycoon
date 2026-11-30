@@ -412,6 +412,14 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 .thumb{overflow:hidden;position:relative;background:var(--soft)}.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.thumb .fb{display:none;font-size:10px}.thumb.nf{background:var(--soft)}.thumb.nf img{display:none}.thumb.nf .fb{display:block}
 .meRow b{color:var(--brand)}.mrow .mp b.sub{color:var(--mute)}
 .top{padding-top:calc(env(safe-area-inset-top) + 12px)}
+.tapcard>.float{position:absolute;z-index:3;pointer-events:none}
+.trd.simple .spx{margin:4px 0 10px}.spx b{font:700 30px "IBM Plex Sans",sans-serif;margin-right:6px}.spx span{font-size:15px}
+.trd.simple .tchart{height:170px}
+.spos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.spos>div{background:var(--card);border-radius:12px;padding:10px}.spos small{display:block;color:var(--mute);font-size:12px}.spos b{font-size:16px}
+.sbox{background:var(--card);border-radius:14px;padding:14px;margin-top:10px}.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}.sh b{font-size:17px}.sh .sub{font-size:12.5px;text-align:right}
+.sbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}.sbtns .btn{min-height:46px;padding:0 6px;font-size:14px}
+.snote{color:var(--brand);font-size:13px;margin:-2px 0 10px}
+.trd.simple .tchart .area{height:100%;margin:0}
 </style>
 </head>
 <body>
@@ -2197,6 +2205,39 @@ function vEmpireOverview(){const rl=richList(),rank=rl.findIndex(x=>x.me)+1,ab=r
 vHomeStats=vEmpireOverview;
 A.etab=d=>{ui.etab=d.v;const h=$('#homeStats');if(h)h.innerHTML=vHomeStats();return 'nosave'};
 
+/* ===== simple trade sheet ===== */
+function tDo(side,q){const s=ui.sheet,T=tInfo();
+  if(T.isS){if(side==='buy'){q=Math.min(q,SHARES-T.o,Math.floor(S.cash/T.p));if(q<1)return toast('Not enough cash. 1 share costs '+px2(T.p));S.cash-=q*T.p;S.st.own[T.i]+=q;S.st.cost[T.i]+=q*T.p}
+    else{q=Math.min(q,T.o);if(q<1)return toast('You don’t own any shares');S.st.cost[T.i]-=S.st.cost[T.i]*(q/T.o);S.st.own[T.i]-=q;S.cash+=q*T.p;if(!S.st.own[T.i])S.st.cost[T.i]=0}}
+  else{if(side==='buy'){q=Math.min(q,S.cash/T.p);if(q*T.p<0.01)return toast('Not enough cash');S.cash-=q*T.p;S.cr.own[T.i]+=q;S.cr.cost[T.i]+=q*T.p}
+    else{q=Math.min(q,T.o);if(q<=0)return toast('You don’t own any '+T.L.t);S.cr.cost[T.i]-=S.cr.cost[T.i]*(q/T.o);S.cr.own[T.i]-=q;S.cash+=q*T.p;if(S.cr.own[T.i]<1e-9){S.cr.own[T.i]=0;S.cr.cost[T.i]=0}}}
+  if(!S.tlog)S.tlog=[];S.tlog.push({k:s.k,i:T.i,side,u:q,p:T.p,ts:Date.now()});if(S.tlog.length>40)S.tlog.shift();
+  toast((side==='buy'?'Bought ':'Sold ')+(T.isS?q.toLocaleString()+' '+T.L.t+(q===1?' share':' shares'):fmtU(q)+' '+T.L.t)+' for '+fmt(q*T.p));
+  s.v=(s.v||0)+1;renderSheet();header(Date.now());save()}
+function sheetTrade(el){const s=ui.sheet,T=tInfo(),canB=T.isS?Math.floor(S.cash/T.p):S.cash>=0.01?1:0,key='tr'+s.k+s.i+(s.v||0)+'|'+Math.min(canB,1001)+'|'+(T.o>0);
+  if(el.dataset.k===key){tradeLive();return}el.dataset.k=key;
+  const mx=T.isS?Math.max(0,Math.min(SHARES-T.o,canB)):0;
+  const buyB=T.isS?[[1,'1 share'],[10,'10'],[100,'100'],[mx,'Max'+(mx?' ('+mx.toLocaleString()+')':'')]].map(([q,l])=>`<button class="btn buy" data-act="tb" data-q="${q}" ${q<1||mx<q?'disabled':''}>${l}</button>`).join('')
+    :[[.1,'10%'],[.25,'25%'],[.5,'50%'],[1,'All cash']].map(([f,l])=>`<button class="btn buy" data-act="tb" data-f="${f}" ${S.cash<0.01?'disabled':''}>${l}</button>`).join('');
+  const sellB=T.isS?[[1,'1 share'],[10,'10'],[100,'100'],[T.o,'All']].map(([q,l])=>`<button class="btn sell" data-act="ts" data-q="${q}" ${T.o<1||(l!=='All'&&T.o<q)?'disabled':''}>${l}</button>`).join('')
+    :[[.25,'25%'],[.5,'50%'],[1,'All']].map(([f,l])=>`<button class="btn sell" data-act="ts" data-f="${f}" ${T.o<=0?'disabled':''}>${l}</button>`).join('');
+  $('#sheetBody').innerHTML=`<div class="trd simple"><div class="th"><button class="ib" data-act="close" aria-label="Back">${ico('back',22)}</button><span class="tok" style="background:${tokCol(T.L.t)}">${T.L.t.slice(0,2)}</span><div class="grow"><b>${T.L.n}</b><small class="sub">${T.L.t} · ${T.isS?'stock':'crypto'}</small></div></div>
+  <div id="tpx" class="spx"></div><div class="tchart" id="tchart"></div>
+  <div class="spos" id="tpos"></div>
+  <div class="sbox"><div class="sh"><b>Buy</b><span class="sub" id="tcash"></span></div>
+    ${T.isS&&canB<1?`<p class="snote">You need ${px2(T.p)} to buy 1 share.</p>`:''}<div class="sbtns">${buyB}</div></div>
+  <div class="sbox"><div class="sh"><b>Sell</b><span class="sub">${T.o>0?'You own '+(T.isS?T.o.toLocaleString()+' shares':fmtU(T.o)+' '+T.L.t):'Nothing to sell yet'}</span></div><div class="sbtns">${sellB}</div></div>
+  <p class="sub" style="font-size:12.5px;margin-top:10px">${T.isS?'Shares pay '+(T.L.y*100).toFixed(0)+'% of their price every minute as dividends. Prices move every 10 seconds.':'Coins pay no dividends. Prices swing every 5 seconds: buy low, sell high.'}</p></div>`;
+  tradeLive()}
+function tradeLive(){const s=ui.sheet;if(!s||s.t!=='trade')return;const T=tInfo(),h=T.h,prev=h.length>1?h[h.length-2]:T.p,ch=(T.p/prev-1)*100;
+  const set=(id,v)=>{const e=$('#'+id);if(e&&e.innerHTML!==v)e.innerHTML=v};
+  set('tpx',`<b class="${ch>=0?'upc':'dnc'}">${px2(T.p)}</b> <span class="${ch>=0?'upc':'dnc'}">${pctS(ch)}</span>`);
+  set('tchart',area(h.length>1?h:[T.p,T.p],340,160,(h[h.length-1]>=h[0])?'var(--up)':'var(--red)'));set('tcash','Cash '+fmt(S.cash)+(T.isS?' · '+px2(T.p)+' per share':''));const g=T.o*T.p-T.c;
+  set('tpos',`<div><small>You own</small><b>${T.isS?T.o.toLocaleString():fmtU(T.o)}</b></div><div><small>Value</small><b>${fmt(T.o*T.p)}</b></div><div><small>Profit</small><b class="${T.o?(g>=0?'upc':'dnc'):''}">${T.o?sgn(g):'—'}</b></div>`)}
+Object.assign(A,{
+  tb:d=>{const T=tInfo();tDo('buy',T.isS?+d.q:S.cash*(+d.f)/T.p);return 'nosave'},
+  ts:d=>{const T=tInfo();tDo('sell',T.isS?+d.q:(+d.f===1?T.o:T.o*(+d.f)));return 'nosave'}});
+
 /* ---------- loop ---------- */
 {const now=Date.now();
  let offG=0;if(S.nextPay<now){const n=Math.min(Math.floor((now-S.nextPay)/1000)+1,3600),g=income()/60*n*offRate();earn(g);offG+=n>2?g:0;S.nextPay=now+1000}
@@ -2227,7 +2268,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796005710';
+(function(){const BUILD='1796006469';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
