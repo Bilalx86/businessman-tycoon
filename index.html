@@ -455,6 +455,10 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 .plock.rebl img{filter:grayscale(.7) brightness(.6)}
 .lock .rebneed svg{width:20px!important;height:20px!important;margin:0!important;flex:none}
 .bnm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rnb{display:inline-flex;align-items:center;gap:4px;border:0;background:#0b0e1199;color:var(--ink);border-radius:8px;padding:4px 8px;font:600 12px "IBM Plex Sans",sans-serif;min-height:28px}
+.pbz{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line,#ffffff14)}.pbz .grow{flex:1;min-width:0}.pbz b{display:block;font-size:14px;margin-bottom:6px}.pbz .tag{flex:none}
+.drgrow{display:flex;gap:14px;align-items:flex-start}.drgthumb{flex:none;padding:0;border:0;background:none;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px #0008}
+.drgc{background:linear-gradient(160deg,#1a1410,var(--card) 60%)}.drgmini{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.drgmini button{padding:0;border:0;background:none}.drgmini svg{width:100%;height:auto;border-radius:4px}
+.drgbig svg{max-width:100%;height:auto;filter:drop-shadow(0 10px 30px #f0b90b55)}.ccgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.ccgrid button{padding:4px;border:2px solid transparent;border-radius:10px;background:var(--soft);display:flex;flex-direction:column;align-items:center;gap:4px}.ccgrid button.on{border-color:var(--brand)}.ccgrid svg{width:100%;height:auto}.ccgrid small{font-size:10px;line-height:1.2;text-align:center;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -1032,7 +1036,7 @@ function vLife(k){
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js';
 const R3={yaw:.35,pitch:.12,dist:4.4,ty:.95,preset:'full',idle:0};
 function vRoom(){
-  const groups=[['outfit','Outfits'],['eyes','Eyewear'],['neck','Jewellery'],['head','Headwear']];
+  const groups=[['outfit','Outfits'],['hand','Phone'],['eyes','Eyewear'],['neck','Jewellery'],['head','Headwear']];
   return `<div class="card" style="padding:10px"><div id="room" class="room"><p class="sub" id="roomMsg">Loading 3D…</p></div>
   <div class="row" style="margin-top:10px;flex-wrap:wrap"><p class="sub grow">Drag to spin · pinch or scroll to zoom</p><button class="btn ghost" data-act="cam" data-v="full">Full body</button><button class="btn ghost" data-act="cam" data-v="face">Close-up</button></div></div>`+
   groups.map(([sl,t])=>{const own=WEAR.filter(w=>w.slot===sl&&S.own[w.id]);return `<div class="card"><h3>${t}</h3>${own.length?`<div class="chipset">${sl!=='outfit'?`<button class="${!S.me[sl]?'on':''}" data-act="unwear" data-v="${sl}">None</button>`:''}${own.map(w=>`<button class="${S.me[sl]===w.id?'on':''}" data-act="wear3" data-id="${w.id}"><i style="background:${w.col}"></i>${w.name}</button>`).join('')}</div>`:`<p class="sub">Nothing yet. Buy some in the Clothes tab.</p>`}</div>`}).join('');
@@ -1910,8 +1914,8 @@ const g2=()=>{if(!S.exp)S.exp={};if(!S.mgr)S.mgr={};if(!S.ach)S.ach={};if(!S.fx)
 g2();
 if(S.ach&&S.ach.pres1&&!S.fixPres1){S.cash=0;S.fixPres1=1}
 if((S.pres||0)>=1&&!S.fixPres2){/* sold under an older version that let cards, items or cash carry over: redo the sale properly */
-  const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});const me={...S.me};['outfit','eyes','neck','head'].forEach(k=>{if(me[k]&&!paid[me[k]])me[k]=k==='outfit'?'tee':''});
-  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,bname:S.bname,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
+  const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});const me={...S.me};['outfit','eyes','neck','head','hand'].forEach(k=>{if(me[k]&&!paid[me[k]]&&!(me[k]==='cchain'&&S.ccUnl))me[k]=k==='outfit'?'tee':''});
+  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
   S=Object.assign(fresh(),keep);g2();S.cash=5000;S.bots=[];S.tlog=[];save();
   setTimeout(()=>toast('Your last empire sale carried over money it shouldn\u2019t have. It has been redone and you restart with $5,000.'),1200)}
 const fxMul=k=>S.fx.reduce((a,f)=>a*(f.until>Date.now()&&(f.k==='all'||f.k===k)?f.m:1),1);
@@ -1986,16 +1990,16 @@ const maxInc=b=>{if(LINES[b])return LINES[b].lines.reduce((a,l,i)=>a+aTot(b,i,50
 const PRES_STAGE=(()=>{const base=['market','oil','def','casino'].reduce((a,b)=>a+maxVal(b),0)+BIZ.air+20*PLANES[6][1]+PROPS.reduce((a,p)=>a+p.price,0);let s=base;return [s,s+=maxVal('tech'),s+=maxVal('bank'),s+=maxVal('fc'),s+=maxVal('space')].map(v=>nice(v*.9))})();
 const presNeed=()=>{const n=S.pres||0;return n<5?PRES_STAGE[n]:nice(PRES_STAGE[4]*2**(n-4))};
 
-function doPrestige(){if(netWorth()<presNeed())return;
+function doPrestige(){if(!canSell())return;
   /* a sale wipes everything: cash, businesses, property, stocks, crypto, cards, cars, jets, homes, clothes, bots.
      Kept: number of sales, empire name, look, missions done, and anything bought with real money */
   const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});
-  const me={...S.me};['outfit','eyes','neck','head'].forEach(k=>{if(me[k]&&!paid[me[k]])me[k]=k==='outfit'?'tee':''});
-  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,bname:S.bname,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
+  const me={...S.me};['outfit','eyes','neck','head','hand'].forEach(k=>{if(me[k]&&!paid[me[k]]&&!(me[k]==='cchain'&&S.ccUnl))me[k]=k==='outfit'?'tee':''});
+  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
   MIS.forEach(m=>{if(m[0]!=='reb'&&!S.ach[m[0]]){try{const[v,t]=m[2]();if(v>=t)S.ach[m[0]]=1}catch(e){}}});keep.ach=S.ach;
-  S=Object.assign(fresh(),keep);g2();S.cash=5000;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. You get $5,000 and all income is now +'+Math.round((legacyMult()-1)*100)+'% forever')}
+  S=Object.assign(fresh(),keep);g2();syncCC();S.cash=5000;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. You get $5,000 and all income is now +'+Math.round((legacyMult()-1)*100)+'% forever')}
 /* ---------- what's new ---------- */
-const VER=2;
+const VER=3;
 const NEWS=[['Sell your empire','Max out your empire, sell up and start again. Each sale gives $5,000 and +10% income forever.'],['Achievements','Over 60 trophies to unlock in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them to win 2 minutes of income, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
 function bootV2(){if(!S.empire){S.seenVer=VER;return}if((S.seenVer||0)<VER){ui.sheet={t:'news'};renderSheet()}else if(dailyReady()){ui.sheet={t:'daily'};renderSheet()}}
 /* ---------- sheets ---------- */
@@ -2020,7 +2024,7 @@ function growthCard(b){if(!S[b].own||b==='team')return '';const m=S.mgr[b]||0,e=
   return `<div class="card"><div class="row"><div class="mono" style="background:#6b5bb8">${MGRN[b].split(' ').map(w=>w[0]).join('').slice(0,2)}</div><div class="grow"><b>${m?MGRR[m-1][0]+': '+MGRN[b]:'No manager'}</b><small class="sub" style="display:block">${m?'×'+MGRR[m-1][1]+' income':'Hire one for ×1.5 income'}${m<3?' · next: '+MGRR[m][0]+' ×'+MGRR[m][1]:''}</small></div>${m<3?`<button class="btn" data-act="mgr" data-b="${b}" ${S.cash<mgrCost(b,m)?'disabled':''}>${fmt(mgrCost(b,m))}</button>`:'<span class="tag">Top rank</span>'}</div>
   <h3 style="margin-top:14px">Expansions <small class="sub">${e}/5 · +${e*25}% income</small></h3><div class="list">${E.map((n,k)=>`<div class="li"><div class="rt ${k<e?'r4':'r1'}">${k+1}</div><div class="grow"><b>${n}</b><small>+25% ${BIZNAME[b]} income</small></div>${k<e?'<span class="tag">Built</span>':k===e?`<button class="btn" data-act="exp" data-b="${b}" ${S.cash<expCost(b,k)?'disabled':''}>${fmt(expCost(b,k))}</button>`:'<span class="sub">Locked</span>'}</div>`).join('')}</div></div>`}
 const hqTiles=()=>{if(S.empire&&!S.rv.w)rvSpawn();const mr=misReady(),fx=fxLive(),cm=collMult(),nm=Object.keys(S.mgr).length;
-  return [['mis','Achievements',mr?mr+' to claim':MIS.filter(m=>S.ach[m[0]]).length+'/'+MIS.length+' done',mr],['daily','Daily reward',dailyReady()?'Ready to claim':'Streak '+S.daily.streak,dailyReady()],['rival','Rival',S.rv.w?(netWorth()/S.rv.w*100).toFixed(0)+'% of '+rvName().split(' ')[0]:'—',0],['mgr','Managers',nm+' hired',0],['coll','Collections','+'+Math.round((cm-1)*100)+'% income',0],['pres','Legacy',(S.pres||0)+' sales · +'+Math.round((legacyMult()-1)*100)+'% income',netWorth()>=presNeed()]]};
+  return [['mis','Achievements',mr?mr+' to claim':MIS.filter(m=>S.ach[m[0]]).length+'/'+MIS.length+' done',mr],['daily','Daily reward',dailyReady()?'Ready to claim':'Streak '+S.daily.streak,dailyReady()],['rival','Rival',S.rv.w?(netWorth()/S.rv.w*100).toFixed(0)+'% of '+rvName().split(' ')[0]:'—',0],['mgr','Managers',nm+' hired',0],['coll','Collections','+'+Math.round((cm-1)*100)+'% income',0],['pres','Legacy',(S.pres||0)+' sales · +'+Math.round((legacyMult()-1)*100)+'% income',canSell()]]};
 function vHomeHQ(){const fx=fxLive(),q=S.evq&&EVS.find(x=>x.id===S.evq.id);
   return `${q?`<button class="card evbanner" data-act="evopen"><b>${q.t}</b><span>Tap to respond</span></button>`:''}${fx.map(f=>`<div class="card fxline"><span class="tag">Live</span><b class="grow">${f.txt}</b><span class="sub">${Math.ceil((f.until-Date.now())/1000)}s</span></div>`).join('')}
   <div class="card"><div class="row"><h3 class="grow">Headquarters</h3><span class="sub">Empire ${pctTxt(empirePct())} complete</span></div><div class="hqgrid">${hqTiles().map(([k,n,s,hot])=>`<button class="hqt ${hot?'hot':''}" data-act="hq" data-v="${k}"><b>${n}</b><small>${s}</small></button>`).join('')}</div></div>`}
@@ -2037,11 +2041,13 @@ function vHQ(){const t=ui.hq||'mis',tabs=[['mis','Achievements'],['rival','Rival
     <div class="bar" style="margin-top:12px"><i style="width:${p*100}%"></i></div><p class="sub" style="margin-top:8px">Pass their net worth to win. Each new rival starts further ahead. ${S.rv.lvl} beaten so far.</p></div>`}
   if(t==='mgr')b=`<div class="card"><h3>Managers</h3><p class="sub">Promote from Manager (×1.5) to Director (×2) to CEO (×3).</p><div class="list">${INCB.map(k=>{const m=S.mgr[k]||0;return `<div class="li"><div class="grow"><b>${BIZNAME[k]}</b><small>${!S[k].own?'Not owned yet':m?MGRR[m-1][0]+' '+MGRN[k]+' · ×'+MGRR[m-1][1]:'No manager'}</small></div>${!S[k].own?'':m<3?`<button class="btn" data-act="mgr" data-b="${k}" ${S.cash<mgrCost(k,m)?'disabled':''}>${MGRR[m][0]} ${fmt(mgrCost(k,m))}</button>`:'<span class="tag">CEO</span>'}</div>`}).join('')}</div></div>`;
   if(t==='coll')b=`<div class="card"><h3>Collections <small class="sub">+${Math.round((collMult()-1)*100)}% income</small></h3><p class="sub">Each completed collection gives a permanent bonus to all income.</p><div class="list">${COLL.map(([n,d,f,bo])=>{const[v,tg]=f(),ok=v>=tg;return `<div class="li"><div class="grow"><b>${n}</b><small>${d} · +${bo*100}% income</small><div class="bar mini"><i style="width:${Math.min(1,v/tg)*100}%;${ok?'background:var(--gold)':''}"></i></div></div>${ok?'<span class="tag">Complete</span>':`<span class="sub">${v}/${tg}</span>`}</div>`}).join('')}</div></div>`;
-  if(t==='pres'){const nw=netWorth(),need=presNeed(),ok=nw>=need;
+  if(t==='pres'){const nw=netWorth(),need=presNeed(),left=bizLeft(),ok=nw>=need&&!left.length,all=sellBiz();
     b=`<div class="card"><div class="row"><div class="grow"><h3>Legacy</h3><p class="sub">${S.pres||0} empire${(S.pres||0)===1?'':'s'} sold · +10% income each</p></div><div style="text-align:right"><div class="big" style="font-size:30px">×${legacyMult().toFixed(2)}</div><small class="sub">income forever</small></div></div></div>
-    <div class="card"><h3>Sell your empire</h3><p class="sub" style="margin:6px 0 10px">Start again from scratch. Each sale gives you $5,000 to restart with and +10% to all income, forever. Everything else resets to zero: cash, businesses, property, stocks, crypto, cards, cars, jets, homes and clothes. You keep your look, completed missions and shop purchases.</p>
+    <div class="card"><h3>Sell your empire</h3><p class="sub" style="margin:6px 0 10px">Every business you can open must be at 100% and your net worth must reach the target. Each sale gives you $5,000 to restart with and +10% to all income, forever. Everything else resets to zero: cash, businesses, property, stocks, crypto, cards, cars, jets, homes and clothes. You keep your look, completed missions and shop purchases.</p>
     <div class="stats"><div class="stat"><small>Needed</small><b>${fmt(need)}</b></div><div class="stat"><small>Your net worth</small><b>${fmt(nw)}</b></div><div class="stat"><small>Income bonus after</small><b>+${Math.round(.1*((S.pres||0)+1)*100)}%</b></div></div>
-    <div class="bar" style="margin:12px 0"><i style="width:${Math.min(1,nw/need)*100}%"></i></div><button class="btn" style="width:100%" data-act="presask" ${ok?'':'disabled'}>${ok?'Sell my empire':'Reach '+fmt(need)+' to sell'}</button></div>`}
+    <div class="bar" style="margin:12px 0"><i style="width:${Math.min(1,nw/need)*100}%"></i></div>
+    <div class="lab" style="margin:4px 0 6px">Every business at 100% · ${all.length-left.length}/${all.length} done</div><div class="list">${all.map(b=>{const p=bizPct(b),d=p>=.99999;return `<div class="pbz"><div class="grow"><b>${esc(BIZNAME[b])}</b><div class="bar mini"><i style="width:${Math.min(100,p*100)}%"></i></div></div><span class="tag" ${d?'':'style="color:var(--sub);background:var(--soft)"'}>${d?'✓ 100%':pctTxt(Math.min(p,.999))}</span></div>`}).join('')}</div>
+    <button class="btn" style="width:100%;margin-top:12px" data-act="presask" ${ok?'':'disabled'}>${ok?'Sell my empire':nw<need?'Reach '+fmt(need)+' to sell':'Get every business to 100% to sell'}</button></div>`}
   return head+b}
 /* ---------- actions ---------- */
 Object.assign(A,{
@@ -2063,7 +2069,7 @@ Object.assign(A,{
     else if(d.v==='a'){if(!spend(Math.max(1e3,r*e.cost)))return;evApply(e.ch);msg=e.ch.txt.replace(/\s*\(.*?\)/,'')}
     else{if(e.bad)evApply(e.bad);msg=e.bad?e.bad.txt:'Passed'}
     S.evq=null;ui.sheet=null;toast(msg);render()},
-  presask:()=>{if(netWorth()<presNeed())return;ui.sheet={t:'pres'};renderSheet()},
+  presask:()=>{if(!canSell())return;ui.sheet={t:'pres'};renderSheet()},
   presgo:()=>doPrestige()
 });
 /* events, rival and timers */
@@ -2105,7 +2111,7 @@ function area(vals,W=150,H=54,col='var(--up)'){if(vals.length<2)vals=[vals[0]||0
 let pnlT=0;
 function hdr3(){const t=$('#top');if(!t)return;t.classList.toggle('compact',ui.view!=='home');
   const map={hq:'home',shop:'home'},v=map[ui.view]||ui.view;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  const nd=$('#notiDot');if(nd)nd.hidden=!(misReady()||dailyReady()||S.evq);const mb=$('#menuDot');if(mb)mb.hidden=!(netWorth()>=presNeed());pnlT=0}
+  const nd=$('#notiDot');if(nd)nd.hidden=!(misReady()||dailyReady()||S.evq);const mb=$('#menuDot');if(mb)mb.hidden=!(canSell());pnlT=0}
 /* ---------- quick actions + home ---------- */
 const QA=()=>[['target','Trophies','hq','mis',misReady()],['cal','Daily','hq','daily',dailyReady()],['tie','Managers','hq','mgr',0],['sword','Rival','hq','rival',0],['more','More','menu','',0]];
 function vHome3(){const lv=S.tapLvl;
@@ -2228,7 +2234,7 @@ function sheetInbox(el){const items=[];if(S.evq){const e=EVS.find(x=>x.id===S.ev
   if(dailyReady())items.push(['gift','Daily reward ready','Day '+dailyNextStreak()+' streak','dailyopen',''])
   if(misReady())items.push(['target',misReady()+' achievements to unlock','Tap to collect your trophies','hq','mis']);
   fxLive().forEach(f=>items.push(['star',f.txt,Math.ceil((f.until-Date.now())/1000)+'s left','noop','']));
-  if(netWorth()>=presNeed())items.push(['trophy','You can sell your empire','Get $5,000 and +10% income forever','hq','pres']);
+  if(canSell())items.push(['trophy','You can sell your empire','Get $5,000 and +10% income forever','hq','pres']);
   items.push(['sword','Rival: '+rvName(),fmt(Math.max(0,(S.rv.w||0)-netWorth()))+' ahead of you','hq','rival']);
   const k='inb'+items.map(x=>x[1]).join('|');if(el.dataset.k===k)return;el.dataset.k=k;
   $('#sheetBody').innerHTML=`<h3 style="margin-bottom:6px">Notifications</h3><div class="list">${items.map(([i,t,s,a,v])=>`<button class="arow" data-act="${a}" data-v="${v}">${ico(i,20)}<span class="grow"><b>${esc(t)}</b><small class="sub" style="display:block">${s}</small></span></button>`).join('')}</div>`}
@@ -2453,7 +2459,7 @@ const PRESETS=[
  {name:'Sofia',tag:'Latina',g:'f',skin:1,hair:2,hc:1,ec:1,es:1,ns:0,er:0,br:2,lp:1,fh:0,ear:1},
  {name:'Omar',tag:'Lebanese',g:'m',skin:1,hair:9,hc:0,ec:1,es:3,ns:3,er:0,br:1,lp:0,fh:3},
  {name:'Ruby',tag:'Irish',g:'f',skin:5,hair:6,hc:5,ec:3,es:0,ns:1,er:0,br:2,lp:0,fh:0,ear:1}];
-const withMe=(m,fn)=>{const real=S.me;S.me={...real,...m,outfit:real.outfit,eyes:'',neck:'',head:''};try{return fn()}finally{S.me=real}};
+const withMe=(m,fn)=>{const real=S.me;S.me={...real,...m,outfit:real.outfit,eyes:'',neck:'',head:'',hand:''};try{return fn()}finally{S.me=real}};
 const OPTS=[['es','Eye shape',['Almond','Round','Narrow','Hooded']],['br','Eyebrows',['Natural','Thick','Thin arched']],['ns','Nose',['Straight','Button','Wide','Long']],['er','Ears',['Medium','Small','Large']],['lp','Lips',['Natural','Full']]];
 function vStyle(){const m=S.me,fh=m.fh!=null?m.fh:(m.beard?1:0),fem=m.g==='f';
   const chip=(k,v,l,on)=>`<button class="${on?'on':''}" data-act="me" data-k="${k}" data-v="${v}">${l}</button>`;
@@ -2506,6 +2512,247 @@ Object.assign(A,{
   rnreset:()=>{if(!ui.sheet||ui.sheet.t!=='rename')return 'nosave';const b=ui.sheet.b;setName(b,'');ui.sheet=null;toast('Back to '+DEFNAME[b]);render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rnIn'){A.rnsave();save()}});
 
+/* ===== p25: rebirth needs 100% businesses · dragon cards · master chain · phones ===== */
+
+/* ---------- 1. rebirth needs every open business at 100% ---------- */
+const sellBiz=()=>BIZK.filter(b=>!REB[b]||(S.pres||0)>=REB[b]);
+const bizLeft=()=>sellBiz().filter(b=>bizPct(b)<.99999);
+function canSell(){return netWorth()>=presNeed()&&bizLeft().length===0}
+
+/* ---------- 2. dragon cards ---------- */
+const DRG=[
+ {n:'Verdanthrax',t:'Elder Wyrm of the First Grove',el:'Bloom',p:{b:'#2f8f4a',d:'#0f3a1b',l:'#9fe07a',w:'#1f6b3a',wl:'#7fd46a',h:'#f0d58a',e:'#fff27a',f1:'#c8ef7a',f2:'#f0b90b',bg1:'#06210f',bg2:'#2f7a3a',g:'#f0b90b'}},
+ {n:'Abyssalor',t:'Leviathan of the Trench',el:'Tide',p:{b:'#1f5fbf',d:'#0b2a5c',l:'#8fd8ff',w:'#123f7a',wl:'#4fb0ff',h:'#d9f3ff',e:'#7affea',f1:'#bfe6ff',f2:'#4fd0ff',bg1:'#020c24',bg2:'#0f4f9a',g:'#7ad0ff'}},
+ {n:'Pyrovane',t:'The Cinder King',el:'Ember',p:{b:'#c2361a',d:'#4a0d06',l:'#ffb070',w:'#8a1f0e',wl:'#ff7a3a',h:'#2a1a12',e:'#fff27a',f1:'#ffd23f',f2:'#ff6b35',bg1:'#1a0402',bg2:'#a8320f',g:'#ffd23f'}},
+ {n:'Voltwyrm',t:'Sovereign of the Storm',el:'Volt',p:{b:'#5a3f9a',d:'#170c2c',l:'#e3c8ff',w:'#3a2470',wl:'#a88bff',h:'#fff27a',e:'#fff27a',f1:'#fff6a8',f2:'#f2b705',bg1:'#07041a',bg2:'#3a2a7a',g:'#f2b705'}},
+ {n:'Prismadrake',t:'Lord of the Living Shard',el:'Frost',p:{b:'#59bde6',d:'#123e57',l:'#f2fdff',w:'#3f8fc0',wl:'#d9a8ff',h:'#ffffff',e:'#d9a8ff',f1:'#ffffff',f2:'#b8e8ff',bg1:'#06182a',bg2:'#4a7ab8',g:'#d9a8ff'}},
+ {n:'Nocturnyx',t:'Bloom of the Endless Night',el:'Shade',p:{b:'#2a1a4a',d:'#0a0614',l:'#ff8fb8',w:'#1a1030',wl:'#ff5f9f',h:'#ffd6e8',e:'#ff8fb8',f1:'#ffd6e8',f2:'#ff5f9f',bg1:'#05020c',bg2:'#3a1a5a',g:'#ff8fb8'}}];
+let DID=0;
+const drgOwned=s=>!!(S.drg&&S.drg[s]);
+const setHave=s=>setCards(s).filter(c=>ownedN(c.i)).length;
+const masterSet=s=>setCards(s).every(c=>ownedN(c.i)>0);
+function dragonSvg(s,w=250,anim=true,locked=false){
+  const D=DRG[s],P=D.p,set=SETS[s],id='dg'+(++DID),W=250,H=350;
+  const sc=scene(set.theme,D.el,W,H,id+'s',7+s*13);
+  const font='font-family="IBM Plex Sans,Helvetica,Arial,sans-serif"',serif='font-family="Georgia,Times New Roman,serif"';
+  const T=(x,y,sz,fill,txt,ex='')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${fill}" ${font} ${ex}>${txt}</text>`;
+  /* spines along the neck and back */
+  const spinePts=[[128,96],[131,108],[134,120],[138,132],[142,144],[148,156],[156,168],[164,182],[172,198],[178,214],[182,230]];
+  const spines=spinePts.map(([x,y],k)=>{const sz=k<3?6:k<8?9:7;return `<path d="M${x-4} ${y+3}L${x+sz*.75} ${y-sz}L${x+5} ${y+5}Z" fill="${P.h}" stroke="${P.d}" stroke-width=".8"/>`}).join('');
+  const tailSp=[[200,268],[218,284],[229,301]].map(([x,y])=>`<path d="M${x-5} ${y-2}L${x+7} ${y-9}L${x+3} ${y+5}Z" fill="${P.h}" stroke="${P.d}" stroke-width=".8"/>`).join('');
+  /* belly plates */
+  const plates=Array.from({length:9},(_,k)=>{const t=k/8,x=113+t*24-Math.sin(t*3)*4,y=176+t*80;return `<path d="M${(x-9).toFixed(1)} ${(y-2).toFixed(1)}Q${(x+2).toFixed(1)} ${(y+6).toFixed(1)} ${(x+12).toFixed(1)} ${(y+1).toFixed(1)}" fill="none" stroke="${P.d}" stroke-opacity=".55" stroke-width="1.2"/>`}).join('');
+  const neckPl=Array.from({length:6},(_,k)=>{const t=k/5,x=112+t*6,y=116+t*46;return `<path d="M${(x-6).toFixed(1)} ${(y-4).toFixed(1)}Q${x.toFixed(1)} ${(y+2).toFixed(1)} ${(x+7).toFixed(1)} ${(y-3).toFixed(1)}" fill="none" stroke="${P.d}" stroke-opacity=".5" stroke-width="1"/>`}).join('');
+  const veins=(pts)=>pts.map(([x1,y1,x2,y2])=>`<path d="M${x1} ${y1}Q${(x1+x2)/2+4} ${(y1+y2)/2+6} ${x2} ${y2}" fill="none" stroke="${P.wl}" stroke-opacity=".35" stroke-width=".8"/>`).join('');
+  const sparks=Array.from({length:anim?26:14},(_,k)=>{const R=n=>((k*7919+n*104729+s*31)%1000)/1000,x=(R(1)*230+10).toFixed(1),y=(R(2)*300+30).toFixed(1),r=(R(3)*1.6+.6).toFixed(2);
+    return `<g transform="translate(${x} ${y})"><path d="M0 -${r*3}L${r*.6} 0L0 ${r*3}L-${r*.6} 0Z M-${r*3} 0L0 ${r*.6}L${r*3} 0L0 -${r*.6}Z" fill="#fff">${anim?`<animate attributeName="opacity" values="0;1;0" dur="${(1.6+R(4)*2.4).toFixed(2)}s" begin="${(R(5)*3).toFixed(2)}s" repeatCount="indefinite"/>`:''}</path></g>`}).join('');
+  const rays=Array.from({length:18},(_,k)=>{const a=k*20;return `<path d="M125 165L${(125+Math.cos(a*Math.PI/180)*260).toFixed(1)} ${(165+Math.sin(a*Math.PI/180)*260).toFixed(1)}L${(125+Math.cos((a+7)*Math.PI/180)*260).toFixed(1)} ${(165+Math.sin((a+7)*Math.PI/180)*260).toFixed(1)}Z" fill="${P.g}" opacity=".09"/>`}).join('');
+  const defs=`<defs>${sc.defs}
+   <linearGradient id="${id}bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.l}"/><stop offset=".35" stop-color="${P.b}"/><stop offset="1" stop-color="${P.d}"/></linearGradient>
+   <linearGradient id="${id}wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.wl}" stop-opacity=".95"/><stop offset=".6" stop-color="${P.w}"/><stop offset="1" stop-color="${P.d}"/></linearGradient>
+   <linearGradient id="${id}wb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.w}"/><stop offset="1" stop-color="${P.d}"/></linearGradient>
+   <linearGradient id="${id}bl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${P.l}"/><stop offset="1" stop-color="${P.b}"/></linearGradient>
+   <linearGradient id="${id}hn" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${P.d}"/><stop offset=".5" stop-color="${P.h}"/><stop offset="1" stop-color="#fff"/></linearGradient>
+   <radialGradient id="${id}fi" cx=".2" cy=".5" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="${P.f1}"/><stop offset=".7" stop-color="${P.f2}" stop-opacity=".85"/><stop offset="1" stop-color="${P.f2}" stop-opacity="0"/></radialGradient>
+   <radialGradient id="${id}ey"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="${P.e}"/><stop offset="1" stop-color="${P.e}" stop-opacity="0"/></radialGradient>
+   <radialGradient id="${id}vg" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient>
+   <linearGradient id="${id}bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.bg1}" stop-opacity=".2"/><stop offset=".5" stop-color="${P.bg2}" stop-opacity=".35"/><stop offset="1" stop-color="${P.bg1}" stop-opacity=".85"/></linearGradient>
+   <linearGradient id="${id}gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".25" stop-color="#e9b92f"/><stop offset=".5" stop-color="#8a5a12"/><stop offset=".75" stop-color="#f6d66a"/><stop offset="1" stop-color="#a87412"/></linearGradient>
+   <linearGradient id="${id}fo" x1="0" y1="0" x2="1" y2=".6" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="150"><stop offset="0" stop-color="#ff4f7a"/><stop offset=".17" stop-color="#ffd23f"/><stop offset=".34" stop-color="#5fe07a"/><stop offset=".5" stop-color="#4fd0ff"/><stop offset=".67" stop-color="#7a6bff"/><stop offset=".84" stop-color="#ff5fd0"/><stop offset="1" stop-color="#ff4f7a"/>${anim?`<animateTransform attributeName="gradientTransform" type="translate" values="-250 -150;0 0;-250 -150" dur="6s" repeatCount="indefinite"/>`:''}</linearGradient>
+   <pattern id="${id}sc" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 6Q4 0 8 6" fill="none" stroke="${P.l}" stroke-opacity=".35" stroke-width=".8"/><path d="M-4 3Q0 -3 4 3M4 3Q8 -3 12 3" fill="none" stroke="${P.d}" stroke-opacity=".35" stroke-width=".8"/></pattern>
+   <filter id="${id}gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+   <clipPath id="${id}cp"><rect x="9" y="9" width="232" height="332" rx="9"/></clipPath>
+  </defs>`;
+  const body='M112 168C100 200 106 240 138 262C160 278 188 270 186 246C184 214 166 180 148 160C138 150 120 152 112 168Z';
+  const neck='M112 174C104 150 106 128 106 108L128 90C134 116 132 138 148 160Z';
+  const tail='M150 240C200 246 246 284 232 316C220 344 176 344 154 330L136 338L144 322L128 318L152 312C172 324 206 326 214 310C224 288 192 268 154 262Z';
+  const head='M100 100C92 84 72 78 56 84L24 94C18 96 17 103 23 105L50 108L56 112L28 125C23 128 26 133 31 132L64 124C80 126 96 122 102 112Z';
+  const dragon=`
+   <!-- back wing -->
+   <path d="M150 150L186 96L206 48L248 30Q232 62 246 88Q226 108 232 142Q210 140 196 160Q172 150 150 150Z" fill="url(#${id}wb)" stroke="${P.d}" stroke-width="1.2"/>
+   ${veins([[206,48,248,30],[206,48,246,88],[206,48,232,142],[206,48,196,160]])}
+   <path d="M150 150L186 96L206 48" fill="none" stroke="${P.d}" stroke-width="5" stroke-linecap="round"/><path d="M206 48L248 30M206 48L246 88M206 48L232 142M206 48L196 160" stroke="${P.d}" stroke-width="2" stroke-linecap="round"/>
+   <!-- front wing -->
+   <path d="M128 152L90 96L62 46L6 40Q28 72 4 104Q30 124 22 158Q50 150 70 170Q100 152 128 152Z" fill="url(#${id}wg)" stroke="${P.d}" stroke-width="1.4" opacity=".97"/>
+   ${veins([[62,46,6,40],[62,46,4,104],[62,46,22,158],[62,46,70,170]])}
+   <path d="M128 152L90 96L62 46" fill="none" stroke="${P.d}" stroke-width="6" stroke-linecap="round"/><path d="M128 152L90 96L62 46" fill="none" stroke="${P.b}" stroke-width="3" stroke-linecap="round"/>
+   <path d="M62 46L6 40M62 46L4 104M62 46L22 158M62 46L70 170" stroke="${P.d}" stroke-width="2.4" stroke-linecap="round"/>
+   <path d="M62 46L56 36L66 42Z" fill="${P.h}" stroke="${P.d}" stroke-width=".6"/>
+   <!-- tail -->
+   <path d="${tail}" fill="url(#${id}bd)" stroke="${P.d}" stroke-width="1.4"/><path d="${tail}" fill="url(#${id}sc)"/>${tailSp}
+   <!-- hind leg -->
+   <path d="M160 236C192 232 204 256 194 272L200 290L189 285L190 294L180 287L177 296L171 285C177 272 176 262 162 256Z" fill="url(#${id}bd)" stroke="${P.d}" stroke-width="1.2"/>
+   <path d="M189 285l3 6M180 287l1 7M171 285l-2 6" stroke="${P.h}" stroke-width="2" stroke-linecap="round"/>
+   <!-- body -->
+   <path d="${body}" fill="url(#${id}bd)" stroke="${P.d}" stroke-width="1.4"/><path d="${body}" fill="url(#${id}sc)"/>
+   <path d="M112 172C104 202 112 236 140 258C132 236 128 204 124 176Z" fill="url(#${id}bl)" opacity=".9"/>${plates}
+   <!-- neck -->
+   <path d="${neck}" fill="url(#${id}bd)" stroke="${P.d}" stroke-width="1.4"/><path d="${neck}" fill="url(#${id}sc)"/>
+   <path d="M110 170C104 150 106 128 108 112L114 110C112 130 112 150 118 166Z" fill="url(#${id}bl)" opacity=".85"/>${neckPl}
+   ${spines}
+   <!-- front leg -->
+   <path d="M120 212C112 230 104 246 102 262L90 270L99 273L103 267L106 276L113 269L118 278L122 267C124 250 132 236 142 224Z" fill="url(#${id}bd)" stroke="${P.d}" stroke-width="1.2"/>
+   <path d="M90 270l-4 4M106 276l-1 5M118 278l1 5" stroke="${P.h}" stroke-width="2" stroke-linecap="round"/>
+   <g transform="translate(32 -14)">
+   <!-- breath -->
+   <g filter="url(#${id}gl)" opacity=".9"><path d="M30 112C8 116 -8 140 -14 172C2 186 26 176 34 160C40 146 40 128 50 116Z" fill="url(#${id}fi)"/></g>
+   <path d="M30 113C12 118 0 136 -6 160C6 168 22 162 30 150C36 138 38 126 48 116Z" fill="url(#${id}fi)">${anim?`<animate attributeName="opacity" values=".75;1;.75" dur="1.2s" repeatCount="indefinite"/>`:''}</path>
+   <!-- head -->
+   <path d="M86 90C98 72 112 60 134 50C118 66 108 80 96 98Z" fill="url(#${id}hn)" stroke="${P.d}" stroke-width="1"/>
+   <path d="M94 98C108 88 122 82 140 82C124 90 112 98 100 108Z" fill="url(#${id}hn)" stroke="${P.d}" stroke-width="1"/>
+   <path d="${head}" fill="url(#${id}bd)" stroke="${P.d}" stroke-width="1.4"/><path d="${head}" fill="url(#${id}sc)" opacity=".6"/>
+   <path d="M28 105L31 110L34 105L37 110L40 105L43 109L46 105" fill="#fff" stroke="${P.d}" stroke-width=".5"/>
+   <path d="M33 128L36 123L39 127L42 122L45 126L48 121L52 125" fill="#fff" stroke="${P.d}" stroke-width=".5"/>
+   <path d="M56 88C64 84 76 84 84 90" fill="none" stroke="${P.d}" stroke-width="2"/>
+   <path d="M44 90L52 80L54 90Z" fill="${P.h}" stroke="${P.d}" stroke-width=".6"/>
+   <circle cx="68" cy="94" r="9" fill="url(#${id}ey)">${anim?`<animate attributeName="r" values="8;11;8" dur="2.4s" repeatCount="indefinite"/>`:''}</circle>
+   <path d="M62 94Q68 89 75 94Q68 98 62 94Z" fill="${P.e}" stroke="${P.d}" stroke-width=".8"/><path d="M68 90.5V97.5" stroke="${P.d}" stroke-width="1.6"/>
+   <circle cx="30" cy="99" r="1.6" fill="${P.d}"/></g>
+`;
+  const frame=`
+   <rect x="3" y="3" width="244" height="344" rx="14" fill="none" stroke="url(#${id}gd)" stroke-width="6"/>
+   <rect x="9" y="9" width="232" height="332" rx="9" fill="none" stroke="#fff6c8" stroke-opacity=".7" stroke-width="1"/>
+   ${[[14,14,0],[236,14,90],[236,336,180],[14,336,270]].map(([x,y,r])=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-2 -2H10L7 2H2V7L-2 10Z" fill="url(#${id}gd)" stroke="#5a3a08" stroke-width=".6"/>`).join('')}`;
+  const top=`<rect x="9" y="9" width="232" height="40" fill="#000" opacity=".45"/>
+   ${T(20,31,17,'#fff',D.n,'font-weight="800" '+serif.slice(0)+' letter-spacing=".3"')}
+   ${T(20,43,7.6,P.g,'DRAGON · '+D.t.toUpperCase(),'font-weight="700" letter-spacing=".6"')}
+   ${T(196,32,8,'#fff','HP','font-weight="700" text-anchor="end"')}${T(226,33,16,'#fff','999','font-weight="800" text-anchor="end"')}
+   ${elIcon(D.el,234,27,6)}`;
+  const bot=`<rect x="9" y="276" width="232" height="65" fill="#000" opacity=".55"/>
+   ${T(20,293,11.5,'#fff','Dragon Ascension','font-weight="800"')}${T(230,293,13,P.g,'999','font-weight="800" text-anchor="end"')}
+   ${T(20,306,7.8,'#d9dde4','Awarded for completing the '+set.name+' master set.','font-style="italic"')}
+   ${T(20,316,7.8,'#d9dde4','A 1 of 1 card. It can never be sold or traded.','font-style="italic"')}
+   <path d="M20 323H230" stroke="#fff" stroke-opacity=".15"/>
+   ${T(22,334,8.5,P.g,'✦✦✦ DRAGON ULTRA RARE','font-weight="800" letter-spacing=".5"')}${T(228,334,8,'#aab1bd',set.code+' D'+(s+1)+'/6 · 1 of 1','text-anchor="end"')}`;
+  const lockO=locked?`<rect x="0" y="0" width="250" height="350" rx="14" fill="#05070a" opacity=".55"/><g transform="translate(125 165)"><circle r="30" fill="#000" opacity=".6" stroke="#fff3"/><rect x="-11" y="-3" width="22" height="18" rx="3" fill="#e9eef2"/><path d="M-7 -3V-9A7 7 0 0 1 7 -9V-3" fill="none" stroke="#e9eef2" stroke-width="3.4"/></g>`:'';
+  const inner=`<g clip-path="url(#${id}cp)"><rect width="250" height="350" fill="${P.bg1}"/>${sc.s}<rect width="250" height="350" fill="url(#${id}bk)"/>${rays}
+   <g ${locked?'filter="url(#'+id+'gl)" opacity=".7"':''}>${dragon}</g>
+   <rect width="250" height="350" fill="url(#${id}vg)"/>
+   ${locked?'':`<rect width="250" height="350" fill="url(#${id}fo)" opacity=".22" style="mix-blend-mode:color-dodge"/>`}
+   ${top}${bot}${locked?'':sparks}</g>${frame}${lockO}`;
+  return `<svg viewBox="0 0 250 350" width="${w}" height="${Math.round(w*1.4)}" role="img" aria-label="${D.n} dragon card" ${locked?'style="filter:grayscale(.85)"':''}>${defs}${inner}</svg>`;
+}
+
+/* ---------- 3. master chain + phones (items) ---------- */
+const PHONES=[['ph0','Classic flip phone','Novu',200,'#2f3a45','flip'],['ph1','Budget smartphone','Novu',600,'#5f7a52','bar'],['ph2','Slim smartphone','Orbit',1500,'#e9eef2','bar'],['ph3','Orbit Pro','Orbit',4000,'#23272b','pro'],
+ ['ph4','Gaming phone','Volt',8000,'#c43b2f','game'],['ph5','Zenith Fold','Zenith',25000,'#6b5bb8','fold'],['ph6','Titanium Pro Max','Orbit',60000,'#a8a9ad','pro'],['ph7','Rose gold edition','Aurelio',150000,'#e7b7a3','pro'],
+ ['ph8','Gold-plated phone','Aurelio',500000,'#e9b92f','pro'],['ph9','Diamond-encrusted phone','Aurelio',2500000,'#eaf6ff','pro',{sparkle:1}]].map(([id,n,b,p,c,st,x])=>({...WO(id,n,b,p,c,st,x||{}),slot:'hand'}));
+const CCHAIN={...WO('cchain','Craydons master chain','Craydon Studio',0,'#e9b92f','cchain'),slot:'neck',cc:1};
+PHONES.forEach(w=>{WEAR.push(w);ITEMS[w.id]=w});WEAR.push(CCHAIN);ITEMS.cchain=CCHAIN;
+if(S.me.hand==null)S.me.hand='';
+const clsHave=()=>TC.filter(c=>c.set===-1&&ownedN(c.i)).length,clsTot=TC.filter(c=>c.set===-1).length;
+const ccReady=()=>SETS.every(s=>drgOwned(s.id))&&clsHave()===clsTot;
+function syncCC(){if(S.ccUnl)S.own.cchain=true}
+/* which card hangs on the chain: 'd<set>' or 'c<card index>' */
+function ccCard(){const v=S.me.cc||'';if(v[0]==='d'&&drgOwned(+v.slice(1)))return v;if(v[0]==='c'&&TC[+v.slice(1)]&&(S.ccUnl||ownedN(+v.slice(1))))return v;
+  const d=SETS.findIndex(s=>drgOwned(s.id));return d>=0?'d'+d:''}
+const ccSvg=(v,w,anim=false)=>!v?'':v[0]==='d'?dragonSvg(+v.slice(1),w,anim):tcSvg(TC[+v.slice(1)],w);
+const ccName=v=>!v?'No card':v[0]==='d'?DRG[+v.slice(1)].n+' (Dragon)':TC[+v.slice(1)].cr.n+' · '+RAR2[TC[+v.slice(1)].r].n;
+
+/* 2D avatar: phone in hand + chain with card pendant */
+function phone2D(it,x,y,rot){const c=it.col,dk=tint(c,.6),st=it.st;
+  let s=`<g transform="translate(${x} ${y}) rotate(${rot})">`;
+  if(st==='flip')s+=`<rect x="-9" y="-6" width="18" height="30" rx="4" fill="${c}" stroke="${dk}"/><rect x="-6" y="0" width="12" height="9" rx="1.5" fill="#9fd0a0"/><rect x="-9" y="-22" width="18" height="17" rx="4" fill="${tint(c,1.2)}" stroke="${dk}"/><circle cx="0" cy="-14" r="2" fill="#111"/>`;
+  else if(st==='fold')s+=`<rect x="-15" y="-18" width="30" height="40" rx="4" fill="${c}" stroke="${dk}"/><rect x="-13" y="-16" width="26" height="36" rx="2.5" fill="#0d1522"/><path d="M0 -16V20" stroke="#ffffff30"/><rect x="-11" y="-12" width="10" height="7" rx="1.5" fill="#4fb0ff"/><rect x="1" y="-12" width="10" height="7" rx="1.5" fill="#ff7ac0"/>`;
+  else s+=`<rect x="-11" y="-20" width="22" height="42" rx="${st==='bar'?3:5}" fill="${c}" stroke="${dk}"/><rect x="-9.3" y="-18.3" width="18.6" height="38.6" rx="${st==='bar'?2:4}" fill="#0d1522"/><rect x="-8" y="-15" width="16" height="10" rx="2" fill="${st==='game'?'#c43b2f':'#2f63c8'}" opacity=".85"/><rect x="-8" y="-3" width="7" height="7" rx="1.5" fill="#f0b90b" opacity=".85"/><rect x="1" y="-3" width="7" height="7" rx="1.5" fill="#3fae5a" opacity=".85"/><rect x="-8" y="6" width="16" height="3" rx="1" fill="#ffffff40"/><rect x="-3" y="-17.3" width="6" height="1.8" rx=".9" fill="#000"/>`+(st==='game'?`<path d="M-11 -10V12" stroke="#4fd0ff" stroke-width="1.4"/><path d="M11 -10V12" stroke="#ff5fd0" stroke-width="1.4"/>`:'');
+  if(it.sparkle)s+=[[-9,-18],[9,-14],[-10,6],[10,18],[0,21]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="1.4" fill="#fff"/>`).join('');
+  return s+'</g>'}
+{const av=avatarSvg;avatarSvg=function(px,crop){let s=av(px,crop);if(crop)return s;const m=S.me;let g='';
+  if(m.neck==='cchain'&&S.own.cchain){const v=ccCard();
+    g+=`<path d="M82 167Q100 202 118 167" fill="none" stroke="#8a5a12" stroke-width="6.5"/><path d="M82 167Q100 202 118 167" fill="none" stroke="#f6d66a" stroke-width="5" stroke-dasharray="3 1.2"/><path d="M82 167Q100 202 118 167" fill="none" stroke="#fff6" stroke-width="1"/>`;
+    g+=`<rect x="96.5" y="183" width="7" height="7" rx="3" fill="none" stroke="#e9b92f" stroke-width="2"/><rect x="88.5" y="188.5" width="23" height="31" rx="2.5" fill="#e9b92f" stroke="#8a5a12"/>`;
+    if(v)g+=ccSvg(v,19).replace('<svg ','<svg x="90.5" y="190.5" ');else g+=`<rect x="90.5" y="190.5" width="19" height="27" fill="#15191d"/>`;
+    g+=`<circle cx="89.5" cy="189.5" r="1.4" fill="#fff"/><circle cx="110.5" cy="218.5" r="1.4" fill="#fff"/>`}
+  const ph=m.hand&&S.own[m.hand]?ITEMS[m.hand]:null;
+  if(ph){const sk=SKIN[m.skin]||SKIN[0],o=ITEMS[m.outfit]||ITEMS.tee,sl=o.st==='tee'?sk:o.col;
+    g+=`<path d="M146 222L152 196Q160 188 170 194L178 222Z" fill="${sl}" stroke="#0002"/>`;
+    g+=phone2D(ph,160,172,-8);
+    g+=`<path d="M150 196Q148 184 153 180L168 179Q174 182 172 194Q170 202 160 203Q151 203 150 196Z" fill="${sk}" stroke="${tint(sk,.75)}" stroke-width=".8"/><path d="M150 186Q145 178 148 172Q151 170 153 175L155 182" fill="${sk}" stroke="${tint(sk,.75)}" stroke-width=".8"/>`}
+  return g?s.replace(/<\/svg>$/,g+'</svg>'):s}}
+
+/* 3D avatar: phone in the right hand, chain with a card pendant */
+const ccTex={};
+function cardTexture(v,mat){if(!v)return;if(ccTex[v]){mat.map=ccTex[v];mat.needsUpdate=true;return}
+  const img=new Image();img.onload=()=>{const c=cv(250,350),g=c.getContext('2d');g.drawImage(img,0,0,250,350);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;ccTex[v]=t;mat.map=t;mat.color=new THREE.Color('#ffffff');mat.needsUpdate=true};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ccSvg(v,250).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}
+{const bf=buildFigure;buildFigure=function(){bf();const T=THREE,m=S.me,fig=R3.fig;if(!fig)return;
+  const M=(c,o={})=>new T.MeshStandardMaterial({color:new T.Color(c),roughness:o.r??.5,metalness:o.m??0,emissive:new T.Color(o.e||'#000000'),emissiveIntensity:o.ei||0});
+  const add=(geo,mat,p,rt=[0,0,0],par=fig)=>{const me=new T.Mesh(geo,mat);me.position.set(...p);me.rotation.set(...rt);me.castShadow=true;par.add(me);return me};
+  if(m.neck==='cchain'&&S.own.cchain){const gold=M('#e9b92f',{m:.95,r:.18});
+    for(let j=0;j<44;j++){const a=Math.PI*2*j/44;add(new T.TorusGeometry(.0075,.0028,6,12),gold,[Math.cos(a)*.086,1.445+Math.sin(a)*.086*Math.sin(.75),.03+Math.sin(a)*.086*Math.cos(.75)*.8],[0,a,j%2?Math.PI/2:0])}
+    const pg=new T.Group();pg.position.set(0,1.335,.118);pg.rotation.set(-.12,0,0);fig.add(pg);
+    add(new T.TorusGeometry(.009,.0028,8,16),gold,[0,.048,0],[0,0,0],pg);
+    add(new T.BoxGeometry(.062,.084,.006),gold,[0,0,-.002],[0,0,0],pg);
+    const fm=new T.MeshStandardMaterial({color:new T.Color('#222'),roughness:.35,metalness:.1});add(new T.PlaneGeometry(.054,.0756),fm,[0,0,.0012],[0,0,0],pg);cardTexture(ccCard(),fm);
+    add(new T.BoxGeometry(.066,.088,.002),M('#cfeeff',{r:.05,m:.1}),[0,0,-.0062],[0,0,0],pg)}
+  const ph=m.hand&&S.own[m.hand]?ITEMS[m.hand]:null;
+  if(ph){const g=new T.Group();g.position.set(-.262,.80,.075);g.rotation.set(-.25,.25,.12);fig.add(g);
+    const body=M(ph.col,{m:['pro','game'].includes(ph.st)?.75:.2,r:.3}),w=ph.st==='fold'?.07:ph.st==='flip'?.04:.044,hh=ph.st==='flip'?.075:.092;
+    add(new T.BoxGeometry(w,hh,.008),body,[0,0,0],[0,0,0],g);
+    add(new T.PlaneGeometry(w*.88,hh*.9),M('#0d1522',{e:ph.st==='game'?'#c43b2f':'#2f63c8',ei:.35,r:.1}),[0,0,.0042],[0,0,0],g);
+    add(new T.CylinderGeometry(.005,.005,.003,16),M('#111',{m:.5}),[w*.28,hh*.38,-.0055],[Math.PI/2,0,0],g);
+    if(ph.sparkle)for(let k=0;k<12;k++)add(new T.OctahedronGeometry(.003),M('#ffffff',{e:'#bfe6ff',ei:.6}),[(k%2?1:-1)*w/2,(k/11-.5)*hh,0],[0,0,0],g)}}}
+
+/* ---------- 4. unlock checks ---------- */
+function drgCheck(){if(!S.empire||!S.tc)return;if(!S.drg)S.drg={};let nw=-1;
+  SETS.forEach(s=>{if(!S.drg[s.id]&&masterSet(s.id)){S.drg[s.id]=Date.now();nw=s.id}});
+  if(nw>=0){toast('Master set complete! You unlocked '+DRG[nw].n+', a 1 of 1 dragon card');if(!ui.sheet){ui.sheet={t:'drg',s:nw,nw:1};renderSheet()}save()}
+  if(!S.ccUnl&&ccReady()){S.ccUnl=Date.now();syncCC();toast('Every Craydons card collected! The master chain is unlocked');if(!ui.sheet||ui.sheet.t==='drg'){ui.sheet={t:'ccnew'};renderSheet()}save()}}
+setInterval(()=>{try{drgCheck()}catch(e){}},1500);
+
+/* ---------- 5. views and sheets ---------- */
+function drgBlock(s){const have=setHave(s),own=drgOwned(s),D=DRG[s];
+  return `<div class="card drgc"><div class="drgrow"><button class="drgthumb" data-act="drgview" data-v="${s}" aria-label="View ${D.n}">${dragonSvg(s,104,false,!own)}</button><div class="grow"><span class="tag" style="color:${D.p.g};background:#0006">✦ Dragon reward</span><h3 style="margin-top:6px">${D.n}</h3>
+   <p class="sub">${own?'Unlocked. A 1 of 1 ultra rare that can never be sold.':'Collect all 100 cards in '+SETS[s].name+' to unlock this 1 of 1 ultra rare. It can never be sold.'}</p>
+   ${own?'':`<div class="bar" style="margin:8px 0 4px"><i style="width:${have}%"></i></div><small class="sub">${have}/100 cards</small>`}
+   <button class="btn ghost" style="margin-top:8px" data-act="drgview" data-v="${s}">View card</button></div></div></div>`}
+function chainBlock(){const d=SETS.filter(s=>drgOwned(s.id)).length,c=clsHave();
+  return `<div class="card drgc"><div class="row"><div class="grow"><span class="tag" style="color:#f0b90b;background:#0006">♛ Master chain</span><h3 style="margin-top:6px">Craydons master chain</h3>
+   <p class="sub">${S.ccUnl?'Unlocked forever. Wear it in Clothes and hang any Craydons card on it, even after you sell your empire.':'Collect every Craydons card to unlock a gold chain for your avatar that shows off your favourite card.'}</p></div></div>
+   <div class="drgmini">${SETS.map(s=>`<button data-act="drgview" data-v="${s.id}" aria-label="${DRG[s.id].n}">${dragonSvg(s.id,46,false,!drgOwned(s.id))}</button>`).join('')}</div>
+   ${S.ccUnl?`<button class="btn" style="width:100%;margin-top:10px" data-act="ccpick">Choose the card on your chain</button>`:`<div class="stats" style="margin-top:10px"><div class="stat"><small>Dragons</small><b>${d}/6</b></div><div class="stat"><small>Classics owned</small><b>${c}/${clsTot}</b></div></div>`}</div>`}
+{const vc=vCards;vCards=function(){let o=vc();if((ui.cv||'shop')!=='track')return o;const sel=ui.tcs??0,k=o.lastIndexOf('<div class="card"><div class="row"><div class="grow"><h3>');
+  const blk=(sel>=0?drgBlock(sel):'')+chainBlock();return k<0?o+blk:o.slice(0,k)+blk+o.slice(k)}}
+vClothes=function(){
+  const groups=[['outfit','Outfits'],['hand','Phones'],['eyes','Eyewear'],['neck','Jewellery'],['head','Headwear']];
+  return groups.map(([sl,t])=>`<div class="card"><h3>${t}</h3>${sl==='hand'?'<p class="sub">Your avatar holds it in their hand.</p>':''}<div class="list">${WEAR.filter(w=>w.slot===sl).map(w=>{const own=S.own[w.id],on=S.me[sl]===w.id;
+    if(w.cc){return `<div class="li ccli"><div class="mono" style="background:linear-gradient(135deg,#fff6c8,#e9b92f 40%,#8a5a12);color:#2a1a04">♛</div><div class="grow"><b>${w.name}</b><small>${own?'Showing: '+esc(ccName(ccCard())):'Collect every Craydons card to unlock'}</small></div>${!own?'<span class="tag">Locked</span>':`<button class="btn ghost" data-act="ccpick">Card</button>`+(on?`<button class="btn ghost" data-act="wear" data-id="${w.id}">Take off</button>`:`<button class="btn" data-act="wear" data-id="${w.id}">Wear</button>`)}</div>`}
+    return `<div class="li"><div class="mono" style="background:${w.col};color:${parseInt(w.col.slice(1,3),16)>170?'#13201a':'#fff'}">${w.brand.split(' ').map(x=>x[0]).join('').slice(0,2)}</div><div class="grow"><b>${w.name}</b><small class="money">${w.brand}${w.iap?' · Shop exclusive':w.price?' · '+fmt(w.price):''}</small></div>${!own&&w.iap?'<span class="tag" style="color:var(--brand);background:var(--soft)">In Shop</span>':!own?`<button class="btn" data-act="buyItem" data-id="${w.id}" ${S.cash<w.price?'disabled':''}>Buy</button>`:on?(sl==='outfit'?'<span class="tag">Wearing</span>':`<button class="btn ghost" data-act="wear" data-id="${w.id}">${sl==='hand'?'Put away':'Take off'}</button>`):`<button class="btn ghost" data-act="wear" data-id="${w.id}">${sl==='hand'?'Hold':'Wear'}</button>`}</div>`}).join('')}</div></div>`).join('');
+};
+function sheetDrg(el,s,nw){const own=drgOwned(s),D=DRG[s],have=setHave(s);
+  el.innerHTML=`${nw?`<div class="newsh" style="text-align:center"><span class="tag" style="color:${D.p.g};background:#0006">Master set complete</span></div>`:''}<div class="bigcard drgbig">${dragonSvg(s,250,true,!own)}</div>
+  <h3 style="text-align:center;margin-top:10px">${D.n}</h3><p class="sub" style="text-align:center">${D.t} · ${SETS[s].name} · Dragon ultra rare 1 of 1</p>
+  <div class="stats" style="margin-top:10px"><div class="stat"><small>Status</small><b>${own?'Unlocked':'Locked'}</b></div><div class="stat"><small>Value</small><b>Priceless</b></div><div class="stat"><small>${own?'Unlocked':'Master set'}</small><b>${own?new Date(S.drg[s]).toLocaleDateString():have+'/100'}</b></div></div>
+  <p class="sub" style="margin:8px 0">${own?'This card can never be sold. It stays with you when you sell your empire.':'Own every card in '+SETS[s].name+' at the same time to unlock it. Once unlocked it is yours forever, even after you sell your empire.'}</p>
+  ${own&&S.ccUnl?`<button class="btn" style="width:100%" data-act="ccset" data-v="d${s}">Wear on my chain</button>`:''}
+  <button class="btn ghost" style="width:100%;margin-top:10px" data-act="close">Close</button>`}
+function sheetCCPick(el){const tab=ui.ccTab??'d',pg=ui.ccPg||1,cur=ccCard();
+  const list=tab==='d'?SETS.filter(s=>drgOwned(s.id)).map(s=>'d'+s.id):TC.filter(c=>c.set===+tab).sort((a,b)=>'KISXHRUC'.indexOf(a.r)-'KISXHRUC'.indexOf(b.r)||a.num-b.num).map(c=>'c'+c.i),show=list.slice(0,pg*24);
+  el.innerHTML=`<h3>Card on your chain</h3><p class="sub" style="margin:4px 0 10px">You collected every Craydons card, so all of them are yours to display forever, even after you sell your empire.</p>
+  <div class="chips scroll">${[['d','Dragons'],...SETS.map(s=>[String(s.id),s.name]),['-1','♛ Classics']].map(([k,n])=>`<button class="${tab===k?'on':''}" data-act="cctab" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="ccgrid">${show.map(v=>`<button class="${v===cur?'on':''}" data-act="ccset" data-v="${v}">${ccSvg(v,96)}<small>${esc(ccName(v))}</small></button>`).join('')}</div>
+  ${list.length>show.length?`<button class="btn ghost" style="width:100%;margin-top:10px" data-act="ccmore">Show more (${list.length-show.length} left)</button>`:''}
+  <button class="btn ghost" style="width:100%;margin-top:12px" data-act="close">Close</button>`}
+function sheetCCNew(el){el.innerHTML=`<div class="newsh" style="text-align:center"><span class="tag">Unlocked</span><h3 style="margin-top:8px">Craydons master chain</h3><p class="sub">You collected every Craydons card. Your avatar can now wear a solid gold chain with any Craydons card hanging from it. Every card stays available for your chain forever, even after you sell your empire.</p></div>
+  <div class="bigcard" style="display:flex;justify-content:center">${(()=>{const real=S.me;S.me={...real,neck:'cchain'};try{return avatarSvg(200)}finally{S.me=real}})()}</div>
+  <button class="btn" style="width:100%;margin-top:10px" data-act="ccwear">Wear it now</button><button class="btn ghost" style="width:100%;margin-top:8px" data-act="close">Later</button>`}
+{const sv=sheetV2;sheetV2=function(el){const s=ui.sheet;if(!s)return sv(el);
+  const k=s.t==='drg'?'drg'+s.s+(s.nw?'n':''):s.t==='ccpick'?'ccp'+(S.me.cc||'')+(ui.ccTab??'d')+(ui.ccPg||1):s.t==='ccnew'?'ccn':null;
+  if(k){if(el.dataset.k===k)return 1;el.dataset.k=k;const bd=$('#sheetBody');if(s.t==='drg')sheetDrg(bd,s.s,s.nw);else if(s.t==='ccpick')sheetCCPick(bd);else sheetCCNew(bd);return 1}
+  return sv(el)}}
+Object.assign(A,{
+  drgview:d=>{ui.sheet={t:'drg',s:+d.v};renderSheet();return 'nosave'},
+  cctab:d=>{ui.ccTab=d.v;ui.ccPg=1;renderSheet();return 'nosave'},
+  ccmore:()=>{ui.ccPg=(ui.ccPg||1)+1;renderSheet();return 'nosave'},
+  ccpick:()=>{if(!S.ccUnl)return 'nosave';ui.ccPg=1;ui.sheet={t:'ccpick'};renderSheet();return 'nosave'},
+  ccset:d=>{if(!S.ccUnl)return;const v=d.v;if(v[0]==='d'?!drgOwned(+v.slice(1)):!TC[+v.slice(1)])return;S.me.cc=v;S.me.neck='cchain';toast(ccName(v)+' is now on your chain');ui.sheet=null;renderSheet();render()},
+  ccwear:()=>{if(!S.ccUnl)return;syncCC();S.me.neck='cchain';if(!S.me.cc)S.me.cc=ccCard();ui.sheet=null;renderSheet();ui.view='you';ui.you='room';render()}
+});
+
+/* ---------- 6. what's new ---------- */
+NEWS.length=0;NEWS.push(['Dragon cards','Complete a Craydons master set to unlock that set’s 1 of 1 dragon card. Six to find, none can be sold.'],['Craydons master chain','Collect every Craydons card to unlock a gold chain that shows any card on your avatar, forever, even after selling your empire.'],['Phones','Buy 10 phones for your avatar, from a flip phone to a diamond-encrusted one.'],['Name your businesses','Tap Rename on any business you own to give it your own name.'],['Tournament prizes','1st place wins 10 minutes of income, 2nd 5, 3rd 3 and everyone else 1.'],['Selling your empire','Every business you can open must be at 100% before you can sell.']);
+syncCC();
+
 /* ---------- loop ---------- */
 {const now=Date.now();
  let offG=0;if(S.nextPay<now){const n=Math.min(Math.floor((now-S.nextPay)/1000)+1,3600),g=income()/60*n*offRate();earn(g);offG+=n>2?g:0;S.nextPay=now+1000}
@@ -2536,7 +2783,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796027576';
+(function(){const BUILD='1796029151';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
