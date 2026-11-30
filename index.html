@@ -462,7 +462,7 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
     <div class="tbar"><button class="ib" data-act="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i class="dot" id="menuDot" hidden></i></button>
       <button class="srch" data-act="search"><span>Search</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
       <button class="ib" data-act="inbox" aria-label="Notifications"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><i class="dot" id="notiDot" hidden></i></button>
-      <button class="ib" data-act="hq" data-v="mis" aria-label="Missions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg></button>
+      <button class="ib" data-act="hq" data-v="mis" aria-label="Achievements"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg></button>
       <button class="ib hbtn" data-act="nav" data-v="shop" aria-label="Shop"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></button></div>
     <div class="hbal"><div class="hl">Cash Balance (USD) <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 14l5-5 5 5"/></svg></div>
       <div class="brow"><div id="cash" class="money">$0</div><button class="btn y" data-act="addfunds">Add Funds</button></div>
@@ -498,9 +498,9 @@ const RIGS=[['Bass Strait',5e6,'#2b3a42'],['Timor Sea',12e6,'#34505c'],['North W
 const ARMS=[['Body armour',50e6,'#4a5563'],['Surveillance drones',120e6,'#3b6fd8'],['Radar systems',300e6,'#2f7d5b'],['Armoured vehicles',750e6,'#5b6b3a'],['Missile defence',1.8e9,'#a33a4f'],['Fighter jets',4.5e9,'#1f2a36'],['Naval destroyers',11e9,'#34505c'],['Satellites',28e9,'#6b5bb8']];
 const LINES={casino:{title:'Tycoon Casinos',unit:'casino',lines:CASINOS},market:{title:'FreshCo Supermarket',unit:'aisle',lines:AISLES},oil:{title:'Deepwell Oil',unit:'rig',lines:RIGS},def:{title:'Ironclad Defence',unit:'product line',lines:ARMS}};
 const AMAX=50,AG=1.1;
-const AGC=1.115;const lInc=(b,i)=>LINES[b].lines[i][1]*0.08*(b==='oil'?S.oil.p/80:1);
+const AGC=1.115;const lInc=(b,i)=>LINES[b].lines[i][1]*0.1*(b==='oil'?S.oil.p/80:1);
 const aCost=(b,i,l)=>nice(LINES[b].lines[i][1]*AGC**l);const aNext=(b,i,l)=>lInc(b,i)*AG**l;const aTot=(b,i,l)=>lInc(b,i)*(AG**l-1)/(AG-1);
-const TOBMAX=25;const tobCost=n=>nice(2000*1.15**n);const tobInc=n=>tobCost(n)*0.08;
+const TOBMAX=25;const tobCost=n=>nice(2000*1.15**n);const tobInc=n=>tobCost(n)*0.1;
 const TOBP=[['Rolling papers','Feather'],['Rolling papers','Kestrel'],['Rolling papers','Origami'],['Pre-rolls','Harbour Rolls'],['Pre-rolls','Ember'],['Pre-rolls','Dusk'],['Cigarettes','Corsa'],['Cigarettes','Ridgeway'],['Cigarettes','Brighton'],['Cigarettes','Sterling'],['Vapes','Cloudline'],['Vapes','Nimbus'],['Vapes','Volt Vapor'],['Vapes','Mistral']].map(([c,b],k)=>({c,b,cost:nice(1500*1.75**k)}));
 const TOBC={'Rolling papers':'#c98a3d','Pre-rolls':'#8a4a1f','Cigarettes':'#4a5563','Vapes':'#3b6fd8'};
 /* brand bonuses grow with each brand; the full chain with every brand stocked earns about $500K/min */
@@ -788,7 +788,7 @@ function vTob(){
   const n=T.n,m=tobMult(),got=T.p.filter(Boolean).length,all=got===TOBP.length;
   return `<div class="card row"><div class="grow"><h3>Corner Leaf Tobacconists</h3><p class="sub">${n} of ${TOBMAX} stores open · products ×${m.toFixed(2)} · hold to keep opening</p></div><span class="tag money">${pm(inc.tob())}</span></div>
   ${n<TOBMAX?`<div class="card row"><div class="mono" style="background:#8a4a1f">${n+1}</div><div class="grow"><b>Next store: ${SUBS[n]}</b><small class="sub money" style="display:block">+${pm(tobInc(n)*m)}</small></div><button class="btn" data-act="tob" ${S.cash<tobCost(n)?'disabled':''}>Open ${fmt(tobCost(n))}</button></div>`:'<div class="card"><h3>Every store is open</h3><p class="sub">Your chain covers all 25 suburbs.</p></div>'}
-  <div class="card"><div class="row"><div class="grow"><h3>Product range</h3><p class="sub">Each brand boosts every store's income, and pricier brands boost more. Stock all ${TOBP.length} and the whole chain earns ×3. A fully maxed chain makes about $200K/min.</p></div><div style="text-align:right"><div class="big" style="font-size:32px">×${m.toFixed(2)}</div><small class="sub">${got}/${TOBP.length} stocked</small></div></div>
+  <div class="card"><div class="row"><div class="grow"><h3>Product range</h3><p class="sub">Each brand boosts every store's income, and pricier brands boost more. Stock all ${TOBP.length} and the whole chain earns ×3. A fully maxed chain makes about $250K/min.</p></div><div style="text-align:right"><div class="big" style="font-size:32px">×${m.toFixed(2)}</div><small class="sub">${got}/${TOBP.length} stocked</small></div></div>
   <div class="bar" style="margin-top:10px"><i style="width:${got/TOBP.length*100}%;${all?'background:var(--gold)':''}"></i></div>
   <div class="list" style="margin-top:6px">${TOBP.map((p,k)=>`<div class="li"><div class="mono" style="background:${TOBC[p.c]}">${p.b.slice(0,2).toUpperCase()}</div><div class="grow"><b>${p.b}</b><small class="money">${p.c} · +${pct(TOBB[k])} all stores</small></div>${T.p[k]?'<span class="tag">Stocked</span>':`<button class="btn" data-act="tp" data-i="${k}" ${S.cash<p.cost?'disabled':''}>Stock ${fmt(p.cost)}</button>`}</div>`).join('')}</div></div>
   ${n?`<div class="card"><h3>Your stores</h3><div class="list">${Array.from({length:n},(_,k)=>`<div class="li"><div class="mono" style="background:#6b3f12">${k+1}</div><div class="grow"><b>${SUBS[k]}</b><small class="money">${pm(tobInc(k)*m)}</small></div></div>`).reverse().join('')}</div></div>`:''}`;
@@ -1911,8 +1911,8 @@ if(S.ach&&S.ach.pres1&&!S.fixPres1){S.cash=0;S.fixPres1=1}
 if((S.pres||0)>=1&&!S.fixPres2){/* sold under an older version that let cards, items or cash carry over: redo the sale properly */
   const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});const me={...S.me};['outfit','eyes','neck','head'].forEach(k=>{if(me[k]&&!paid[me[k]])me[k]=k==='outfit'?'tee':''});
   const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
-  S=Object.assign(fresh(),keep);g2();S.cash=0;S.bots=[];S.tlog=[];save();
-  setTimeout(()=>toast('Your last empire sale carried over money it shouldn\u2019t have. It has been redone: claim your $5,000 in Missions.'),1200)}
+  S=Object.assign(fresh(),keep);g2();S.cash=5000;S.bots=[];S.tlog=[];save();
+  setTimeout(()=>toast('Your last empire sale carried over money it shouldn\u2019t have. It has been redone and you restart with $5,000.'),1200)}
 const fxMul=k=>S.fx.reduce((a,f)=>a*(f.until>Date.now()&&(f.k==='all'||f.k===k)?f.m:1),1);
 function bizMul(k){return (S.mgr[k]?MGRR[S.mgr[k]-1][1]:1)*(1+.25*(S.exp[k]||0))*fxMul(k)}
 const legacyMult=()=>1+.1*(S.pres||0);
@@ -1941,9 +1941,9 @@ const MIS=[['tap1','Tap 100 times',()=>[S.taps,100],1e3],['auto','Buy an autocli
   ['gamb','Play 50 casino games',()=>[(S.gs&&S.gs.played)||0,50],1e5],['mgr','Hire 5 managers',()=>[Object.keys(S.mgr).length,5],1e8],['exp','Buy 10 expansions',()=>[Object.values(S.exp).reduce((a,b)=>a+b,0),10],1e8],
   ['rv1','Beat your first rival',()=>[S.rv.lvl,1],1e6],['rv2','Beat 5 rivals',()=>[S.rv.lvl,5],1e10],['coll','Complete a collection',()=>[COLL.filter(c=>{const[v,t]=c[2]();return v>=t}).length,1],1e9],
   ['daily7','Log in 7 days in a row',()=>[S.daily.best,7],1e7],
-  ['reb','Sell your empire (pays every time)',()=>[(S.pres||0)>(S.rebClaimed||0)?1:0,1],5000]];
-const misRew=m=>m[0]==='reb'?5000:(S.pres||0)>0?Math.round((income()+autoRate())*0.8):Math.round(Math.max(m[3]*0.4,(income()+autoRate())*0.8));
-const misState=m=>{if(m[0]==='reb')return (S.pres||0)>(S.rebClaimed||0)?'ready':(S.pres?'done':'open');if(S.ach[m[0]])return 'done';const[v,t]=m[2]();return v>=t?'ready':'open'};
+  ['reb1','Sell your empire',()=>[S.pres||0,1],0]];
+const misRew=m=>0;
+const misState=m=>{if(S.ach[m[0]])return 'done';const[v,t]=m[2]();return v>=t?'ready':'open'};
 const misReady=()=>MIS.filter(m=>misState(m)==='ready').length;
 /* ---------- daily ---------- */
 const dayStr=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -1992,10 +1992,10 @@ function doPrestige(){if(netWorth()<presNeed())return;
   const me={...S.me};['outfit','eyes','neck','head'].forEach(k=>{if(me[k]&&!paid[me[k]])me[k]=k==='outfit'?'tee':''});
   const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
   MIS.forEach(m=>{if(m[0]!=='reb'&&!S.ach[m[0]]){try{const[v,t]=m[2]();if(v>=t)S.ach[m[0]]=1}catch(e){}}});keep.ach=S.ach;
-  S=Object.assign(fresh(),keep);g2();S.cash=0;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. All income is now +'+Math.round((legacyMult()-1)*100)+'% forever. Claim your $5,000 in Missions')}
+  S=Object.assign(fresh(),keep);g2();S.cash=5000;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. You get $5,000 and all income is now +'+Math.round((legacyMult()-1)*100)+'% forever')}
 /* ---------- what's new ---------- */
 const VER=2;
-const NEWS=[['Sell your empire','Max out your empire, sell up and start again. Each sale gives $5,000 and +10% income forever.'],['Missions','Over 60 goals with cash rewards. Claim them in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them for a big prize, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
+const NEWS=[['Sell your empire','Max out your empire, sell up and start again. Each sale gives $5,000 and +10% income forever.'],['Achievements','Over 60 trophies to unlock in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them for a big prize, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
 function bootV2(){if(!S.empire){S.seenVer=VER;return}if((S.seenVer||0)<VER){ui.sheet={t:'news'};renderSheet()}else if(dailyReady()){ui.sheet={t:'daily'};renderSheet()}}
 /* ---------- sheets ---------- */
 function sheetV2(el){const s=ui.sheet;
@@ -2019,17 +2019,17 @@ function growthCard(b){if(!S[b].own||b==='team')return '';const m=S.mgr[b]||0,e=
   return `<div class="card"><div class="row"><div class="mono" style="background:#6b5bb8">${MGRN[b].split(' ').map(w=>w[0]).join('').slice(0,2)}</div><div class="grow"><b>${m?MGRR[m-1][0]+': '+MGRN[b]:'No manager'}</b><small class="sub" style="display:block">${m?'×'+MGRR[m-1][1]+' income':'Hire one for ×1.5 income'}${m<3?' · next: '+MGRR[m][0]+' ×'+MGRR[m][1]:''}</small></div>${m<3?`<button class="btn" data-act="mgr" data-b="${b}" ${S.cash<mgrCost(b,m)?'disabled':''}>${fmt(mgrCost(b,m))}</button>`:'<span class="tag">Top rank</span>'}</div>
   <h3 style="margin-top:14px">Expansions <small class="sub">${e}/5 · +${e*25}% income</small></h3><div class="list">${E.map((n,k)=>`<div class="li"><div class="rt ${k<e?'r4':'r1'}">${k+1}</div><div class="grow"><b>${n}</b><small>+25% ${BIZNAME[b]} income</small></div>${k<e?'<span class="tag">Built</span>':k===e?`<button class="btn" data-act="exp" data-b="${b}" ${S.cash<expCost(b,k)?'disabled':''}>${fmt(expCost(b,k))}</button>`:'<span class="sub">Locked</span>'}</div>`).join('')}</div></div>`}
 const hqTiles=()=>{if(S.empire&&!S.rv.w)rvSpawn();const mr=misReady(),fx=fxLive(),cm=collMult(),nm=Object.keys(S.mgr).length;
-  return [['mis','Missions',mr?mr+' to claim':MIS.filter(m=>S.ach[m[0]]).length+'/'+MIS.length+' done',mr],['daily','Daily reward',dailyReady()?'Ready to claim':'Streak '+S.daily.streak,dailyReady()],['rival','Rival',S.rv.w?(netWorth()/S.rv.w*100).toFixed(0)+'% of '+rvName().split(' ')[0]:'—',0],['mgr','Managers',nm+' hired',0],['coll','Collections','+'+Math.round((cm-1)*100)+'% income',0],['pres','Legacy',(S.pres||0)+' sales · +'+Math.round((legacyMult()-1)*100)+'% income',netWorth()>=presNeed()]]};
+  return [['mis','Achievements',mr?mr+' to claim':MIS.filter(m=>S.ach[m[0]]).length+'/'+MIS.length+' done',mr],['daily','Daily reward',dailyReady()?'Ready to claim':'Streak '+S.daily.streak,dailyReady()],['rival','Rival',S.rv.w?(netWorth()/S.rv.w*100).toFixed(0)+'% of '+rvName().split(' ')[0]:'—',0],['mgr','Managers',nm+' hired',0],['coll','Collections','+'+Math.round((cm-1)*100)+'% income',0],['pres','Legacy',(S.pres||0)+' sales · +'+Math.round((legacyMult()-1)*100)+'% income',netWorth()>=presNeed()]]};
 function vHomeHQ(){const fx=fxLive(),q=S.evq&&EVS.find(x=>x.id===S.evq.id);
   return `${q?`<button class="card evbanner" data-act="evopen"><b>${q.t}</b><span>Tap to respond</span></button>`:''}${fx.map(f=>`<div class="card fxline"><span class="tag">Live</span><b class="grow">${f.txt}</b><span class="sub">${Math.ceil((f.until-Date.now())/1000)}s</span></div>`).join('')}
   <div class="card"><div class="row"><h3 class="grow">Headquarters</h3><span class="sub">Empire ${pctTxt(empirePct())} complete</span></div><div class="hqgrid">${hqTiles().map(([k,n,s,hot])=>`<button class="hqt ${hot?'hot':''}" data-act="hq" data-v="${k}"><b>${n}</b><small>${s}</small></button>`).join('')}</div></div>`}
-function vHQ(){const t=ui.hq||'mis',tabs=[['mis','Missions'],['rival','Rival'],['mgr','Managers'],['coll','Collections'],['pres','Legacy']];
+function vHQ(){const t=ui.hq||'mis',tabs=[['mis','Achievements'],['rival','Rival'],['mgr','Managers'],['coll','Collections'],['pres','Legacy']];
   const head=`<div class="row" style="margin-bottom:10px"><button class="btn ghost" data-act="nav" data-v="home">‹ Office</button><h3 class="grow" style="text-align:right">Headquarters</h3></div><div class="tabs scroll">${tabs.map(([k,n])=>`<button class="${t===k?'on':''}" data-act="hq" data-v="${k}">${n}${k==='mis'&&misReady()?' <small>'+misReady()+'</small>':''}</button>`).join('')}</div>`;
   let b='';
   if(t==='mis'){const order={ready:0,open:1,done:2},list=MIS.map(m=>({m,s:misState(m)})).sort((a,c)=>order[a.s]-order[c.s]);
     b=`<div class="card row"><div class="grow"><h3>Daily reward</h3><p class="sub">${dailyReady()?'Day '+dailyNextStreak()+' reward is waiting':'Claimed today · streak '+S.daily.streak+' (best '+S.daily.best+')'}</p></div>${dailyReady()?'<button class="btn" data-act="dailyopen">Open</button>':'<span class="tag">Done</span>'}</div>
-    <div class="card"><h3>Missions <small class="sub">${MIS.filter(m=>S.ach[m[0]]).length}/${MIS.length}</small></h3><div class="list">${list.map(({m,s})=>{const[v,tg]=m[2](),p=Math.min(1,v/tg);
-      return `<div class="li"><div class="grow"><b>${m[1]}</b><small class="money">Reward ${fmt(misRew(m))}</small>${s==='open'?`<div class="bar mini"><i style="width:${p*100}%"></i></div>`:''}</div>${s==='ready'?`<button class="btn" data-act="claim" data-id="${m[0]}">Claim</button>`:s==='done'?'<span class="tag">Done</span>':`<span class="sub">${Math.floor(p*100)}%</span>`}</div>`}).join('')}</div></div>`}
+    <div class="card"><h3>Achievements <small class="sub">${MIS.filter(m=>S.ach[m[0]]).length}/${MIS.length}</small></h3><div class="list">${list.map(({m,s})=>{const[v,tg]=m[2](),p=Math.min(1,v/tg);
+      return `<div class="li"><div class="grow"><b>${m[1]}</b><small class="sub">${s==='done'?'Unlocked':'Achievement'}</small>${s==='open'?`<div class="bar mini"><i style="width:${p*100}%"></i></div>`:''}</div>${s==='ready'?`<button class="btn" data-act="claim" data-id="${m[0]}">Unlock</button>`:s==='done'?'<span class="tag">Done</span>':`<span class="sub">${Math.floor(p*100)}%</span>`}</div>`}).join('')}</div></div>`}
   if(t==='rival'){if(!S.rv.w)rvSpawn();const me=netWorth(),w=S.rv.w||1,p=Math.min(1,me/w);
     b=`<div class="card"><div class="row"><div class="mono" style="background:#c0263b">${rvName().split(' ').map(x=>x[0]).join('').slice(0,2)}</div><div class="grow"><h3>${esc(rvName())}</h3><p class="sub">Rival #${S.rv.lvl+1} · earns more the bigger you get</p></div></div>
     <div class="stats"><div class="stat"><small>Their net worth</small><b>${fmt(w)}</b></div><div class="stat"><small>Yours</small><b>${fmt(me)}</b></div><div class="stat"><small>Prize</small><b>${fmt(Math.max(2000,(income()+autoRate())*20*(S.rv.lvl+1)))}</b></div></div>
@@ -2038,7 +2038,7 @@ function vHQ(){const t=ui.hq||'mis',tabs=[['mis','Missions'],['rival','Rival'],[
   if(t==='coll')b=`<div class="card"><h3>Collections <small class="sub">+${Math.round((collMult()-1)*100)}% income</small></h3><p class="sub">Each completed collection gives a permanent bonus to all income.</p><div class="list">${COLL.map(([n,d,f,bo])=>{const[v,tg]=f(),ok=v>=tg;return `<div class="li"><div class="grow"><b>${n}</b><small>${d} · +${bo*100}% income</small><div class="bar mini"><i style="width:${Math.min(1,v/tg)*100}%;${ok?'background:var(--gold)':''}"></i></div></div>${ok?'<span class="tag">Complete</span>':`<span class="sub">${v}/${tg}</span>`}</div>`}).join('')}</div></div>`;
   if(t==='pres'){const nw=netWorth(),need=presNeed(),ok=nw>=need;
     b=`<div class="card"><div class="row"><div class="grow"><h3>Legacy</h3><p class="sub">${S.pres||0} empire${(S.pres||0)===1?'':'s'} sold · +10% income each</p></div><div style="text-align:right"><div class="big" style="font-size:30px">×${legacyMult().toFixed(2)}</div><small class="sub">income forever</small></div></div></div>
-    <div class="card"><h3>Sell your empire</h3><p class="sub" style="margin:6px 0 10px">Start again from scratch. Each sale gives you $5,000 (claim it in Missions) and +10% to all income, forever. Everything else resets to zero: cash, businesses, property, stocks, crypto, cards, cars, jets, homes and clothes. You keep your look, completed missions and shop purchases.</p>
+    <div class="card"><h3>Sell your empire</h3><p class="sub" style="margin:6px 0 10px">Start again from scratch. Each sale gives you $5,000 to restart with and +10% to all income, forever. Everything else resets to zero: cash, businesses, property, stocks, crypto, cards, cars, jets, homes and clothes. You keep your look, completed missions and shop purchases.</p>
     <div class="stats"><div class="stat"><small>Needed</small><b>${fmt(need)}</b></div><div class="stat"><small>Your net worth</small><b>${fmt(nw)}</b></div><div class="stat"><small>Income bonus after</small><b>+${Math.round(.1*((S.pres||0)+1)*100)}%</b></div></div>
     <div class="bar" style="margin:12px 0"><i style="width:${Math.min(1,nw/need)*100}%"></i></div><button class="btn" style="width:100%" data-act="presask" ${ok?'':'disabled'}>${ok?'Sell my empire':'Reach '+fmt(need)+' to sell'}</button></div>`}
   return head+b}
@@ -2048,7 +2048,7 @@ Object.assign(A,{
   newsok:()=>{S.seenVer=VER;ui.sheet=dailyReady()?{t:'daily'}:null;renderSheet()},
   dailyopen:()=>{ui.sheet={t:'daily'};renderSheet()},
   dailygo:()=>{if(!dailyReady())return;const n=dailyNextStreak(),r=dailyRew(n);S.daily.streak=n;S.daily.best=Math.max(S.daily.best,n);S.daily.last=dayStr();earn(r);ui.sheet=null;toast('Day '+n+' reward: +'+fmt(r));render()},
-  claim:d=>{const m=MIS.find(x=>x[0]===d.id);if(!m||misState(m)!=='ready')return;const r=misRew(m);if(m[0]==='reb')S.rebClaimed=S.pres;else S.ach[m[0]]=1;earn(r);toast(m[1]+': +'+fmt(r));render()},
+  claim:d=>{const m=MIS.find(x=>x[0]===d.id);if(!m||misState(m)!=='ready')return;S.ach[m[0]]=1;toast('Achievement unlocked: '+m[1]);render()},
   mgr:d=>{const b=d.b,m=S.mgr[b]||0;if(m>=3||!S[b].own)return;if(spend(mgrCost(b,m))){S.mgr[b]=m+1;toast(MGRN[b]+' is now '+MGRR[m][0]+' · ×'+MGRR[m][1]);render()}},
   exp:d=>{const b=d.b,e=S.exp[b]||0;if(e>=5)return;if(spend(expCost(b,e))){S.exp[b]=e+1;toast(EXPN[b][e]+' built: +25% income');render()}},
   evopen:()=>{ui.sheet={t:'event'};renderSheet()},
@@ -2106,7 +2106,7 @@ function hdr3(){const t=$('#top');if(!t)return;t.classList.toggle('compact',ui.v
   const map={hq:'home',shop:'home'},v=map[ui.view]||ui.view;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   const nd=$('#notiDot');if(nd)nd.hidden=!(misReady()||dailyReady()||S.evq);const mb=$('#menuDot');if(mb)mb.hidden=!(netWorth()>=presNeed());pnlT=0}
 /* ---------- quick actions + home ---------- */
-const QA=()=>[['target','Missions','hq','mis',misReady()],['cal','Daily','hq','daily',dailyReady()],['tie','Managers','hq','mgr',0],['sword','Rival','hq','rival',0],['more','More','menu','',0]];
+const QA=()=>[['target','Trophies','hq','mis',misReady()],['cal','Daily','hq','daily',dailyReady()],['tie','Managers','hq','mgr',0],['sword','Rival','hq','rival',0],['more','More','menu','',0]];
 function vHome3(){const lv=S.tapLvl;
   return `<div class="qa">${QA().map(([ic,n,a,v,dot])=>`<button data-act="${a}" data-v="${v}"><span class="qi">${ico(ic,26)}${dot?'<i class="dot"></i>':''}</span><small>${n}</small></button>`).join('')}</div>
   <div id="homeHQ">${vHomeHQ()}</div>
@@ -2215,17 +2215,17 @@ function vAssetsOver(){const P=assetParts(),tot=P.reduce((a,p)=>a+p[1],0)||1,pn=
 /* ---------- menu, search, inbox ---------- */
 function sheetMenu(el){if(el.dataset.k==='menu')return;el.dataset.k='menu';
   $('#sheetBody').innerHTML=`<div class="mmenu"><div class="row" style="gap:12px;margin-bottom:14px"><div class="av" style="width:48px;height:48px;border-radius:50%">${avatarSvg(48,1)}</div><div class="grow"><b style="font-size:18px">${esc(S.empire||'My empire')}</b><small class="sub" style="display:block">${S.me.name?esc(S.me.name)+' · ':''}#${rankNow()} on the rich list${S.iap&&S.iap.vip?' · VIP':''}</small></div></div>
-  <div class="mgrid">${[['target','Missions','hq','mis'],['gift','Daily','hq','daily'],['tie','Managers','hq','mgr'],['sword','Rival','hq','rival'],['star','Collections','hq','coll'],['trophy','Legacy','hq','pres'],['bag','Shop','nav','shop'],['cards','Cards','goto','cards']].map(([i,n,a,v])=>`<button data-act="${a}" data-v="${v}">${ico(i,24)}<small>${n}</small></button>`).join('')}</div>
+  <div class="mgrid">${[['target','Trophies','hq','mis'],['gift','Daily','hq','daily'],['tie','Managers','hq','mgr'],['sword','Rival','hq','rival'],['star','Collections','hq','coll'],['trophy','Legacy','hq','pres'],['bag','Shop','nav','shop'],['cards','Cards','goto','cards']].map(([i,n,a,v])=>`<button data-act="${a}" data-v="${v}">${ico(i,24)}<small>${n}</small></button>`).join('')}</div>
   <div class="list" style="margin-top:12px"><button class="arow" data-act="newsopen">${ico('info',20)}<span class="grow">What's new</span><span class="sub">›</span></button><button class="arow" data-act="askReset">${ico('reset',20)}<span class="grow" style="color:var(--red)">Reset game</span><span class="sub">›</span></button></div></div>`}
 function srchItems(){const a=[];BIZK.forEach(b=>a.push([BIZNAME[b],'Business','biz:'+b]));STOCKS.forEach((s,i)=>a.push([s.n+' ('+s.t+')','Stock','st:'+i]));COINS.forEach((c,i)=>a.push([c.n+' ('+c.t+')','Crypto','cr:'+i]));
   PROPS.forEach((p,i)=>a.push([p.name+', '+p.sub,'Property','prop:'+i]));Object.entries(LIFE).forEach(([k,L])=>L.forEach(x=>a.push([x[0],k==='cars'?'Car':k==='jets'?'Jet':'Home','you:'+k])));
-  [['Slots','Casino','play:slots'],['Blackjack','Casino','play:bj'],['Baccarat','Casino','play:bac'],["Texas Hold'em",'Casino','play:th'],['Missions','Headquarters','hq:mis'],['Managers','Headquarters','hq:mgr'],['Rival','Headquarters','hq:rival'],['Collections','Headquarters','hq:coll'],['Sell your empire','Headquarters','hq:pres'],['Shop','Store','shop:'],['Trading cards','Cards','cards:']].forEach(x=>a.push(x));return a}
+  [['Slots','Casino','play:slots'],['Blackjack','Casino','play:bj'],['Baccarat','Casino','play:bac'],["Texas Hold'em",'Casino','play:th'],['Achievements','Headquarters','hq:mis'],['Managers','Headquarters','hq:mgr'],['Rival','Headquarters','hq:rival'],['Collections','Headquarters','hq:coll'],['Sell your empire','Headquarters','hq:pres'],['Shop','Store','shop:'],['Trading cards','Cards','cards:']].forEach(x=>a.push(x));return a}
 function sheetSearch(el){if(el.dataset.k==='srch')return;el.dataset.k='srch';$('#sheetBody').innerHTML=`<div class="srbox">${ico('search',18)}<input id="srIn" placeholder="Search businesses, stocks, coins, property" autocomplete="off"></div><div id="srRes" class="list"></div>`;
   const go=()=>{const q=($('#srIn').value||'').trim().toLowerCase(),r=q?srchItems().filter(x=>x[0].toLowerCase().includes(q)).slice(0,25):[];$('#srRes').innerHTML=q?(r.length?r.map(([n,t,g])=>`<button class="arow" data-act="sgo" data-v="${g}"><span class="grow">${esc(n)}</span><span class="sub">${t}</span></button>`).join(''):'<p class="sub" style="padding:12px 0">No matches</p>'):'<p class="sub" style="padding:12px 0">Try "oil", "BTC" or "penthouse"</p>'};
   $('#srIn').addEventListener('input',go);go();setTimeout(()=>$('#srIn').focus(),200)}
 function sheetInbox(el){const items=[];if(S.evq){const e=EVS.find(x=>x.id===S.evq.id);items.push(['bell','Event: '+e.t,'Tap to respond','evopen',''])}
   if(dailyReady())items.push(['gift','Daily reward ready','Day '+dailyNextStreak()+' streak','dailyopen',''])
-  if(misReady())items.push(['target',misReady()+' missions to claim','Collect your cash rewards','hq','mis']);
+  if(misReady())items.push(['target',misReady()+' achievements to unlock','Tap to collect your trophies','hq','mis']);
   fxLive().forEach(f=>items.push(['star',f.txt,Math.ceil((f.until-Date.now())/1000)+'s left','noop','']));
   if(netWorth()>=presNeed())items.push(['trophy','You can sell your empire','Get $5,000 and +10% income forever','hq','pres']);
   items.push(['sword','Rival: '+rvName(),fmt(Math.max(0,(S.rv.w||0)-netWorth()))+' ahead of you','hq','rival']);
@@ -2418,7 +2418,7 @@ Object.assign(A,{
 {const mk=A.botmake,cb=A.cbuyx,csx=A.csellx;A.botmake=()=>{calm();setTimeout(()=>{mk();const bb=$('#botbox');if(bb&&bb.scrollIntoView)bb.scrollIntoView({block:'nearest'})},60)};A.cbuyx=()=>{const v=($('#camt')||{}).value;calm();const r=cb();return r};A.csellx=()=>{calm();return csx()}}
 
 /* ===== v3.2: harder economy ===== */
-TAXIS.forEach(t=>t[2]=nice(t[2]*.4*.8));PLANES.forEach(t=>t[2]=nice(t[2]*.5*.8));
+TAXIS.forEach(t=>t[2]=nice(t[2]*.4));PLANES.forEach(t=>t[2]=nice(t[2]*.5));
 PROPS.forEach(p=>p.rent=nice(p.rent*.6));STOCKS.forEach(s=>s.y=s.y/2);
 /* ===== blackjack: 3D table with dealer Sharlene ===== */
 const SHARLENE=`<svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true"><defs><radialGradient id="shSk" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f3c9a8"/><stop offset="1" stop-color="#d9a07a"/></radialGradient><linearGradient id="shHr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a3420"/><stop offset="1" stop-color="#2e1a10"/></linearGradient></defs>
@@ -2517,7 +2517,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796016475';
+(function(){const BUILD='1796023467';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
