@@ -471,6 +471,20 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 @keyframes opsweep{to{transform:rotate(360deg)}}.sweep{animation:opsweep 3s linear infinite;transform-origin:0 0}
 @keyframes opblink{0%,100%{opacity:1}50%{opacity:.25}}.blink{animation:opblink 1.4s ease-in-out infinite}.neon{animation:opblink 2.6s ease-in-out infinite}
 @keyframes opball{0%{transform:translate(0,0)}25%{transform:translate(60px,-20px)}50%{transform:translate(-40px,25px)}75%{transform:translate(90px,15px)}100%{transform:translate(0,0)}}.ball{animation:opball 6s ease-in-out infinite}
+.tgl{flex:none;display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid var(--line,#ffffff22);background:var(--soft);color:var(--sub);font-weight:700;font-size:13px}.tgl i{width:34px;height:20px;border-radius:999px;background:#4a5563;position:relative;transition:background .2s}.tgl i::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}.tgl.on{color:var(--brand)}.tgl.on i{background:var(--brand)}.tgl.on i::after{transform:translateX(14px)}
+.seg.g5 button{font-size:12.5px;padding-left:2px;padding-right:2px;min-width:0}.rbtns{grid-template-columns:2fr 1fr 1fr}.rsp{width:100%}.rzero{display:grid}.rou3 .bjdealer{flex-wrap:wrap}.rhist{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:150px}.rhist i,.rres{font-style:normal}.rhist i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 10px "IBM Plex Sans",sans-serif;color:#fff}
+.rhist .r,.rres.r{background:#c0102a}.rhist .b,.rres.b{background:#15191d;box-shadow:inset 0 0 0 1px #fff3}.rhist .g,.rres.g{background:#0d8a4a}
+.roufelt{min-height:0;padding:14px 10px 26px}.rstage{position:relative;height:190px;margin:4px 0 6px;perspective:520px}
+.rwheel3{position:absolute;left:50%;top:0;width:230px;height:230px;margin-left:-115px;transform:rotateX(52deg);transform-origin:50% 40%}.rsvg{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 14px #000b)}
+.rshadow{position:absolute;inset:6%;border-radius:50%;background:#000;filter:blur(14px);transform:translateZ(-20px);opacity:.6}
+.rres{position:absolute;right:4px;top:6px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;align-content:center;color:#fff;border:3px solid #e9b92f;box-shadow:0 6px 14px #0009;animation:rpop .4s ease-out}.rres b{font:800 22px Georgia,serif;line-height:1}.rres small{font-size:9px;opacity:.85}
+@keyframes rpop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.rlay{display:grid;grid-template-columns:30px 1fr 34px;gap:3px;margin-top:8px}.rgrid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(3,1fr);grid-auto-flow:column;gap:3px}.rzero .rsp{height:100%}.rcols{display:grid;grid-template-rows:repeat(3,1fr);gap:3px}
+.rdoz{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:3px 30px 0 33px}.rout{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:3px 30px 0 33px}
+.rsp{position:relative;min-height:30px;padding:2px 0;border:1px solid #f3d27a88;border-radius:4px;background:#0f5a33;color:#f6efd8;font:700 11px "IBM Plex Sans",sans-serif;display:grid;place-items:center}.rsp:active{transform:scale(.95)}
+.rsp.num{min-height:34px;font:700 12px Georgia,serif}.rsp.num.r{background:#a8101f}.rsp.num.b{background:#15191d}.rsp.num.g{background:#0d8a4a}.rsp.hit{box-shadow:0 0 0 2px #f0b90b,0 0 12px #f0b90b;z-index:1}
+.rdm{display:block;width:16px;height:16px;transform:rotate(45deg)}.rdm.r{background:#c0102a}.rdm.b{background:#111;box-shadow:0 0 0 1px #fff4}
+.rchip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:22px;height:22px;padding:0 3px;border-radius:11px;background:radial-gradient(circle,#e9b92f 55%,#fff 56%,#fff 64%,#c0263b 65%);color:#2a1a04;font:800 8px "IBM Plex Sans",sans-serif;display:grid;place-items:center;box-shadow:0 3px 5px #000a;z-index:2;font-style:normal;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -551,7 +565,7 @@ const WEAR=[
    WO('topper','Silk top hat','Aurelio',35000,'#15191d','top'),WO('laurel','Gold laurel wreath','Aurelio',400000,'#e9b92f','laurel'),WO('crown','Gold crown','Aurelio',5000000,'#e9b92f','crown'),WO('pcrown','Platinum crown','Aurelio',12000000,'#e5e4e2','crown'),WO('jcrown','Jewelled crown','Aurelio',30000000,'#e9b92f','crown',{gem:1}),WO('rcrown','Royal ruby crown','Tycoon Exclusive',50000000,'#c0263b','crown',{gem:1,iap:1})].map(w=>({...w,slot:'head'}))];
 const ITEMS={};WEAR.forEach(w=>ITEMS[w.id]=w);Object.entries(LIFE).forEach(([k,a])=>a.forEach(([name,price,col],i)=>ITEMS[k+i]={id:k+i,name,price,col,cat:k}));
 const SKIN=['#f6d3b3','#e8b88f','#c68a5e','#8d5a3b','#5a3825'],HAIRC=['#1d1712','#5a3a22','#b07a3c','#d9c27a','#8a8f96'],HAIRS=['Short','Buzz','Curly','Long','Bald'];
-const offRate=()=>S.offlinePro?1:0.4;const offTxt=()=>S.offlinePro?'':' at the 40% offline rate';
+const offRate=()=>offFull()?1:0.4;const offTxt=()=>offFull()?'':' at the 40% offline rate';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const PTYPES=['Studio','Granny flat','Unit','Townhouse','Terrace','Cottage','Family home','Duplex','Penthouse','Villa','Boutique hotel','Office tower','Shopping centre','Skyscraper','Harbour estate'];
 const SUBS=['Mount Druitt','Blacktown','Penrith','Campbelltown','Liverpool','Fairfield','Bankstown','Auburn','Granville','Parramatta','Merrylands','Lakemba','Hurstville','Rockdale','Kogarah','Strathfield','Burwood','Ashfield','Marrickville','Newtown','Redfern','Erskineville','Glebe','Leichhardt','Ryde','Epping','Castle Hill','Kellyville','Annandale','Balmain','Rozelle','Lane Cove','Chatswood','Randwick','Coogee','Dee Why','Cronulla','Manly','Paddington','Bondi Beach','Surry Hills','Potts Point','Darlinghurst','The Rocks','Pyrmont','North Sydney','Parramatta CBD','Darling Harbour','Bondi Junction','Macquarie Park','Rhodes','Miranda','Sydney CBD','Barangaroo','Circular Quay','Martin Place','Mosman','Vaucluse','Point Piper','Palm Beach'];
@@ -588,8 +602,8 @@ const inc={
 const fleetInc=b=>S[b].own?S[b].cars.reduce((a,t,i)=>a+(t>=0?FLEET[b].types[t][2]*FLEET[b].mult(i):0),0):0;
 const linesInc=b=>S[b].own?S[b].lv.reduce((a,l,i)=>a+aTot(b,i,l),0):0;
 const AD_MS=15000,BOOST_TPS=10,BOOST_MS=60000;const boostLeft=()=>Math.max(0,(S.boostUntil||0)-Date.now());
-const autoTps=()=>(S.auto?AUTO[S.auto-1][1]:0)+(S.iap&&S.iap.ac25?25:0)+(boostLeft()?BOOST_TPS:0);const autoRate=()=>autoTps()*TAPV[S.tapLvl]*60;
-const incMult=()=>(S.iap&&S.iap.x2?2:1)*(S.iap&&S.iap.x3?3:1)*(S.iap&&S.iap.vip?2:1)*legacyMult()*collMult();
+const autoTps=()=>(S.auto?AUTO[S.auto-1][1]:0)+(iapOn('ac25')?25:0)+(boostLeft()?BOOST_TPS:0);const autoRate=()=>autoTps()*TAPV[S.tapLvl]*60;
+const incMult=()=>(iapOn('x2')?2:1)*(iapOn('x3')?3:1)*(iapOn('vip')?2:1)*legacyMult()*collMult();
 const income=()=>Object.entries(inc).reduce((a,[k,f])=>a+f()*bizMul(k),0)*incMult();
 const assets=()=>{let v=0;
   ['taxi','air'].forEach(b=>{const F=FLEET[b],T=S[b];if(!T.own)return;v+=BIZ[b];T.cars.forEach(t=>{if(t>=0)v+=F.types[t][1]});F.extra.slice(0,T.cars.length-F.base).forEach(c=>v+=c)});
@@ -631,7 +645,7 @@ function processTour(now){
     while(t.round<ROUNDS&&now>=t.start+(t.round+1)*TOUR_MS/ROUNDS){playRound(t);ch=true}
     if(t.round<ROUNDS)break;
     const st=standings(t),place=st.findIndex(x=>x.n===ME)+1,me=t.tb[ME];
-    const rate=income()+autoRate(),late=now-(t.start+TOUR_MS)>5000;let prize=Math.max(100,rate)*([10,5,3][place-1]||1);if(late)prize*=offRate();prize=Math.round(prize);
+    const rate=income()+autoRate(),late=now-(t.start+TOUR_MS)>5000;let prize=Math.max(100,rate)*([2.5,1,.5][place-1]||1/6);if(late)prize*=offRate();prize=Math.round(prize);
     earn(prize);S.team.last=last={place,w:me[0],l:me[1],prize};S.team.played++;if(place===1){S.team.titles++;titles++}
     S.team.tour=null;ch=true;runs++;won+=prize;
     if(S.team.auto&&S.team.autoOn)startTour(t.start+TOUR_MS,true);
@@ -819,7 +833,7 @@ function vTeam(){
     <div class="res">${t.res.map(r=>`<span class="${r.w?'w':'l'}">${r.w?'W':'L'} vs ${r.o.split(' ')[0]}</span>`).join('')||'<span class="sub">First match coming up…</span>'}</div>
     <table><thead><tr><th>#</th><th>Team</th><th class="n">W</th><th class="n">L</th></tr></thead><tbody>${st.map((x,i)=>`<tr class="${x.n===ME?'me':''}"><td>${i+1}</td><td>${x.n===ME?esc(BIZNAME.team):x.n}</td><td class="n">${x.w}</td><td class="n">${x.l}</td></tr>`).join('')}</tbody></table>
     <p class="sub" style="margin-top:8px">Prizes grow with your income: 1st place pays 1 minute of income, 2nd 30 seconds, 3rd 12 seconds, plus a little per win. Tournaments that finish while you’re away pay at the offline rate.</p></div>`})():
-    `<div class="card row"><div class="grow"><h3>Tournament</h3><p class="sub">${T.last?`Last: #${T.last.place} (${T.last.w}–${T.last.l}), won ${fmt(T.last.prize)}`:'10 teams, 9 matches, 10 seconds each. Prizes: 1st 10 min of income, 2nd 5 min, 3rd 3 min, everyone else 1 min.'}</p></div><button class="btn" data-act="startTour" ${full<11?'disabled':''}>${full<11?'Need 11':'Start'}</button></div>`;
+    `<div class="card row"><div class="grow"><h3>Tournament</h3><p class="sub">${T.last?`Last: #${T.last.place} (${T.last.w}–${T.last.l}), won ${fmt(T.last.prize)}`:'10 teams, 9 matches, 10 seconds each. Prizes: 1st 2.5 min of income, 2nd 1 min, 3rd 30 sec, everyone else 10 sec.'}</p></div><button class="btn" data-act="startTour" ${full<11?'disabled':''}>${full<11?'Need 11':'Start'}</button></div>`;
   const ros=T.roster.slice().sort((a,b)=>b.r-a.r);
   return `<div class="card"><div class="row"><div class="grow"><h3>Sydney Tycoons</h3><p class="sub">${T.titles} titles · ${T.played} tournaments · avg rating ${avgRating().toFixed(1)}</p></div><div style="text-align:right"><div class="big">${Math.round(p*100)}%</div><small class="sub">win chance</small></div></div><div class="bar" style="margin-top:10px"><i style="width:${p*100}%"></i></div></div>
   ${tour}
@@ -887,9 +901,9 @@ const IAPS=[
 const iapOwned=it=>it.owned?it.owned():!!(S.iap&&S.iap[it.id]);
 function vShop(){
   const a=S.auto,secs=['Best value','Boosts','Cash','Exclusives'];
-  const store=`<div class="card" style="background:linear-gradient(135deg,light-dark(#fff8e1,#2b2510),var(--card))"><div class="row"><div class="mono" style="background:var(--brand);color:var(--brandInk)">★</div><div class="grow"><h3>Premium store</h3><p class="sub">Test mode: tapping a price gives you the item instantly. No payment is taken.</p></div></div>${incMult()>1?`<p class="sub" style="margin-top:8px">Income multiplier active: <b style="color:var(--brand)">×${incMult()}</b></p>`:''}</div>`+
+  const store=`<div class="card" style="background:linear-gradient(135deg,light-dark(#fff8e1,#2b2510),var(--card))"><div class="row"><div class="mono" style="background:var(--brand);color:var(--brandInk)">★</div><div class="grow"><h3>Premium store</h3><p class="sub">Test mode: tapping a price gives you the item instantly. No payment is taken. Use the switches to turn anything you own on or off.</p></div></div>${incMult()>1?`<p class="sub" style="margin-top:8px">Income multiplier active: <b style="color:var(--brand)">×${incMult()}</b></p>`:''}</div>`+
    secs.map(sec=>`<div class="card"><h3>${sec}</h3><div class="list">${IAPS.filter(it=>it.sec===sec).map(it=>{const own=it.one&&iapOwned(it),blk=it.can?it.can():'';
-     return `<div class="li"><div class="mono" style="background:${sec==='Cash'?'#0ecb81':sec==='Exclusives'?'#6b5bb8':'var(--brand)'};color:${sec==='Best value'||sec==='Boosts'?'var(--brandInk)':'#fff'};font-size:${it.ic.length>2?11:14}px">${it.ic}</div><div class="grow"><b>${it.name}</b><small>${it.desc}</small>${blk&&!own?`<small style="color:var(--red)">${blk}</small>`:''}</div>${own?'<span class="tag">Owned</span>':`<button class="btn" data-act="iap" data-id="${it.id}" ${blk?'disabled':''}>${it.price}</button>`}</div>`}).join('')}</div></div>`).join('');
+     return `<div class="li"><div class="mono" style="background:${sec==='Cash'?'#0ecb81':sec==='Exclusives'?'#6b5bb8':'var(--brand)'};color:${sec==='Best value'||sec==='Boosts'?'var(--brandInk)':'#fff'};font-size:${it.ic.length>2?11:14}px">${it.ic}</div><div class="grow"><b>${it.name}</b><small>${it.desc}</small>${blk&&!own?`<small style="color:var(--red)">${blk}</small>`:''}</div>${own?togHtml(it):`<button class="btn" data-act="iap" data-id="${it.id}" ${blk?'disabled':''}>${it.price}</button>`}</div>`}).join('')}</div></div>`).join('');
   return store+`<div class="card"><div class="row"><div class="grow"><h3>Autoclicker</h3><p class="sub">${a?`${AUTO[a-1][0]} taps ${AUTO[a-1][1]} times a second at your current tap value`:'Hire a clicker with game cash to tap the coin for you, even while you’re away.'}</p></div></div>
   <div class="list" style="margin-top:6px">${AUTO.map(([n,t,c],k)=>`<div class="li"><div class="rt ${k<a?'r4':'r1'}">${t}</div><div class="grow"><b>${n}</b><small class="money">${t} tap${t>1?'s':''}/sec · ${fmt(c)}</small></div>${k<a?(k===a-1?'<span class="tag">Active</span>':'<span class="sub">Replaced</span>'):k===a?`<button class="btn" data-act="buyAuto" ${S.cash<c?'disabled':''}>Buy</button>`:'<span class="sub">Locked</span>'}</div>`).join('')}</div></div>
   <div class="card row"><div class="mono" style="background:var(--gold);color:#5a3b00">AD</div><div class="grow"><h3>Ad boost</h3><p class="sub" id="boostTxt">${boostText()}</p></div><button class="btn" data-act="watchAd">Watch ad</button></div>
@@ -1730,14 +1744,14 @@ function vTH(){const T=G.th;
 
 /* ---------- casino tab ---------- */
 function betBar(){return `<div class="betbar"><button class="btn ghost" data-act="betdn" aria-label="Lower bet">−</button><div class="betv"><small>Bet · limit ${fmt(tableMax())}</small><b class="money">${fmt(G.bet)}</b></div><button class="btn ghost" data-act="betup" aria-label="Raise bet">+</button><button class="btn ghost" data-act="betmax">Max</button></div>`}
-function drawGame(){const g=$('#gamebox');if(!g)return;g.innerHTML=({slots:vSlots,bj:vBJ,bac:vBac,th:vTH})[G.game]();const b=$('#betbox');if(b)b.innerHTML=betBar();const st=$('#gstats');if(st)st.innerHTML=gStats();header(Date.now())}
+function drawGame(){const g=$('#gamebox');if(!g)return;g.innerHTML=({slots:vSlots,bj:vBJ,bac:vBac,th:vTH,rou:vRou})[G.game]();const b=$('#betbox');if(b)b.innerHTML=betBar();const st=$('#gstats');if(st)st.innerHTML=gStats();header(Date.now())}
 const gStats=()=>{const s=S.gs||{played:0,won:0,staked:0,best:0};return `<div class="stat"><small>Games played</small><b>${s.played}</b></div><div class="stat"><small>Net result</small><b class="${s.won-s.staked>=0?'upc':'dnc'}">${fmt(s.won-s.staked)}</b></div><div class="stat"><small>Best win</small><b>${fmt(s.best)}</b></div>`};
 function vPlay(){
   if(S.bet&&!G.init){G.bet=S.bet}G.init=1;
-  const tabs=[['slots','Slots'],['bj','Blackjack'],['bac','Baccarat'],['th','Hold\'em']];
+  const tabs=[['slots','Slots'],['bj','Blackjack'],['rou','Roulette'],['bac','Baccarat'],['th','Hold\'em']];
   return `<div class="card casinoban hasph">${photo('casino',900,'pbg')}<div class="grow"><h3>Tycoon Casino</h3><p class="sub">Play money only: bets use your game cash.</p></div><div class="chipstack">${['#c0263b','#2f63c8','#0d6b47','#e9b92f'].map((c,k)=>`<i style="background:${c};transform:translateY(${-k*5}px)"></i>`).join('')}</div></div>
-  <div class="seg">${tabs.map(([k,n])=>`<button class="${G.game===k?'on':''}" data-act="game" data-v="${k}">${n}</button>`).join('')}</div>
-  <div id="betbox">${betBar()}</div><div id="gamebox">${({slots:vSlots,bj:vBJ,bac:vBac,th:vTH})[G.game]()}</div>
+  <div class="seg g5">${tabs.map(([k,n])=>`<button class="${G.game===k?'on':''}" data-act="game" data-v="${k}">${n}</button>`).join('')}</div>
+  <div id="betbox">${betBar()}</div><div id="gamebox">${({slots:vSlots,bj:vBJ,bac:vBac,th:vTH,rou:vRou})[G.game]()}</div>
   <div class="card"><div class="stats" id="gstats" style="margin:0">${gStats()}</div></div>`;
 }
 
@@ -1857,7 +1871,7 @@ const A={
   ripnext:()=>{const R=ui.sheet;if(!R||R.stage!=='reveal')return;if(R.idx<R.cards.length-1){R.idx++}else R.stage='done';renderSheet()},
   ripskip:()=>{const R=ui.sheet;if(R){R.stage='done';renderSheet()}},
   ripall:()=>{const K=ensureTC(),s=ui.tcs===-1?-1:(ui.tcs||0),n=sealedOf(s);if(n<1)return;let cards=[];for(let k=0;k<n;k++)cards=cards.concat(s===-1?rollClassic():rollPack(s));addSealed(s,-n);ui.sheet={t:'rip',set:s,stage:'done',cards,idx:0,many:n};render()},
-  game:d=>{if(G.spinning)return;if(G.th&&!G.th.done&&G.game==='th'&&d.v!=='th')return toast('Finish this hand first');G.game=d.v;render()},
+  game:d=>{if(G.spinning||(G.rou&&G.rou.spin))return;if(G.th&&!G.th.done&&G.game==='th'&&d.v!=='th')return toast('Finish this hand first');G.game=d.v;render()},
   spin:()=>{spin();return 'nosave'},
   betup:()=>{G.bet=Math.min(tableMax(),BETS.find(b=>b>G.bet)||G.bet);S.bet=G.bet;drawGame()},
   betdn:()=>{G.bet=[...BETS].reverse().find(b=>b<G.bet)||BETS[0];S.bet=G.bet;drawGame()},
@@ -1927,7 +1941,7 @@ g2();
 if(S.ach&&S.ach.pres1&&!S.fixPres1){S.cash=0;S.fixPres1=1}
 if((S.pres||0)>=1&&!S.fixPres2){/* sold under an older version that let cards, items or cash carry over: redo the sale properly */
   const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});const me={...S.me};['outfit','eyes','neck','head','hand'].forEach(k=>{if(me[k]&&!paid[me[k]]&&!(me[k]==='cchain'&&S.ccUnl))me[k]=k==='outfit'?'tee':''});
-  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
+  const keep={iap:S.iap,iapOff:S.iapOff,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
   S=Object.assign(fresh(),keep);g2();S.cash=5000;S.bots=[];S.tlog=[];save();
   setTimeout(()=>toast('Your last empire sale carried over money it shouldn\u2019t have. It has been redone and you restart with $5,000.'),1200)}
 const fxMul=k=>S.fx.reduce((a,f)=>a*(f.until>Date.now()&&(f.k==='all'||f.k===k)?f.m:1),1);
@@ -2007,11 +2021,11 @@ function doPrestige(){if(!canSell())return;
      Kept: number of sales, empire name, look, missions done, and anything bought with real money */
   const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});
   const me={...S.me};['outfit','eyes','neck','head','hand'].forEach(k=>{if(me[k]&&!paid[me[k]]&&!(me[k]==='cchain'&&S.ccUnl))me[k]=k==='outfit'?'tee':''});
-  const keep={iap:S.iap,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
+  const keep={iap:S.iap,iapOff:S.iapOff,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
   MIS.forEach(m=>{if(m[0]!=='reb'&&!S.ach[m[0]]){try{const[v,t]=m[2]();if(v>=t)S.ach[m[0]]=1}catch(e){}}});keep.ach=S.ach;
   S=Object.assign(fresh(),keep);g2();syncCC();S.cash=5000;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. You get $5,000 and all income is now +'+Math.round((legacyMult()-1)*100)+'% forever')}
 /* ---------- what's new ---------- */
-const VER=4;
+const VER=5;
 const NEWS=[['Sell your empire','Max out your empire, sell up and start again. Each sale gives $5,000 and +10% income forever.'],['Achievements','Over 60 trophies to unlock in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them to win 2 minutes of income, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
 function bootV2(){if(!S.empire){S.seenVer=VER;return}if((S.seenVer||0)<VER){ui.sheet={t:'news'};renderSheet()}else if(dailyReady()){ui.sheet={t:'daily'};renderSheet()}}
 /* ---------- sheets ---------- */
@@ -2233,7 +2247,7 @@ function vAssetsOver(){const P=assetParts(),tot=P.reduce((a,p)=>a+p[1],0)||1,pn=
   <div class="card"><div class="utabs"><button class="on">Account</button></div><div class="list">${P.map(([n,v,c,go])=>`<button class="arow" ${go?`data-act="goto" data-v="${go}"`:''}><i style="background:${c}"></i><span class="grow">${n}</span><span class="av2"><b>${fmt(v)}</b><small>${(v/tot*100).toFixed(1)}%</small></span></button>`).join('')}</div></div>`}
 /* ---------- menu, search, inbox ---------- */
 function sheetMenu(el){if(el.dataset.k==='menu')return;el.dataset.k='menu';
-  $('#sheetBody').innerHTML=`<div class="mmenu"><div class="row" style="gap:12px;margin-bottom:14px"><div class="av" style="width:48px;height:48px;border-radius:50%">${avatarSvg(48,1)}</div><div class="grow"><b style="font-size:18px">${esc(S.empire||'My empire')}</b><small class="sub" style="display:block">${S.me.name?esc(S.me.name)+' · ':''}#${rankNow()} on the rich list${S.iap&&S.iap.vip?' · VIP':''}</small></div></div>
+  $('#sheetBody').innerHTML=`<div class="mmenu"><div class="row" style="gap:12px;margin-bottom:14px"><div class="av" style="width:48px;height:48px;border-radius:50%">${avatarSvg(48,1)}</div><div class="grow"><b style="font-size:18px">${esc(S.empire||'My empire')}</b><small class="sub" style="display:block">${S.me.name?esc(S.me.name)+' · ':''}#${rankNow()} on the rich list${iapOn('vip')?' · VIP':''}</small></div></div>
   <div class="mgrid">${[['target','Trophies','hq','mis'],['gift','Daily','hq','daily'],['tie','Managers','hq','mgr'],['sword','Rival','hq','rival'],['star','Collections','hq','coll'],['trophy','Legacy','hq','pres'],['bag','Shop','nav','shop'],['cards','Cards','goto','cards']].map(([i,n,a,v])=>`<button data-act="${a}" data-v="${v}">${ico(i,24)}<small>${n}</small></button>`).join('')}</div>
   <div class="list" style="margin-top:12px"><button class="arow" data-act="newsopen">${ico('info',20)}<span class="grow">What's new</span><span class="sub">›</span></button><button class="arow" data-act="askReset">${ico('reset',20)}<span class="grow" style="color:var(--red)">Reset game</span><span class="sub">›</span></button></div></div>`}
 function srchItems(){const a=[];BIZK.forEach(b=>a.push([BIZNAME[b],'Business','biz:'+b]));STOCKS.forEach((s,i)=>a.push([s.n+' ('+s.t+')','Stock','st:'+i]));COINS.forEach((c,i)=>a.push([c.n+' ('+c.t+')','Crypto','cr:'+i]));
@@ -2763,7 +2777,7 @@ Object.assign(A,{
 });
 
 /* ---------- 6. what's new ---------- */
-NEWS.length=0;NEWS.push(['Every business comes alive','Each business now has its own live screen: supermarket specials, oil storage trading, weapons contracts, casino VIPs, tech launches, bank interest rates, football matchdays and space missions.'],['Dragon cards','Complete a Craydons master set to unlock that set’s 1 of 1 dragon card. Six to find, none can be sold.'],['Craydons master chain','Collect every Craydons card to unlock a gold chain that shows any card on your avatar, forever, even after selling your empire.'],['Phones','Buy 10 phones for your avatar, from a flip phone to a diamond-encrusted one.'],['Name your businesses','Tap Rename on any business you own to give it your own name.'],['Tournament prizes','1st place wins 10 minutes of income, 2nd 5, 3rd 3 and everyone else 1.'],['Selling your empire','Every business you can open must be at 100% before you can sell.']);
+NEWS.length=0;NEWS.push(['Roulette is here','Take a seat at Sharlene’s new 3D European roulette table in the casino. Bet on numbers, colours, dozens and more, then watch the wheel spin.']);
 syncCC();
 
 /* ===== p26: every business gets its own interactive screen ===== */
@@ -2966,6 +2980,85 @@ setInterval(()=>{try{if(!S.empire)return;let ch=false;const t=nowT();
   document.querySelectorAll('[data-pg]').forEach(e=>{const[a,b]=e.dataset.pg.split(':').map(Number);e.style.width=Math.min(100,(t-a)/(b-a)*100)+'%'});
 }catch(e){}},1000);
 
+/* ===== p27: on/off switches for shop purchases ===== */
+function iapOn(id){return !!(S.iap&&S.iap[id])&&!(S.iapOff&&S.iapOff[id])}
+function offFull(){if(!S.offlinePro)return false;const off=S.iapOff||{},I=S.iap||{};if(off.offline===true)return false;if(off.offline===false)return true;if(I.vip&&!I.offline&&off.vip)return false;return true}
+const TOGS={
+  vip:{on:()=>iapOn('vip'),set:v=>{S.iapOff.vip=!v},txt:v=>v?'VIP on: ×2 income and the VIP badge':'VIP off'},
+  x2:{on:()=>iapOn('x2'),set:v=>{S.iapOff.x2=!v},txt:v=>'Double income '+(v?'on':'off')},
+  x3:{on:()=>iapOn('x3'),set:v=>{S.iapOff.x3=!v},txt:v=>'Triple income '+(v?'on':'off')},
+  offline:{on:offFull,set:v=>{S.iapOff.offline=!v},txt:v=>v?'Full offline earnings on':'Offline earnings back to 40%'},
+  ac25:{on:()=>iapOn('ac25'),set:v=>{S.iapOff.ac25=!v},txt:v=>'Turbo clicker '+(v?'on':'off')},
+  fjack:{on:()=>S.me.outfit==='fjack',set:v=>{S.me.outfit=v?'fjack':'tee'},txt:v=>v?'Wearing the Founder’s jacket':'Founder’s jacket taken off'},
+  rcrown:{on:()=>S.me.head==='rcrown',set:v=>{S.me.head=v?'rcrown':''},txt:v=>v?'Wearing the Royal ruby crown':'Crown taken off'},
+  legend:{on:()=>!!(S.team.own&&S.team.roster.some(p=>p.id==='legend')),
+    can:v=>!v||(S.team.own&&S.team.roster.length<11)?'':!S.team.own?'Buy the Super Bowl team first':'Free up a roster spot first',
+    set:v=>{const R=S.team.roster;if(v){if(!R.some(p=>p.id==='legend'))R.push({...LEGEND})}else S.team.roster=R.filter(p=>p.id!=='legend')},txt:v=>v?'Jaxon Steel is back on your team':'Jaxon Steel benched'}};
+const togHtml=it=>{const T=TOGS[it.id];if(!T)return '<span class="tag">Owned</span>';const on=T.on();
+  return `<button class="tgl ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${esc(it.name)}" data-act="iaptog" data-id="${it.id}"><i></i><span>${on?'On':'Off'}</span></button>`};
+A.iaptog=d=>{const it=IAPS.find(x=>x.id===d.id),T=TOGS[d.id];if(!it||!T||!iapOwned(it))return 'nosave';if(!S.iapOff)S.iapOff={};const v=!T.on();if(T.can){const m=T.can(v);if(m){toast(m);return 'nosave'}}T.set(v);toast(T.txt(v));render()};
+
+/* ===== p28: 3D roulette with Sharlene ===== */
+const RWHEEL=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+const RRED=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const rCol=n=>n===0?'g':RRED.has(n)?'r':'b';
+const RSEG=360/37;
+/* what each spot pays back (stake included) and which numbers win it */
+const RBETS={red:[2,n=>rCol(n)==='r','Red'],black:[2,n=>rCol(n)==='b','Black'],odd:[2,n=>n>0&&n%2===1,'Odd'],even:[2,n=>n>0&&n%2===0,'Even'],
+  low:[2,n=>n>=1&&n<=18,'1–18'],high:[2,n=>n>=19,'19–36'],d1:[3,n=>n>=1&&n<=12,'1st 12'],d2:[3,n=>n>=13&&n<=24,'2nd 12'],d3:[3,n=>n>=25,'3rd 12'],
+  c1:[3,n=>n>0&&n%3===1,'Column 1'],c2:[3,n=>n>0&&n%3===2,'Column 2'],c3:[3,n=>n>0&&n%3===0,'Column 3']};
+const rBetInfo=k=>k[0]==='n'?[36,n=>n===+k.slice(1),'Number '+k.slice(1)]:RBETS[k];
+const rou=()=>G.rou||(G.rou={bets:{},w:0,b:0,r:82,hist:[],res:null,spin:false});
+const rTotal=()=>Object.values(rou().bets).reduce((a,b)=>a+b,0);
+function rWheelSvg(){const R=rou();let s='';
+  RWHEEL.forEach((n,i)=>{const a0=(i*RSEG-RSEG/2-90)*Math.PI/180,a1=((i+1)*RSEG-RSEG/2-90)*Math.PI/180,P=(r,a)=>`${(100+r*Math.cos(a)).toFixed(2)} ${(100+r*Math.sin(a)).toFixed(2)}`;
+    const col=n===0?'#0d8a4a':RRED.has(n)?'#c0102a':'#15191d';
+    s+=`<path d="M${P(88,a0)}A88 88 0 0 1 ${P(88,a1)}L${P(64,a1)}A64 64 0 0 0 ${P(64,a0)}Z" fill="${col}" stroke="#c8a24a" stroke-width=".6"/>`;
+    s+=`<text transform="rotate(${(i*RSEG).toFixed(2)} 100 100)" x="100" y="20" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" font-family="Georgia,serif">${n}</text>`;
+    s+=`<path transform="rotate(${(i*RSEG).toFixed(2)} 100 100)" d="M100 36V44" stroke="#c8a24a" stroke-width=".8"/>`});
+  return `<svg viewBox="0 0 200 200" class="rsvg" aria-label="Roulette wheel"><defs><radialGradient id="rwWood" cx=".5" cy=".5" r=".5"><stop offset=".85" stop-color="#7a4a22"/><stop offset=".93" stop-color="#4a2a10"/><stop offset="1" stop-color="#2a1608"/></radialGradient>
+   <radialGradient id="rwCone" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#f6d66a"/><stop offset=".35" stop-color="#8a5a22"/><stop offset="1" stop-color="#3a2410"/></radialGradient><radialGradient id="rwBall" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b8bec6"/></radialGradient></defs>
+   <circle cx="100" cy="100" r="100" fill="url(#rwWood)"/><circle cx="100" cy="100" r="92" fill="#1a0f06"/><circle cx="100" cy="100" r="91" fill="none" stroke="#c8a24a" stroke-width="1.2"/>
+   <g id="rwW" style="transform-origin:100px 100px;transform:rotate(${R.w}deg)">${s}<circle cx="100" cy="100" r="64" fill="url(#rwCone)"/><circle cx="100" cy="100" r="44" fill="none" stroke="#c8a24a55"/>
+    ${[0,1,2,3].map(k=>`<path transform="rotate(${k*45} 100 100)" d="M100 74V126M74 100H126" stroke="#e9b92f" stroke-width="3" stroke-linecap="round"/>`).join('')}<circle cx="100" cy="100" r="9" fill="#f6d66a" stroke="#8a5a22" stroke-width="2"/><circle cx="97" cy="97" r="3" fill="#fff" opacity=".7"/></g>
+   <g id="rwB" style="transform-origin:100px 100px;transform:rotate(${R.b}deg)"><circle id="rwBi" cx="100" cy="${100-R.r}" r="4.6" fill="url(#rwBall)" stroke="#6b7280" stroke-width=".4"/></g></svg>`}
+function rSpot(k,label,cls=''){const v=rou().bets[k]||0,R=rou(),hit=R.res!=null&&!R.spin&&rBetInfo(k)[1](R.res.n);
+  return `<button class="rsp ${cls} ${hit?'hit':''}" data-act="rbet" data-v="${k}" ${R.spin?'disabled':''}><span>${label}</span>${v?`<i class="rchip" title="${fmt(v)}">${fmtS(v)}</i>`:''}</button>`}
+const fmtS=v=>fmt(v).replace('$','');
+function vRou(){const R=rou(),tot=rTotal(),last=R.res&&!R.spin?R.res:null;
+  let grid='';for(let c=1;c<=12;c++)for(let r=3;r>=1;r--){const n=(c-1)*3+r;grid+=rSpot('n'+n,n,'num '+rCol(n))}
+  return `<div class="bj3 rou3"><div class="bjdealer">${SHARLENE}<div><b>Sharlene</b><small>${R.spin?'No more bets!':'Place your bets'}</small></div><div class="rhist">${R.hist.slice(0,10).map(n=>`<i class="${rCol(n)}">${n}</i>`).join('')||'<small style="color:var(--mute)">No spins yet</small>'}</div></div>
+  <div class="bjtable"><div class="bjfelt roufelt"><div class="bjarc">EUROPEAN ROULETTE · SINGLE ZERO</div>
+   <div class="rstage"><div class="rwheel3"><div class="rshadow"></div>${rWheelSvg()}</div>${last?`<div class="rres ${rCol(last.n)}"><b>${last.n}</b><small>${last.n===0?'Zero':rCol(last.n)==='r'?'Red':'Black'}</small></div>`:''}</div>
+   ${last?`<p class="tmsg big ${last.pay>last.bet?'gw':last.pay>0?'':'gl'}">${last.pay>0?'You won '+fmt(last.pay)+(last.pay<=last.bet?' (less than you bet)':''):'No win · you lost '+fmt(last.bet)}</p>`:`<p class="tmsg">Tap the layout to place chips of ${fmt(G.bet)}. Tap a spot again to add more.</p>`}
+   <div class="rlay"><div class="rzero">${rSpot('n0','0','num g')}</div><div class="rgrid">${grid}</div><div class="rcols">${rSpot('c3','2:1')}${rSpot('c2','2:1')}${rSpot('c1','2:1')}</div></div>
+   <div class="rdoz">${rSpot('d1','1st 12')}${rSpot('d2','2nd 12')}${rSpot('d3','3rd 12')}</div>
+   <div class="rout">${rSpot('low','1–18')}${rSpot('even','Even')}${rSpot('red','<b class="rdm r"></b>')}${rSpot('black','<b class="rdm b"></b>')}${rSpot('odd','Odd')}${rSpot('high','19–36')}</div>
+  </div></div></div>
+  <div class="gbtns rbtns"><button class="btn" data-act="rspin" ${R.spin||!tot?'disabled':''}><span>${R.spin?'Spinning…':'Spin · '+fmt(tot)}</span></button><button class="btn ghost" data-act="rclear" ${R.spin||!tot?'disabled':''}><span>Clear</span></button><button class="btn ghost" data-act="rrebet" ${R.spin||!R.prev||tot?'disabled':''}><span>Rebet</span></button></div>
+  <p class="sub" style="text-align:center;margin-top:8px">Numbers pay 35:1 · dozens and columns 2:1 · red, black, odd, even, 1–18 and 19–36 pay 1:1</p>`}
+function rSpin(){const R=rou();if(R.spin)return;const tot=rTotal();if(!tot)return;if(tot>tableMax())return toast('Table limit is '+fmt(tableMax())+' (10 min of income)');if(tot>S.cash)return toast('Not enough cash for those bets');
+  S.cash-=tot;const n=RWHEEL[Math.floor(Math.random()*37)],idx=RWHEEL.indexOf(n);
+  let pay=0;for(const[k,v]of Object.entries(R.bets)){const[m,f]=rBetInfo(k);if(f(n))pay+=v*m}
+  R.prev={...R.bets};R.spin=true;R.res={n,pay,bet:tot};const pres=S.pres||0,sid=Date.now();S.rouPend={pay,pres,sid};
+  const w0=R.w,w1=w0+720+Math.random()*360,bFinal=w1+idx*RSEG,b1=bFinal-(1080+360*Math.floor(Math.random()*2));
+  R.r=82;drawGame();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const W=$('#rwW'),B=$('#rwB'),Bi=$('#rwBi');if(W){W.style.transition='transform 5s cubic-bezier(.15,.6,.25,1)';W.style.transform=`rotate(${w1}deg)`}
+    if(B){B.style.transition='transform 5s cubic-bezier(.1,.55,.2,1)';B.style.transform=`rotate(${b1}deg)`}if(Bi){Bi.style.transition='cy 1.2s ease-in 3.6s';Bi.setAttribute('cy',String(100-72))}}));
+  save();
+  setTimeout(()=>{R.w=w1%360;R.b=((b1%360)+360)%360;R.r=72;R.spin=false;R.hist.unshift(n);R.hist=R.hist.slice(0,20);R.bets={};if(S.rouPend&&S.rouPend.sid===sid&&(S.pres||0)===pres){if(pay)earn(pay);gstat(pay,tot)}S.rouPend=null;save();if(G.game==='rou')drawGame();
+    toast(n+' '+(n===0?'green':rCol(n)==='r'?'red':'black')+(pay?' · you won '+fmt(pay):''))},5300)}
+Object.assign(A,{
+  rbet:d=>{const R=rou();if(R.spin)return 'nosave';if(R.res&&!R.spin&&!Object.keys(R.bets).length)R.res=null;const tot=rTotal()+G.bet;
+    if(tot>tableMax()){toast('Table limit is '+fmt(tableMax())+' (10 min of income)');return 'nosave'}if(tot>S.cash){toast('Not enough cash for that bet');return 'nosave'}
+    R.bets[d.v]=(R.bets[d.v]||0)+G.bet;drawGame();return 'nosave'},
+  rclear:()=>{const R=rou();if(R.spin)return 'nosave';R.bets={};drawGame();return 'nosave'},
+  rrebet:()=>{const R=rou();if(R.spin||!R.prev)return 'nosave';const t=Object.values(R.prev).reduce((a,b)=>a+b,0);if(t>tableMax())return toast('Table limit is '+fmt(tableMax())),'nosave';if(t>S.cash)return toast('Not enough cash to rebet'),'nosave';R.res=null;R.bets={...R.prev};drawGame();return 'nosave'},
+  rspin:()=>{rSpin();return 'nosave'}
+});
+/* a spin interrupted by closing the app is paid the next time the game opens (never after an empire sale) */
+if(S.rouPend){if((S.pres||0)===S.rouPend.pres&&S.rouPend.pay>0)earn(S.rouPend.pay);S.rouPend=null}
+
 /* ---------- loop ---------- */
 {const now=Date.now();
  let offG=0;if(S.nextPay<now){const n=Math.min(Math.floor((now-S.nextPay)/1000)+1,3600),g=income()/60*n*offRate();earn(g);offG+=n>2?g:0;S.nextPay=now+1000}
@@ -2996,7 +3089,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796031221';
+(function(){const BUILD='1796357609';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
