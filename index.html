@@ -485,6 +485,26 @@ h3{font-size:16px;font-weight:600}.sub{color:var(--mute)}
 .rsp.num{min-height:34px;font:700 12px Georgia,serif}.rsp.num.r{background:#a8101f}.rsp.num.b{background:#15191d}.rsp.num.g{background:#0d8a4a}.rsp.hit{box-shadow:0 0 0 2px #f0b90b,0 0 12px #f0b90b;z-index:1}
 .rdm{display:block;width:16px;height:16px;transform:rotate(45deg)}.rdm.r{background:#c0102a}.rdm.b{background:#111;box-shadow:0 0 0 1px #fff4}
 .rchip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:22px;height:22px;padding:0 3px;border-radius:11px;background:radial-gradient(circle,#e9b92f 55%,#fff 56%,#fff 64%,#c0263b 65%);color:#2a1a04;font:800 8px "IBM Plex Sans",sans-serif;display:grid;place-items:center;box-shadow:0 3px 5px #000a;z-index:2;font-style:normal;white-space:nowrap}
+.seg.g5{display:flex;overflow-x:auto;scrollbar-width:none}.seg.g5 button{white-space:nowrap}.seg.g5::-webkit-scrollbar{display:none}.seg.g5 button{flex:none;padding-left:10px;padding-right:10px}
+.rtmcard h3{font-size:18px}.rtmstage{position:relative;perspective:1100px;perspective-origin:50% 20%;height:318px;margin:8px -6px 0;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 0,#2a3a48,#0e1418 70%);touch-action:none}
+.rtmboard{position:absolute;left:50%;top:46px;margin-left:-154px;transform:scale(.78) rotateX(48deg);transform-origin:50% 0;transform-style:preserve-3d;background:repeating-conic-gradient(#e6e2d8 0 25%,#d4cfc2 0 50%) 0 0/44px 44px;box-shadow:0 0 0 6px #8a8f96,0 30px 40px #000c;border-radius:4px}
+.rtmcell{position:absolute;width:44px;height:44px}.exitc{background:#2f8f4a;display:grid;place-items:center}.exitc span{color:#fff;font:800 9px "IBM Plex Sans",sans-serif;letter-spacing:.08em}.startc{background:#bfe0f5}
+.rtmw{position:absolute;height:0;transform-style:preserve-3d}.rtmw.v{transform:rotateZ(90deg);transform-origin:0 0}
+.rtmw i{position:absolute;left:-2px;right:-2px;bottom:0;height:34px;transform-origin:50% 100%;transform:rotateX(-90deg);background:linear-gradient(#8a5a2b 0 3px,transparent 3px),repeating-linear-gradient(90deg,#e9b92f 0 5px,#3b8fe0 5px 9px,#c0263b 9px 13px,#fff 13px 15px) 0 6px/100% 8px no-repeat,repeating-linear-gradient(90deg,#2f8f4a 0 6px,#f0b90b 6px 10px,#6b5bb8 10px 14px) 0 20px/100% 8px no-repeat,linear-gradient(#b8bec6,#8a929c);border:1px solid #5a6068;border-radius:2px;box-shadow:inset 0 -3px 0 #0003}
+.rtmw.edge i{height:44px;background:linear-gradient(#4a5563,#2a3138);border-color:#1e242b}
+.rtmspr{position:absolute;left:0;top:0;width:44px;height:44px;transform-style:preserve-3d;transition:transform .16s ease-out}.rtmspr .bb{position:absolute;left:0;bottom:22px;width:44px;display:flex;justify-content:center;transform-origin:50% 100%;transform:rotateX(-48deg)}
+.rtmspr.dec{transition:none;pointer-events:none}.rtmspr.bump{animation:rtmbump .2s}@keyframes rtmbump{50%{margin-left:4px}}
+.rtmme{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 3px 2px #0007)}.rtmhead svg{width:34px;height:34px;display:block;border-radius:50%}.rtmbody{width:24px;height:18px;border-radius:8px 8px 3px 3px;margin-top:-3px}.rtmlegs{width:18px;height:10px;background:linear-gradient(90deg,#2a3138 0 45%,transparent 45% 55%,#2a3138 55%)}
+.rtmcarry{position:absolute;right:-2px;bottom:14px;transform:scale(.55);transform-origin:100% 100%}
+.rtmspray{animation:rtmbob 1.2s ease-in-out infinite;filter:drop-shadow(0 0 6px #7ad0ff)}@keyframes rtmbob{50%{transform:translateY(-5px)}}
+.rtmcounter{width:62px;height:30px;border-radius:4px 4px 0 0;background:linear-gradient(#fff 0 8px,#e9eef2 8px);border:2px solid #9aa3ad;display:grid;place-items:start center}.rtmcounter b{font:800 7px "IBM Plex Sans",sans-serif;color:#2f8f4a;margin-top:-1px;letter-spacing:.06em}
+.rtmdoor{width:40px;height:52px;background:#9aa3ad;border-radius:3px 3px 0 0;position:relative;display:flex;gap:2px;padding:12px 3px 0}.rtmdoor b{position:absolute;top:1px;left:0;right:0;text-align:center;font:800 8px "IBM Plex Sans",sans-serif;color:#fff;background:#2f8f4a}.rtmdoor i{flex:1;background:linear-gradient(135deg,#bfe6ff,#7ab8e0);border:1px solid #5a6068}
+.rtmover{position:absolute;inset:auto 10px 10px 10px;background:#0b0e11ee;border-radius:14px;padding:14px;text-align:center;border:1px solid #ffffff22;animation:rpop .3s}.rtmover b{display:block;font-size:20px}.rtmover.win b{color:var(--brand)}.rtmover.caught b{color:#ff5f5f}.rtmover small{color:var(--sub)}.rtmob{display:flex;gap:8px;margin-top:10px}.rtmob .btn{flex:1}
+.rtmpad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:12px}.rtmpad .btn{min-height:50px;font-size:18px}.rtmpad .btn:nth-child(5){font-size:13px}
+.rtmlvls{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;justify-content:center}.rtmlvls button{width:34px;height:34px;border-radius:8px;border:1px solid #ffffff22;background:var(--soft);color:inherit;font-weight:700}.rtmlvls .done{background:#2f8f4a55}.rtmlvls .on{border-color:var(--brand);color:var(--brand)}.rtmlvls button:disabled{opacity:.35}
+@keyframes orbit{from{transform:scale(1,var(--k)) rotate(var(--a0)) translateX(var(--rx)) rotate(calc(-1*var(--a0))) scale(1,var(--ik))}to{transform:scale(1,var(--k)) rotate(calc(var(--a0) + 360deg)) translateX(var(--rx)) rotate(calc(-1*var(--a0) - 360deg)) scale(1,var(--ik))}}.orb{animation:orbit linear infinite}
+.sunpulse{animation:opblink 3s ease-in-out infinite}.solchips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}.solchips button{flex:none;display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid #ffffff1f;background:var(--soft);color:inherit;font-weight:700;font-size:13px}.solchips i{width:10px;height:10px;border-radius:50%}.solchips .on{border-color:var(--brand);color:var(--brand)}
+.solp{display:flex;gap:14px;align-items:center;margin-top:12px}.solorb{flex:none;width:56px;height:56px;border-radius:50%;box-shadow:0 0 20px #0008}
 </style>
 </head>
 <body>
@@ -607,7 +627,7 @@ const incMult=()=>(iapOn('x2')?2:1)*(iapOn('x3')?3:1)*(iapOn('vip')?2:1)*legacyM
 const income=()=>Object.entries(inc).reduce((a,[k,f])=>a+f()*bizMul(k),0)*incMult();
 const assets=()=>{let v=0;
   ['taxi','air'].forEach(b=>{const F=FLEET[b],T=S[b];if(!T.own)return;v+=BIZ[b];T.cars.forEach(t=>{if(t>=0)v+=F.types[t][1]});F.extra.slice(0,T.cars.length-F.base).forEach(c=>v+=c)});
-  ['market','oil','def','casino','tech','bank','fc','space'].forEach(b=>{if(!S[b]||!S[b].own)return;v+=BIZ[b];S[b].lv.forEach((l,i)=>v+=LINES[b].lines[i][1]*(AGC**l-1)/(AGC-1))});
+  ['market','oil','def','casino','tech','bank','fc','space','sol'].forEach(b=>{if(!S[b]||!S[b].own||!LINES[b])return;v+=BIZ[b];S[b].lv.forEach((l,i)=>v+=LINES[b].lines[i][1]*(AGC**l-1)/(AGC-1))});if(S.sol&&S.sol.own&&typeof solSocVal==='function')v+=solSocVal();
   if(S.tob.own){v+=BIZ.tob;for(let k=0;k<S.tob.n;k++)v+=tobCost(k);TOBP.forEach((p,k)=>{if(S.tob.p[k])v+=p.cost})}
   if(S.team.own){v+=BIZ.team;S.team.roster.forEach(p=>v+=p.cost)}
   S.props.forEach((o,i)=>{if(o){v+=PROPS[i].price;for(let u=0;u<S.pu[i];u++)v+=puCost(i,u)}});
@@ -736,7 +756,7 @@ let lockCard=b=>`<div class="card lock">${photo(b,800,'plock',ART[b])}<h3>${BIZN
 const bizPct=b=>{const T=S[b];if(!T||!T.own)return 0;const x=bizPct0(b);return b==='team'?x:x*.8+(S.exp&&S.exp[b]||0)/5*.1+(S.mgr&&S.mgr[b]||0)/3*.1};
 const bizPct0=b=>{const T=S[b];
   if(FLEET[b]){const F=FLEET[b];return Math.min(1,T.cars.reduce((a,t)=>a+(t+1),0)/((F.base+F.extra.length)*F.types.length))}
-  if(LINES[b])return T.lv.reduce((a,l)=>a+l,0)/(T.lv.length*AMAX);
+  if(LINES[b])return b==='sol'?solPct0():T.lv.reduce((a,l)=>a+l,0)/(T.lv.length*AMAX);
   if(b==='tob')return (T.n+T.p.filter(Boolean).length)/(TOBMAX+TOBP.length);
   if(b==='team'){const r=T.roster;return Math.max(0,Math.min(1,(r.reduce((a,p)=>a+p.r,0)+(11-r.length)*50-550)/539))}return 0};
 const propPct=()=>(S.props.filter(Boolean).length+S.pu.reduce((a,u)=>a+u,0))/(S.props.length*5);
@@ -747,9 +767,9 @@ function doneCard(b){const own=S[b].own,x=bizPct(b),e=empirePct();
   return `<div class="card done ${PH[b]&&own?'hasph':''}">${own?photo(b,900,'pbg'):''}<div class="row"><div class="grow"><small class="sub bnm">${esc(BIZNAME[b])}${own?`<button class="rnb" data-act="rename" data-b="${b}" aria-label="Rename ${esc(BIZNAME[b])}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Rename</button>`:''}</small><div class="big" style="font-size:26px">${own?pctTxt(x):(typeof rebLocked==='function'&&rebLocked(b)?'Locked':'Not owned')}<span class="sub" style="font-size:13px;font-weight:500"> ${own?'complete':''}</span></div></div><div style="text-align:right"><small class="sub">Whole empire</small><div class="big" style="font-size:20px">${pctTxt(e)}</div></div></div>
   <div class="bar" style="margin-top:8px"><i style="width:${x*100}%;${x>=1?'background:var(--gold)':''}"></i></div></div>`}
 function vBiz(){
-  const tabs=[['taxi','Taxi'],['tob','Tobacconist'],['market','Supermarket'],['team','Super Bowl'],['oil','Oil rigs'],['def','Weapons'],['air','Airline'],['casino','Casinos'],['tech','Tech'],['bank','Bank'],['fc','Football'],['space','Space']];
+  const tabs=[['taxi','Taxi'],['tob','Tobacconist'],['market','Supermarket'],['team','Super Bowl'],['oil','Oil rigs'],['def','Weapons'],['air','Airline'],['casino','Casinos'],['tech','Tech'],['bank','Bank'],['fc','Football'],['space','Space'],['sol','Solar']];
   return `<div class="tabs scroll">${tabs.map(([k,n])=>`<button class="${ui.biz===k?'on':''}" data-act="biz" data-v="${k}">${n}${S[k].own?' <small>'+pctTxt(bizPct(k))+'</small>':(typeof rebLocked==='function'&&rebLocked(k))?' <small>Locked</small>':' <small>'+fmt(BIZ[k])+'</small>'}</button>`).join('')}</div>`+doneCard(ui.biz)+
-    ({taxi:()=>vFleet('taxi'),air:()=>vFleet('air'),tob:vTob,market:()=>vLines('market'),oil:()=>vLines('oil'),def:()=>vLines('def'),casino:()=>vLines('casino'),tech:()=>vLines('tech'),bank:()=>vLines('bank'),fc:()=>vLines('fc'),space:()=>vLines('space'),team:vTeam})[ui.biz]()+growthCard(ui.biz);
+    ({taxi:()=>vFleet('taxi'),air:()=>vFleet('air'),tob:vTob,market:()=>vLines('market'),oil:()=>vLines('oil'),def:()=>vLines('def'),casino:()=>vLines('casino'),tech:()=>vLines('tech'),bank:()=>vLines('bank'),fc:()=>vLines('fc'),space:()=>vLines('space'),sol:()=>vLines('sol'),team:vTeam})[ui.biz]()+growthCard(ui.biz);
 }
 function vFleet(b){
   const F=FLEET[b],T=S[b];
@@ -1582,10 +1602,10 @@ function sheetRip(){
 }
 
 /* ================= Casino games (play money only) ================= */
-const BETS=[10,100,1e3,1e4,1e5,1e6,1e7,1e8,1e9,1e10,1e11,1e12,1e13];
+const BETS=Array.from({length:34},(_,k)=>10**(k+1));
 const G={game:'slots',bet:1000,spinning:false,bj:null,bac:null,vp:null,lastWin:0};
-const tableMax=()=>Math.max(1e4,Math.floor((income()+autoRate())*10/1e3)*1e3);
-const betOk=()=>{if(G.bet>tableMax()){G.bet=tableMax();S.bet=G.bet;drawGame();toast('Table limit is '+fmt(tableMax())+' (10 min of income)');return false}if(G.bet>S.cash){toast('Not enough cash for that bet');return false}return true};
+const tableMax=()=>Math.max(10,Math.floor(S.cash));
+const betOk=()=>{if(G.bet>S.cash){toast('Not enough cash for that bet');return false}return true};
 const gstat=(win,staked)=>{if(!S.gs)S.gs={played:0,won:0,staked:0,best:0};S.gs.played++;S.gs.staked+=staked;S.gs.won+=win;if(win-staked>S.gs.best)S.gs.best=win-staked};
 /* ---------- slot machine ---------- */
 const SYM=[{k:'cherry',w:6,p:13},{k:'lemon',w:6,p:16},{k:'coin',w:5,p:22},{k:'bar',w:4,p:34},{k:'bell',w:3,p:66},{k:'crown',w:2,p:130},{k:'gem',w:1.5,p:330},{k:'seven',w:1,p:1250}];
@@ -1743,15 +1763,15 @@ function vTH(){const T=G.th;
 }
 
 /* ---------- casino tab ---------- */
-function betBar(){return `<div class="betbar"><button class="btn ghost" data-act="betdn" aria-label="Lower bet">−</button><div class="betv"><small>Bet · limit ${fmt(tableMax())}</small><b class="money">${fmt(G.bet)}</b></div><button class="btn ghost" data-act="betup" aria-label="Raise bet">+</button><button class="btn ghost" data-act="betmax">Max</button></div>`}
-function drawGame(){const g=$('#gamebox');if(!g)return;g.innerHTML=({slots:vSlots,bj:vBJ,bac:vBac,th:vTH,rou:vRou})[G.game]();const b=$('#betbox');if(b)b.innerHTML=betBar();const st=$('#gstats');if(st)st.innerHTML=gStats();header(Date.now())}
+function betBar(){return `<div class="betbar"><button class="btn ghost" data-act="betdn" aria-label="Lower bet">−</button><div class="betv"><small>Bet · no limit</small><b class="money">${fmt(G.bet)}</b></div><button class="btn ghost" data-act="betup" aria-label="Raise bet">+</button><button class="btn ghost" data-act="betmax">Max</button></div>`}
+function drawGame(){const g=$('#gamebox');if(!g)return;g.innerHTML=({slots:vSlots,bj:vBJ,bac:vBac,th:vTH,rou:vRou,rtm:vRTM})[G.game]();const b=$('#betbox');if(b)b.innerHTML=betBar();const st=$('#gstats');if(st)st.innerHTML=gStats();header(Date.now())}
 const gStats=()=>{const s=S.gs||{played:0,won:0,staked:0,best:0};return `<div class="stat"><small>Games played</small><b>${s.played}</b></div><div class="stat"><small>Net result</small><b class="${s.won-s.staked>=0?'upc':'dnc'}">${fmt(s.won-s.staked)}</b></div><div class="stat"><small>Best win</small><b>${fmt(s.best)}</b></div>`};
 function vPlay(){
   if(S.bet&&!G.init){G.bet=S.bet}G.init=1;
-  const tabs=[['slots','Slots'],['bj','Blackjack'],['rou','Roulette'],['bac','Baccarat'],['th','Hold\'em']];
+  const tabs=[['slots','Slots'],['bj','Blackjack'],['rou','Roulette'],['bac','Baccarat'],['th','Hold\'em'],['rtm','Rack the Mist']];
   return `<div class="card casinoban hasph">${photo('casino',900,'pbg')}<div class="grow"><h3>Tycoon Casino</h3><p class="sub">Play money only: bets use your game cash.</p></div><div class="chipstack">${['#c0263b','#2f63c8','#0d6b47','#e9b92f'].map((c,k)=>`<i style="background:${c};transform:translateY(${-k*5}px)"></i>`).join('')}</div></div>
   <div class="seg g5">${tabs.map(([k,n])=>`<button class="${G.game===k?'on':''}" data-act="game" data-v="${k}">${n}</button>`).join('')}</div>
-  <div id="betbox">${betBar()}</div><div id="gamebox">${({slots:vSlots,bj:vBJ,bac:vBac,th:vTH,rou:vRou})[G.game]()}</div>
+  <div id="betbox">${betBar()}</div><div id="gamebox">${({slots:vSlots,bj:vBJ,bac:vBac,th:vTH,rou:vRou,rtm:vRTM})[G.game]()}</div>
   <div class="card"><div class="stats" id="gstats" style="margin:0">${gStats()}</div></div>`;
 }
 
@@ -1936,12 +1956,12 @@ const EXPC=[50,500,5e3,5e4,5e5];const expCost=(b,k)=>nice(BIZ[b]*EXPC[k]);
 const MGRR=[['Manager',1.5],['Director',2],['CEO',3]],MGRC=[200,2e4,2e6];const mgrCost=(b,l)=>nice(BIZ[b]*MGRC[l]);
 const MGRN={taxi:'Rita Okafor',tob:'Sam Patel',market:'Grace Liu',oil:'Hank Morrow',def:'Col. Dana Reyes',air:'Elena Vasquez',casino:'Frankie Moretti',tech:'Priya Raman',bank:'James Whitlock',fc:'Marco Bellini',space:'Dr. Yuki Sato'};
 const g2=()=>{if(!S.exp)S.exp={};if(!S.mgr)S.mgr={};if(!S.ach)S.ach={};if(!S.fx)S.fx=[];if(!S.daily)S.daily={last:'',streak:0,best:0};if(!S.rv)S.rv={lvl:0,w:0,t:Date.now()};if(!S.bots)S.bots=[];if(S.legacy==null)S.legacy=0;if(S.pres==null)S.pres=0;
-  Object.keys(NEWB).forEach(k=>{if(!S[k])S[k]={own:false,lv:Array(8).fill(0)}})};
+  Object.keys(NEWB).forEach(k=>{if(!S[k])S[k]={own:false,lv:Array(LINES[k]?LINES[k].lines.length:8).fill(0)}})};
 g2();
 if(S.ach&&S.ach.pres1&&!S.fixPres1){S.cash=0;S.fixPres1=1}
 if((S.pres||0)>=1&&!S.fixPres2){/* sold under an older version that let cards, items or cash carry over: redo the sale properly */
   const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});const me={...S.me};['outfit','eyes','neck','head','hand'].forEach(k=>{if(me[k]&&!paid[me[k]]&&!(me[k]==='cchain'&&S.ccUnl))me[k]=k==='outfit'?'tee':''});
-  const keep={iap:S.iap,iapOff:S.iapOff,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
+  const keep={iap:S.iap,iapOff:S.iapOff,rtm:S.rtm,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
   S=Object.assign(fresh(),keep);g2();S.cash=5000;S.bots=[];S.tlog=[];save();
   setTimeout(()=>toast('Your last empire sale carried over money it shouldn\u2019t have. It has been redone and you restart with $5,000.'),1200)}
 const fxMul=k=>S.fx.reduce((a,f)=>a*(f.until>Date.now()&&(f.k==='all'||f.k===k)?f.m:1),1);
@@ -2014,18 +2034,18 @@ const MAXM=MGRR[2][1]*(1+.25*5);
 const maxInc=b=>{if(LINES[b])return LINES[b].lines.reduce((a,l,i)=>a+aTot(b,i,50),0)*MAXM;if(b==='taxi')return 10*TAXIS[9][2]*MAXM;if(b==='air')return Array.from({length:20},(_,i)=>PLANES[6][2]*rMult(i)).reduce((a,c)=>a+c,0)*MAXM;
   if(b==='tob')return Array.from({length:25},(_,n)=>tobInc(n)).reduce((a,c)=>a+c,0)*(1+TOBB.reduce((a,c)=>a+c,0))*3*MAXM;if(b==='prop')return PROPS.reduce((a,p)=>a+p.rent*1.8,0);return 0};
 const PRES_STAGE=(()=>{const base=['market','oil','def','casino'].reduce((a,b)=>a+maxVal(b),0)+BIZ.air+20*PLANES[6][1]+PROPS.reduce((a,p)=>a+p.price,0);let s=base;return [s,s+=maxVal('tech'),s+=maxVal('bank'),s+=maxVal('fc'),s+=maxVal('space')].map(v=>nice(v*.9))})();
-const presNeed=()=>{const n=S.pres||0;return n<5?PRES_STAGE[n]:nice(PRES_STAGE[4]*2**(n-4))};
+const presNeed=()=>{const n=S.pres||0;return n<5?PRES_STAGE[n]:nice(SOL_STAGE()*2**(n-5))};
 
 function doPrestige(){if(!canSell())return;
   /* a sale wipes everything: cash, businesses, property, stocks, crypto, cards, cars, jets, homes, clothes, bots.
      Kept: number of sales, empire name, look, missions done, and anything bought with real money */
   const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});
   const me={...S.me};['outfit','eyes','neck','head','hand'].forEach(k=>{if(me[k]&&!paid[me[k]]&&!(me[k]==='cchain'&&S.ccUnl))me[k]=k==='outfit'?'tee':''});
-  const keep={iap:S.iap,iapOff:S.iapOff,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
+  const keep={iap:S.iap,iapOff:S.iapOff,rtm:S.rtm,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
   MIS.forEach(m=>{if(m[0]!=='reb'&&!S.ach[m[0]]){try{const[v,t]=m[2]();if(v>=t)S.ach[m[0]]=1}catch(e){}}});keep.ach=S.ach;
   S=Object.assign(fresh(),keep);g2();syncCC();S.cash=5000;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. You get $5,000 and all income is now +'+Math.round((legacyMult()-1)*100)+'% forever')}
 /* ---------- what's new ---------- */
-const VER=5;
+const VER=6;
 const NEWS=[['Sell your empire','Max out your empire, sell up and start again. Each sale gives $5,000 and +10% income forever.'],['Achievements','Over 60 trophies to unlock in Headquarters.'],['Daily rewards','Log in every day to grow your streak. Day 7 pays double.'],['Random events','Heatwaves, strikes, storms and celebrity nights. Some need your decision.'],['Managers','Hire a manager, director and CEO for each business for up to ×3 income.'],['Rival tycoons','Race a rival’s net worth. Beat them to win 2 minutes of income, then face a tougher one.'],['Expansions','5 themed upgrades per business, like airline routes to Europe and a casino hotel tower. +25% each.'],['4 new mega businesses','Nimbus Tech, Harbour Bank, Tycoon FC and Tycoon Space.'],['Collections','Complete sets of cars, jets, homes, clothes, properties and cards for permanent income bonuses.'],['Completion meter','See how complete each business and your whole empire is.']];
 function bootV2(){if(!S.empire){S.seenVer=VER;return}if((S.seenVer||0)<VER){ui.sheet={t:'news'};renderSheet()}else if(dailyReady()){ui.sheet={t:'daily'};renderSheet()}}
 /* ---------- sheets ---------- */
@@ -2777,7 +2797,7 @@ Object.assign(A,{
 });
 
 /* ---------- 6. what's new ---------- */
-NEWS.length=0;NEWS.push(['Roulette is here','Take a seat at Sharlene’s new 3D European roulette table in the casino. Bet on numbers, colours, dozens and more, then watch the wheel spin.']);
+NEWS.length=0;NEWS.push(['Rack the Mist','A new 3D stealth minigame in the casino. Start at the Gooldurks pharmacy counter, grab the nicotine spray and get out. You move 1 step, the staff move 2, so use the shelves to block them. Every getaway pays 30 seconds of income.'],['No more betting limits','Bet as much as you like in every casino game, up to all your cash.'],['Solar Empire','The final business, unlocked after 5 empire sales: buy every planet in the solar system, then build housing societies on each one.']);
 syncCC();
 
 /* ===== p26: every business gets its own interactive screen ===== */
@@ -3037,7 +3057,7 @@ function vRou(){const R=rou(),tot=rTotal(),last=R.res&&!R.spin?R.res:null;
   </div></div></div>
   <div class="gbtns rbtns"><button class="btn" data-act="rspin" ${R.spin||!tot?'disabled':''}><span>${R.spin?'Spinning…':'Spin · '+fmt(tot)}</span></button><button class="btn ghost" data-act="rclear" ${R.spin||!tot?'disabled':''}><span>Clear</span></button><button class="btn ghost" data-act="rrebet" ${R.spin||!R.prev||tot?'disabled':''}><span>Rebet</span></button></div>
   <p class="sub" style="text-align:center;margin-top:8px">Numbers pay 35:1 · dozens and columns 2:1 · red, black, odd, even, 1–18 and 19–36 pay 1:1</p>`}
-function rSpin(){const R=rou();if(R.spin)return;const tot=rTotal();if(!tot)return;if(tot>tableMax())return toast('Table limit is '+fmt(tableMax())+' (10 min of income)');if(tot>S.cash)return toast('Not enough cash for those bets');
+function rSpin(){const R=rou();if(R.spin)return;const tot=rTotal();if(!tot)return;if(tot>tableMax())return toast('Not enough cash for those bets');if(tot>S.cash)return toast('Not enough cash for those bets');
   S.cash-=tot;const n=RWHEEL[Math.floor(Math.random()*37)],idx=RWHEEL.indexOf(n);
   let pay=0;for(const[k,v]of Object.entries(R.bets)){const[m,f]=rBetInfo(k);if(f(n))pay+=v*m}
   R.prev={...R.bets};R.spin=true;R.res={n,pay,bet:tot};const pres=S.pres||0,sid=Date.now();S.rouPend={pay,pres,sid};
@@ -3050,14 +3070,127 @@ function rSpin(){const R=rou();if(R.spin)return;const tot=rTotal();if(!tot)retur
     toast(n+' '+(n===0?'green':rCol(n)==='r'?'red':'black')+(pay?' · you won '+fmt(pay):''))},5300)}
 Object.assign(A,{
   rbet:d=>{const R=rou();if(R.spin)return 'nosave';if(R.res&&!R.spin&&!Object.keys(R.bets).length)R.res=null;const tot=rTotal()+G.bet;
-    if(tot>tableMax()){toast('Table limit is '+fmt(tableMax())+' (10 min of income)');return 'nosave'}if(tot>S.cash){toast('Not enough cash for that bet');return 'nosave'}
+    if(tot>tableMax()){toast('Not enough cash for that bet');return 'nosave'}if(tot>S.cash){toast('Not enough cash for that bet');return 'nosave'}
     R.bets[d.v]=(R.bets[d.v]||0)+G.bet;drawGame();return 'nosave'},
   rclear:()=>{const R=rou();if(R.spin)return 'nosave';R.bets={};drawGame();return 'nosave'},
-  rrebet:()=>{const R=rou();if(R.spin||!R.prev)return 'nosave';const t=Object.values(R.prev).reduce((a,b)=>a+b,0);if(t>tableMax())return toast('Table limit is '+fmt(tableMax())),'nosave';if(t>S.cash)return toast('Not enough cash to rebet'),'nosave';R.res=null;R.bets={...R.prev};drawGame();return 'nosave'},
+  rrebet:()=>{const R=rou();if(R.spin||!R.prev)return 'nosave';const t=Object.values(R.prev).reduce((a,b)=>a+b,0);if(t>tableMax())return toast('Not enough cash to rebet'),'nosave';if(t>S.cash)return toast('Not enough cash to rebet'),'nosave';R.res=null;R.bets={...R.prev};drawGame();return 'nosave'},
   rspin:()=>{rSpin();return 'nosave'}
 });
 /* a spin interrupted by closing the app is paid the next time the game opens (never after an empire sale) */
 if(S.rouPend){if((S.pres||0)===S.rouPend.pres&&S.rouPend.pay>0)earn(S.rouPend.pay);S.rouPend=null}
+
+/* ===== p29: Rack the Mist · Solar Empire ===== */
+
+/* ---------------- Rack the Mist: a 3D stealth level in the Gooldurks pharmacy ---------------- */
+const RTM_N=7,RTM_C=44;
+const RTM_LV=[{"h":"0000000/0111000/0000000/0100000/1100000/1000000/0000000/0000000","v":"01110000/00010000/00000000/00111000/00010100/01000000/00010000","st":[0,6],"ex":[6,2],"sp":[2,1],"g":[[4,1],[2,2]],"n":14},{"h":"0000000/1000001/0011000/0010011/0010010/0110000/0000000/0000000","v":"00000000/00000000/00000100/00000000/01010100/01010000/00000000","st":[0,6],"ex":[6,0],"sp":[3,1],"g":[[5,3],[6,1]],"n":17},{"h":"0000000/0010101/0000000/0010000/0010100/0110100/0111111/0000000","v":"00000000/01000000/00000000/00100100/00100000/00000000/01001000","st":[0,6],"ex":[6,0],"sp":[2,1],"g":[[2,4],[4,4]],"n":14},{"h":"0000000/0000000/0000000/0001011/0111100/0111100/1101000/0000000","v":"00001000/00000110/00000000/01101000/00000000/00001010/00010000","st":[0,6],"ex":[6,0],"sp":[3,1],"g":[[3,0],[6,1]],"n":20},{"h":"0000000/0000010/1000100/0010000/1100000/0011000/1000000/0000000","v":"00010000/00100000/00000100/01100000/00100000/00000000/00000100","st":[0,6],"ex":[6,1],"sp":[3,1],"g":[[3,0],[2,2]],"n":16},{"h":"0000000/0001000/1001000/0111100/0000100/1011101/1000000/0000000","v":"00000010/01010000/01100000/00010000/00000100/00000010/00000000","st":[0,6],"ex":[6,1],"sp":[3,1],"g":[[6,0],[4,4]],"n":19},{"h":"0000000/1110000/0000000/0010000/0110000/0100101/0000101/0000000","v":"00000100/00101010/00001000/00000100/00111010/01000010/00001000","st":[0,6],"ex":[6,0],"sp":[3,1],"g":[[5,2],[6,2]],"n":18},{"h":"0000000/0111100/0100000/0101100/0000010/0100001/1110111/0000000","v":"01000000/00001100/01101010/00100000/01000000/00101010/00000100","st":[0,6],"ex":[6,0],"sp":[1,1],"g":[[6,5],[3,1]],"n":23},{"h":"0000000/0000010/1000000/0110000/0000001/0011000/1111000/0000000","v":"00001000/00000000/00000010/00011110/01010010/00011010/00000000","st":[0,6],"ex":[6,0],"sp":[2,0],"g":[[4,1],[3,5]],"n":21},{"h":"0000000/1100000/0001001/0111100/0000000/0111100/0000000/0000000","v":"00000000/00000100/00010000/00110000/00111110/00000000/01011000","st":[0,6],"ex":[6,0],"sp":[1,0],"g":[[6,1],[2,4]],"n":24},{"h":"0000000/1000101/0011000/0000000/0110010/0110010/1101000/0000000","v":"00010000/00000010/00101000/00000000/00000000/00101000/00010000","st":[0,6],"ex":[6,1],"sp":[1,1],"g":[[2,2],[6,2]],"n":22},{"h":"0000000/0011110/0101000/0001010/0100000/1000001/0111100/0000000","v":"01000000/00000000/01000000/00110100/00000000/00000100/00000000","st":[0,6],"ex":[6,0],"sp":[3,0],"g":[[3,1],[5,2]],"n":19},{"h":"0000000/1100000/0011001/1111001/0001000/0011110/0011000/0000000","v":"00000000/00000000/01010000/00000100/00001100/00010000/00000000","st":[0,6],"ex":[6,2],"sp":[2,1],"g":[[3,3],[6,0],[2,2]],"n":23},{"h":"0000000/0001000/0110000/0101000/1000000/0011101/0000010/0000000","v":"01000000/00001000/00000100/00010000/00010000/00000100/00000000","st":[0,6],"ex":[6,0],"sp":[1,0],"g":[[6,3],[3,1],[6,2]],"n":20},{"h":"0000000/0101010/1101001/0000100/0100000/0001100/0011100/0000000","v":"00000000/01000110/01001000/00000010/01000100/01000100/00000010","st":[0,6],"ex":[6,2],"sp":[2,0],"g":[[3,1],[3,4],[3,2]],"n":22},{"h":"0000000/0000011/0001100/0111010/0000000/0111110/0010000/0000000","v":"01000000/01001100/00000100/00001010/00010000/00100000/00000000","st":[0,6],"ex":[6,0],"sp":[2,0],"g":[[6,3],[5,3],[3,1]],"n":20},{"h":"0000000/0011100/0111100/0000100/0011100/0111110/0000000/0000000","v":"00010000/00000000/00011100/00000010/00000100/00100000/00000000","st":[0,6],"ex":[6,0],"sp":[1,0],"g":[[4,3],[4,4],[3,3]],"n":25},{"h":"0000000/0100000/1000000/0100010/0111000/0000000/0011111/0000000","v":"00000000/01100000/00110010/00000010/00000000/01010100/00000100","st":[0,6],"ex":[6,0],"sp":[1,0],"g":[[6,1],[5,3],[2,2]],"n":23}].map(l=>({h:l.h.split('/').map(r=>[...r].map(c=>c==='1')),v:l.v.split('/').map(r=>[...r].map(c=>c==='1')),st:l.st,ex:l.ex,sp:l.sp,g:l.g,n:l.n}));
+const rtmS=()=>{if(!S.rtm)S.rtm={best:0,wins:0,earned:0};return S.rtm};
+function rtmWall(L,x,y,dx,dy){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=RTM_N||ny>=RTM_N)return true;if(dx===1)return L.v[y][x+1];if(dx===-1)return L.v[y][x];if(dy===1)return L.h[y+1][x];return L.h[y][x]}
+function rtmStep(L,g,p){if(g[0]!==p[0]){const dx=Math.sign(p[0]-g[0]);if(!rtmWall(L,g[0],g[1],dx,0))return [g[0]+dx,g[1]]}if(g[1]!==p[1]){const dy=Math.sign(p[1]-g[1]);if(!rtmWall(L,g[0],g[1],0,dy))return [g[0],g[1]+dy]}return g}
+function rtmNew(i){const L=RTM_LV[i];G.rtm={i,p:[...L.st],has:false,g:L.g.map(x=>[...x]),over:null,moves:0,busy:false}}
+const rtm=()=>{if(!G.rtm)rtmNew(Math.min(rtmS().best,RTM_LV.length-1));return G.rtm};
+const RTM_EMP=['#8d5524','#f1c27d','#c68642','#e0ac69','#5c3a21'];
+const empSvg=k=>`<svg viewBox="0 0 40 64" width="40" height="64" aria-hidden="true"><ellipse cx="20" cy="62" rx="11" ry="2.5" fill="#0006"/><rect x="12" y="44" width="6" height="16" rx="2" fill="#2a3138"/><rect x="22" y="44" width="6" height="16" rx="2" fill="#2a3138"/>
+ <path d="M9 28Q9 22 20 22Q31 22 31 28V46H9Z" fill="#e9eef2"/><path d="M12 26H28V48H12Z" fill="#2f8f4a"/><rect x="15" y="31" width="10" height="5" rx="1" fill="#fff"/><text x="20" y="35" text-anchor="middle" font-size="4.5" font-weight="800" fill="#2f8f4a" font-family="Arial,sans-serif">G</text>
+ <circle cx="20" cy="14" r="8" fill="${RTM_EMP[k%5]}"/><path d="M11.5 11Q12 4 20 4Q28 4 28.5 11Z" fill="#2f8f4a"/><path d="M27 10H33" stroke="#2f8f4a" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="14" r="1.1" fill="#111"/><circle cx="23" cy="14" r="1.1" fill="#111"/><path d="M17 18.5Q20 17 23 18.5" stroke="#111" fill="none" stroke-width=".9"/></svg>`;
+const sprayHtml=`<svg viewBox="0 0 30 46" width="26" height="40" aria-hidden="true"><defs><linearGradient id="nsG" x1="0" x2="1"><stop offset="0" stop-color="#e9eef2"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#bfc7d0"/></linearGradient></defs><rect x="12" y="2" width="6" height="8" rx="1.5" fill="#3b8fe0"/><rect x="10" y="9" width="10" height="5" rx="1" fill="#1f5fbf"/><rect x="6" y="14" width="18" height="28" rx="4" fill="url(#nsG)" stroke="#9aa3ad"/><rect x="6" y="22" width="18" height="12" fill="#3b8fe0"/><text x="15" y="30" text-anchor="middle" font-size="5" font-weight="800" fill="#fff" font-family="Arial,sans-serif">NICO</text></svg>`;
+function rtmPlayer(){const m=S.me,o=ITEMS[m.outfit]||ITEMS.tee,sk=(SKIN[m.skin]||SKIN[0]),col=o.st==='tee'?'#e9eef2':o.col;
+  return `<div class="rtmme"><div class="rtmhead">${avatarSvg(36,true)}</div><div class="rtmbody" style="background:${col}"></div><div class="rtmlegs"></div></div>`}
+function rtmBoard(){const R=rtm(),L=RTM_LV[R.i],C=RTM_C;let w='';
+  for(let y=0;y<=RTM_N;y++)for(let x=0;x<RTM_N;x++)if(L.h[y][x]&&y>0&&y<RTM_N)w+=`<div class="rtmw" style="left:${x*C}px;top:${y*C}px;width:${C}px"><i></i></div>`;
+  for(let y=0;y<RTM_N;y++)for(let x=1;x<RTM_N;x++)if(L.v[y][x])w+=`<div class="rtmw v" style="left:${x*C}px;top:${y*C}px;width:${C}px"><i></i></div>`;
+  for(let x=0;x<RTM_N;x++)w+=`<div class="rtmw edge" style="left:${x*C}px;top:0;width:${C}px"><i></i></div>`;
+  const [ex,ey]=L.ex,[sx,sy]=L.st;
+  return `<div class="rtmboard" style="width:${RTM_N*C}px;height:${RTM_N*C}px">
+   <div class="rtmcell exitc" style="left:${ex*C}px;top:${ey*C}px"><span>EXIT</span></div><div class="rtmcell startc" style="left:${sx*C}px;top:${sy*C}px"></div>
+   ${w}
+   <div class="rtmspr dec" style="transform:translate3d(${sx*C}px,${sy*C-C*.45}px,0)"><div class="bb"><div class="rtmcounter"><b>PHARMACY</b></div></div></div>
+   <div class="rtmspr dec" style="transform:translate3d(${(ex+.55)*C}px,${ey*C}px,0)"><div class="bb"><div class="rtmdoor"><b>EXIT</b><i></i><i></i></div></div></div>
+   <div class="rtmspr" id="rtmSp" style="transform:translate3d(${L.sp[0]*C}px,${L.sp[1]*C}px,0);${R.has?'display:none':''}"><div class="bb"><div class="rtmspray">${sprayHtml}</div></div></div>
+   ${R.g.map((g,k)=>`<div class="rtmspr g" id="rtmG${k}" style="transform:translate3d(${g[0]*C}px,${g[1]*C}px,0)"><div class="bb">${empSvg(k+R.i)}</div></div>`).join('')}
+   <div class="rtmspr me" id="rtmP" style="transform:translate3d(${R.p[0]*C}px,${R.p[1]*C}px,0)"><div class="bb">${rtmPlayer()}${R.has?`<div class="rtmcarry">${sprayHtml}</div>`:''}</div></div>
+  </div>`}
+const rtmPay=()=>Math.max(100,Math.round((income()+autoRate())/2));
+function vRTM(){const R=rtm(),st=rtmS(),L=RTM_LV[R.i];
+  return `<div class="card rtmcard"><div class="row"><div class="grow"><h3>Rack the Mist</h3><p class="sub">Level ${R.i+1} of ${RTM_LV.length} · ${L.g.length} Gooldurks staff · ${R.moves} moves</p></div><span class="tag money">Win ${fmt(rtmPay())}</span></div>
+  <p class="sub" style="margin-top:6px">${R.has?'<b>Got the spray!</b> Now get to the exit without being caught.':'You start at the pharmacy counter. Grab the <b>nicotine spray</b>, then get to the <b>exit</b>.'} You move 1 step, Gooldurks staff move 2. They always try to close the gap sideways first, so use the shelves to trap them.</p>
+  <div class="rtmstage" id="rtmStage">${rtmBoard()}
+   ${R.over?`<div class="rtmover ${R.over}"><b>${R.over==='win'?'Clean getaway!':'Caught by Gooldurks staff!'}</b><small>${R.over==='win'?'You earned '+fmt(R.prize||0):'Security walked you out. Try again.'}</small>
+   <div class="rtmob">${R.over==='win'&&R.i<RTM_LV.length-1?`<button class="btn" data-act="rtmlv" data-v="${R.i+1}">Next level</button>`:''}<button class="btn ${R.over==='win'?'ghost':''}" data-act="rtmlv" data-v="${R.i}">${R.over==='win'?'Replay':'Try again'}</button></div></div>`:''}</div>
+  <div class="rtmpad"><span></span><button class="btn ghost" data-act="rtmmv" data-v="0" aria-label="Up">▲</button><span></span>
+   <button class="btn ghost" data-act="rtmmv" data-v="3" aria-label="Left">◀</button><button class="btn ghost" data-act="rtmmv" data-v="4">Wait</button><button class="btn ghost" data-act="rtmmv" data-v="1" aria-label="Right">▶</button>
+   <span></span><button class="btn ghost" data-act="rtmmv" data-v="2" aria-label="Down">▼</button><span></span></div>
+  <div class="rtmlvls">${RTM_LV.map((_,k)=>`<button class="${k===R.i?'on':''} ${k<st.best?'done':''}" data-act="rtmlv" data-v="${k}" ${k>st.best?'disabled':''}>${k+1}</button>`).join('')}</div>
+  <div class="stats" style="margin-top:10px"><div class="stat"><small>Levels beaten</small><b>${Math.min(st.best,RTM_LV.length)}/${RTM_LV.length}</b></div><div class="stat"><small>Getaways</small><b>${st.wins}</b></div><div class="stat"><small>Earned</small><b>${fmt(st.earned)}</b></div></div></div>`}
+const RTM_MV=[[0,-1],[1,0],[0,1],[-1,0],[0,0]];
+const rtmPos=(id,p)=>{const e=document.getElementById(id);if(e)e.style.transform=`translate3d(${p[0]*RTM_C}px,${p[1]*RTM_C}px,0)`};
+function rtmMove(m){const R=rtm();if(R.busy||R.over)return;const L=RTM_LV[R.i],[dx,dy]=RTM_MV[m];
+  if((dx||dy)&&rtmWall(L,R.p[0],R.p[1],dx,dy)){const e=document.getElementById('rtmP');if(e){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}return}
+  R.p=[R.p[0]+dx,R.p[1]+dy];R.moves++;rtmPos('rtmP',R.p);
+  const end=o=>{R.over=o;R.busy=false;if(o==='win'){const st=rtmS(),pay=rtmPay();R.prize=pay;earn(pay);st.wins++;st.earned+=pay;st.best=Math.max(st.best,R.i+1);toast('Clean getaway! You earned '+fmt(pay))}else toast('Caught by Gooldurks staff!');save();setTimeout(()=>{if(G.game==='rtm')drawGame()},o==='win'?250:350)};
+  if(R.g.some(g=>g[0]===R.p[0]&&g[1]===R.p[1]))return end('caught');
+  if(!R.has&&R.p[0]===L.sp[0]&&R.p[1]===L.sp[1]){R.has=true;const s=document.getElementById('rtmSp');if(s)s.style.display='none';const p=document.getElementById('rtmP');if(p&&!p.querySelector('.rtmcarry'))p.querySelector('.bb').insertAdjacentHTML('beforeend',`<div class="rtmcarry">${sprayHtml}</div>`);toast('Got the nicotine spray! Now get out')}
+  if(R.has&&R.p[0]===L.ex[0]&&R.p[1]===L.ex[1])return end('win');
+  R.busy=true;
+  const half=()=>{let caught=false;R.g=R.g.map(g=>{const n=rtmStep(L,g,R.p);if(n[0]===R.p[0]&&n[1]===R.p[1])caught=true;return n});R.g.forEach((g,k)=>rtmPos('rtmG'+k,g));return caught};
+  setTimeout(()=>{if(half())return end('caught');setTimeout(()=>{if(half())return end('caught');R.busy=false},170)},170)}
+Object.assign(A,{
+  rtmmv:d=>{rtmMove(+d.v);return 'nosave'},
+  rtmlv:d=>{const i=+d.v;if(i>rtmS().best||i>=RTM_LV.length)return 'nosave';rtmNew(i);drawGame();return 'nosave'}});
+document.addEventListener('keydown',e=>{if(ui.view!=='play'||G.game!=='rtm'||ui.sheet)return;const k={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3,' ':4}[e.key];if(k==null)return;e.preventDefault();rtmMove(k)});
+{let sx=0,sy=0,on=false;document.addEventListener('touchstart',e=>{const st=e.target.closest&&e.target.closest('#rtmStage');if(!st){on=false;return}on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;rtmMove(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0))},{passive:true})}
+{const bb=betBar;betBar=function(){return G.game==='rtm'?'':bb()}}
+
+/* ---------------- Solar Empire: buy the planets, build housing societies ---------------- */
+const SOLP=[['Mercury','#b5a48c'],['Venus','#e3c27a'],['Earth','#3b8fe0'],['Mars','#c1502e'],['Jupiter','#d8a26a'],['Saturn','#e8cf8f'],['Uranus','#8fdde8'],['Neptune','#3f63d8'],['The Sun','#ffb03a']];
+const SOCN=[['Crater Heights','Sunside Villas','Caloris Gardens','Iron Ridge Estate','Twilight Terraces'],['Cloud Nine Towers','Aphrodite Park','Golden Haze Estate','Maxwell Mews','Morning Star Commons'],
+ ['Ocean View Society','Greenbelt Commons','Harbour Lights','Evergreen Estate','Blue Marble Towers'],['Red Dune Estate','Olympus Heights','Valles Villas','Phobos View','Rust Belt Commons'],
+ ['Red Spot Towers','Europa Lakes','Io Lava Lofts','Ganymede Gardens','Storm Ring Estate'],['Ringside Residences','Titan Bay','Enceladus Springs','Cassini Gardens','Halo Heights'],
+ ['Ice Giant Lodge','Tilted Towers','Miranda Cliffs','Aqua Haze Estate','Polar Night Villas'],['Deep Blue Society','Triton Shores','Trident Towers','Windward Estate','Nereid Gardens'],
+ ['Corona Collective','Solar Flare Lofts','Dyson Ring Estate','Photon Park','Helios Heights']];
+const SOC_C=[5,25,100,400,1500],SOC_LV=[1,10,20,30,40],TF_MS=300000;
+NEWB.sol={name:'Solar Empire',biz:250e15,unit:'planet',lines:SOLP.map(p=>p[0]),c:SOLP.map(p=>p[1]),desc:'Own the whole solar system. Buy every planet, then build housing societies on each one, all the way to a city around the Sun.'};
+BIZ.sol=NEWB.sol.biz;BIZNAME.sol=DEFNAME.sol=NEWB.sol.name;DESC.sol=NEWB.sol.desc;
+LINES.sol={title:NEWB.sol.name,unit:'planet',lines:SOLP.map(([n,c],i)=>[n,nice(NEWB.sol.biz*2.6**i),c])};
+ART.sol='<svg viewBox="0 0 120 80" width="110"><circle cx="20" cy="40" r="14" fill="#ffb03a"/><circle cx="20" cy="40" r="19" fill="#ffb03a" opacity=".25"/><ellipse cx="20" cy="40" rx="44" ry="14" fill="none" stroke="#ffffff30"/><ellipse cx="20" cy="40" rx="72" ry="24" fill="none" stroke="#ffffff22"/><ellipse cx="20" cy="40" rx="98" ry="34" fill="none" stroke="#ffffff18"/><circle cx="62" cy="31" r="5" fill="#3b8fe0"/><circle cx="88" cy="58" r="8" fill="#d8a26a"/><ellipse cx="88" cy="58" rx="13" ry="3" fill="none" stroke="#e8cf8f" stroke-width="1.5"/><circle cx="108" cy="20" r="4" fill="#3f63d8"/></svg>';
+EXPN.sol=['Interplanetary transit','Orbital shipyards','Space elevators','Planetary council','Galactic stock listing'];MGRN.sol='Commander Nova Reyes';
+REB.sol=5;BTOK.sol='SOL';BIZK.push('sol');INCB.push('sol');g2();
+const solT=()=>{const T=S.sol;if(!T.soc)T.soc=Array(SOLP.length).fill(0);if(!T.tf)T.tf=Array(SOLP.length).fill(false);if(T.lv.length<SOLP.length)T.lv=[...T.lv,...Array(SOLP.length-T.lv.length).fill(0)];return T};
+const socCost=(i,k)=>nice(LINES.sol.lines[i][1]*SOC_C[k]);
+inc.sol=()=>{const T=solT();if(!T.own)return 0;return T.lv.reduce((a,l,i)=>a+aTot('sol',i,l)*(1+.25*T.soc[i])*(T.tf[i]?1.5:1),0)};
+function solPct0(){const T=solT();return T.lv.reduce((a,l)=>a+l,0)/(SOLP.length*AMAX)*.7+T.soc.reduce((a,n)=>a+n,0)/(SOLP.length*5)*.3}
+function solSocVal(){const T=solT();let v=0;T.soc.forEach((n,i)=>{for(let k=0;k<n;k++)v+=socCost(i,k)});return v}
+function SOL_STAGE(){const allSoc=SOLP.reduce((a,_,i)=>a+SOC_C.reduce((b,c)=>b+nice(LINES.sol.lines[i][1]*c),0),0);return nice((PRES_STAGE[4]/.9+maxVal('sol')+allSoc)*.9)}
+function sceneSol(){const T=solT(),sel=ui.solP??0;
+  let s=`<rect width="360" height="170" fill="#03040a"/>`;for(let k=0;k<80;k++)s+=`<circle cx="${(k*131)%360}" cy="${(k*71)%170}" r="${k%5?.5:1.1}" fill="#fff" opacity="${.25+(k%5)/8}"/>`;
+  s+=`<g transform="translate(36 85)"><circle r="30" fill="#ffb03a" opacity=".18"/><circle r="22" fill="#ffb03a" opacity=".3"/><circle r="17" fill="#ffd27a" class="${T.lv[8]?'sunpulse':''}"/></g>`;
+  SOLP.slice(0,8).forEach(([n,c],i)=>{const rx=40+i*36,ry=14+i*7.5,dur=12+i*7,l=T.lv[i],r=[3,4.5,5,4,10,9,6.5,6.5][i];
+    s+=`<ellipse cx="36" cy="85" rx="${rx}" ry="${ry}" fill="none" stroke="${i===sel?'#f0b90b88':'#ffffff1c'}"/>`;
+    const k=(ry/rx).toFixed(4),a0=(i*47+(Date.now()/1000/dur*360))%360;
+    s+=`<g style="transform:translate(36px,85px)"><g class="orb" style="--k:${k};--ik:${(1/k).toFixed(4)};--rx:${rx}px;--a0:${a0.toFixed(1)}deg;animation-duration:${dur}s;transform:scale(1,${k}) rotate(${a0.toFixed(1)}deg) translateX(${rx}px) rotate(${(-a0).toFixed(1)}deg) scale(1,${(1/k).toFixed(4)})"><g data-act="solp" data-v="${i}" style="cursor:pointer"><circle r="${r+7}" fill="transparent"/><circle r="${r}" fill="${l?c:'#3a3f47'}" stroke="${i===sel?'#f0b90b':'none'}" stroke-width="1.5"/>${i===5?`<ellipse rx="${r+6}" ry="2.4" fill="none" stroke="${l?'#e8cf8f':'#555'}" stroke-width="1.4"/>`:''}${T.soc[i]?`<circle cx="${r*.6}" cy="${-r*.6}" r="2" fill="#3fae5a"/>`:''}</g></g></g>`});
+  return sceneWrap(s)}
+function opsSol(){const T=solT(),o=ops('sol'),sel=ui.solP??0,[pn,pc]=SOLP[sel],l=T.lv[sel],n=T.soc[sel],job=o.tf,jobDone=job&&job.end<=nowT();
+  const houses=l*1200+n*25000,people=Math.round(houses*2.7),allSoc=T.soc.reduce((a,b)=>a+b,0),planets=T.lv.filter(x=>x>0).length;
+  const pInc=aTot('sol',sel,l)*(1+.25*n)*(T.tf[sel]?1.5:1)*bizMul('sol')*incMult();
+  return `<div class="card ops">${sceneSol()}
+  <div class="stats" style="margin-top:10px">${chip('Planets owned',planets+'/9')}${chip('Housing societies',allSoc+'/45')}${chip('Residents',fmtU(T.lv.reduce((a,x,i)=>a+(x*1200+T.soc[i]*25000)*2.7,0)))}</div>
+  <div class="solchips">${SOLP.map(([nm,c],i)=>`<button class="${i===sel?'on':''}" data-act="solp" data-v="${i}"><i style="background:${T.lv[i]?c:'#3a3f47'}"></i>${nm.replace('The ','')}</button>`).join('')}</div>
+  <div class="solp"><div class="solorb" style="background:radial-gradient(circle at 35% 30%,#fff8,${l?pc:'#3a3f47'} 45%,#0008)"></div><div class="grow"><h3>${pn}</h3><p class="sub">${l?`Level ${l} · ${houses.toLocaleString()} homes · ${people.toLocaleString()} residents${T.tf[sel]?' · terraformed':''}`:'Not owned yet. Buy it in the list below.'}</p>${l?`<p class="sub">Earning <b class="money">${pm(pInc)}</b></p>`:''}</div></div>
+  <h3 style="margin-top:12px">Housing societies on ${pn}</h3><p class="sub">Each society adds <b>+25%</b> to ${pn}'s income. Bigger societies need a higher planet level.</p>
+  <div class="list">${SOCN[sel].map((nm,k)=>{const built=k<n,next=k===n,need=SOC_LV[k],cost=socCost(sel,k);
+    return `<div class="li"><div class="mono" style="background:${built?pc:'#2a3138'};color:${built?'#13201a':'#8a8f96'}">${built?'✓':k+1}</div><div class="grow"><b>${nm}</b><small>${built?(k+1)*5000+' homes · +25% income':next?(l>=need?'Ready to build':'Needs '+pn+' level '+need):'Build the society before first'}</small></div>${built?'<span class="tag">Built</span>':next?`<button class="btn" data-act="solsoc" data-v="${sel}" ${l>=need&&S.cash>=cost?'':'disabled'}>${l>=need?'Build · '+fmt(cost):'Lv '+need}</button>`:''}</div>`}).join('')}</div>
+  <h3 style="margin-top:12px">Terraforming</h3>
+  ${job?`<div class="opcontract"><div class="grow"><b>Terraforming ${SOLP[job.i][0]}</b><small>${jobDone?'Complete!':'Air, water and parks on the way · '+cd(job.end)+' left'}</small><div class="bar mini"><i data-pg="${job.st}:${job.end}" style="width:${Math.min(100,(nowT()-job.st)/(job.end-job.st)*100)}%"></i></div></div><button class="btn" data-act="soltfdone" ${jobDone?'':'disabled'}>Finish</button></div>`:
+  `<p class="sub">Terraform a planet once for <b>×1.5</b> on its income for good (until you sell your empire). It takes 5 minutes and needs the planet at level 25 with 2 housing societies. One planet at a time.</p>
+  <button class="btn" style="width:100%;margin-top:8px" data-act="soltf" data-v="${sel}" ${T.tf[sel]||l<25||n<2?'disabled':''}>${T.tf[sel]?pn+' is terraformed':l<25||n<2?'Needs level 25 and 2 societies':'Terraform '+pn}</button>`}</div>`}
+OPSV.sol=opsSol;
+Object.assign(A,{
+  solp:d=>{ui.solP=+d.v;render();return 'nosave'},
+  solsoc:d=>{const i=+d.v,T=solT(),k=T.soc[i];if(!T.own||k>=5||T.lv[i]<SOC_LV[k])return 'nosave';const c=socCost(i,k);if(!spend(c))return 'nosave';T.soc[i]++;toast(SOCN[i][k]+' is open on '+SOLP[i][0]+'! +25% income there');render()},
+  soltf:d=>{const i=+d.v,T=solT(),o=ops('sol');if(o.tf||T.tf[i]||T.lv[i]<25||T.soc[i]<2)return 'nosave';o.tf={i,st:nowT(),end:nowT()+TF_MS};toast('Terraforming '+SOLP[i][0]);render()},
+  soltfdone:()=>{const o=ops('sol'),T=solT();if(!o.tf||o.tf.end>nowT())return 'nosave';T.tf[o.tf.i]=true;toast(SOLP[o.tf.i][0]+' is terraformed: ×1.5 income there');o.tf=null;render()}});
+setInterval(()=>{try{if(!S.empire||!S.sol||!S.sol.own)return;const o=ops('sol');if(o.tf&&o.tf.end<=nowT()&&!o.tf.told){o.tf.told=1;toast(SOLP[o.tf.i][0]+' is ready. Tap Finish to complete terraforming');if(ui.view==='biz'&&ui.biz==='sol'&&!ui.sheet){const y=window.scrollY;render();window.scrollTo(0,y)}}}catch(e){}},1000);
 
 /* ---------- loop ---------- */
 {const now=Date.now();
@@ -3089,7 +3222,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796357609';
+(function(){const BUILD='1796810362';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
