@@ -551,7 +551,7 @@ const LINES={casino:{title:'Tycoon Casinos',unit:'casino',lines:CASINOS},market:
 const AMAX=50,AG=1.1;
 const AGC=1.115;const lInc=(b,i)=>LINES[b].lines[i][1]*0.1*(b==='oil'?S.oil.p/80:1);
 const aCost=(b,i,l)=>nice(LINES[b].lines[i][1]*AGC**l);const aNext=(b,i,l)=>lInc(b,i)*AG**l;const aTot=(b,i,l)=>lInc(b,i)*(AG**l-1)/(AG-1);
-const TOBMAX=25;const tobCost=n=>nice(2000*1.15**n);const tobInc=n=>tobCost(n)*0.1;
+const TOBMAX=25;const tobCost=n=>nice(2000*(window.TOBK||1)*1.15**n);const tobInc=n=>tobCost(n)*0.1;
 const TOBP=[['Rolling papers','Feather'],['Rolling papers','Kestrel'],['Rolling papers','Origami'],['Pre-rolls','Harbour Rolls'],['Pre-rolls','Ember'],['Pre-rolls','Dusk'],['Cigarettes','Corsa'],['Cigarettes','Ridgeway'],['Cigarettes','Brighton'],['Cigarettes','Sterling'],['Vapes','Cloudline'],['Vapes','Nimbus'],['Vapes','Volt Vapor'],['Vapes','Mistral']].map(([c,b],k)=>({c,b,cost:nice(1500*1.75**k)}));
 const TOBC={'Rolling papers':'#c98a3d','Pre-rolls':'#8a4a1f','Cigarettes':'#4a5563','Vapes':'#3b6fd8'};
 /* brand bonuses grow with each brand; the full chain with every brand stocked earns about $500K/min */
@@ -585,7 +585,7 @@ const WEAR=[
    WO('topper','Silk top hat','Aurelio',35000,'#15191d','top'),WO('laurel','Gold laurel wreath','Aurelio',400000,'#e9b92f','laurel'),WO('crown','Gold crown','Aurelio',5000000,'#e9b92f','crown'),WO('pcrown','Platinum crown','Aurelio',12000000,'#e5e4e2','crown'),WO('jcrown','Jewelled crown','Aurelio',30000000,'#e9b92f','crown',{gem:1}),WO('rcrown','Royal ruby crown','Tycoon Exclusive',50000000,'#c0263b','crown',{gem:1,iap:1})].map(w=>({...w,slot:'head'}))];
 const ITEMS={};WEAR.forEach(w=>ITEMS[w.id]=w);Object.entries(LIFE).forEach(([k,a])=>a.forEach(([name,price,col],i)=>ITEMS[k+i]={id:k+i,name,price,col,cat:k}));
 const SKIN=['#f6d3b3','#e8b88f','#c68a5e','#8d5a3b','#5a3825'],HAIRC=['#1d1712','#5a3a22','#b07a3c','#d9c27a','#8a8f96'],HAIRS=['Short','Buzz','Curly','Long','Bald'];
-const offRate=()=>offFull()?1:0.4;const offTxt=()=>offFull()?'':' at the 40% offline rate';
+const offRate=()=>offFull()?0.5:0.2;const offTxt=()=>offFull()?' at the 50% offline rate':' at the 20% offline rate';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const PTYPES=['Studio','Granny flat','Unit','Townhouse','Terrace','Cottage','Family home','Duplex','Penthouse','Villa','Boutique hotel','Office tower','Shopping centre','Skyscraper','Harbour estate'];
 const SUBS=['Mount Druitt','Blacktown','Penrith','Campbelltown','Liverpool','Fairfield','Bankstown','Auburn','Granville','Parramatta','Merrylands','Lakemba','Hurstville','Rockdale','Kogarah','Strathfield','Burwood','Ashfield','Marrickville','Newtown','Redfern','Erskineville','Glebe','Leichhardt','Ryde','Epping','Castle Hill','Kellyville','Annandale','Balmain','Rozelle','Lane Cove','Chatswood','Randwick','Coogee','Dee Why','Cronulla','Manly','Paddington','Bondi Beach','Surry Hills','Potts Point','Darlinghurst','The Rocks','Pyrmont','North Sydney','Parramatta CBD','Darling Harbour','Bondi Junction','Macquarie Park','Rhodes','Miranda','Sydney CBD','Barangaroo','Circular Quay','Martin Place','Mosman','Vaucluse','Point Piper','Palm Beach'];
@@ -668,7 +668,7 @@ function processTour(now){
     const rate=income()+autoRate(),late=now-(t.start+TOUR_MS)>5000;let prize=Math.max(100,rate)*([2.5,1,.5][place-1]||1/6);if(late)prize*=offRate();prize=Math.round(prize);
     earn(prize);S.team.last=last={place,w:me[0],l:me[1],prize};S.team.played++;if(place===1){S.team.titles++;titles++}
     S.team.tour=null;ch=true;runs++;won+=prize;
-    if(S.team.auto&&S.team.autoOn)startTour(t.start+TOUR_MS,true);
+    if(S.team.auto&&S.team.autoOn)startTour(late?now:t.start+TOUR_MS,true);
   }
   if(S.team.tour&&S.team.tour.round===0&&S.team.tour.start+TOUR_MS<now)S.team.tour.start=now;
   if(runs===1)toast(last.place===1?'Champions! You won '+fmt(last.prize):'Finished #'+last.place+' — prize '+fmt(last.prize));
@@ -903,10 +903,10 @@ const hrsCash=(hrs,min)=>Math.max(min,(income()+autoRate())*60*hrs);
 const LEGEND={id:'legend',name:'Jaxon Steel',pos:'QB',r:99,cost:0};
 const IAPS=[
  {id:'starter',sec:'Best value',ic:'GO',name:'Starter pack',desc:'$250K cash, a sports coupe and a designer cap. One per player.',price:'$1.99',one:1,grant:()=>{earn(250000);S.own.cars1=true;S.own.cap=true;return '$250K cash, a Sports coupe and a Designer cap'}},
- {id:'vip',sec:'Best value',ic:'VIP',name:'VIP pass',desc:'Permanent ×2 income on everything, 100% offline earnings and a gold VIP badge.',price:'$14.99',one:1,grant:()=>{S.offlinePro=true;return '×2 income forever, 100% offline earnings and the VIP badge'}},
+ {id:'vip',sec:'Best value',ic:'VIP',name:'VIP pass',desc:'Permanent ×2 income on everything, 2.5× offline earnings (50%) and a gold VIP badge.',price:'$14.99',one:1,grant:()=>{S.offlinePro=true;return '×2 income forever, 50% offline earnings and the VIP badge'}},
  {id:'x2',sec:'Boosts',ic:'×2',name:'Double income',desc:'Doubles all business, property and dividend income, forever.',price:'$4.99',one:1,grant:()=>'×2 income, forever'},
  {id:'x3',sec:'Boosts',ic:'×3',name:'Triple income',desc:'Triples all income, forever. Stacks with Double income and VIP.',price:'$9.99',one:1,grant:()=>'×3 income, forever'},
- {id:'offline',sec:'Boosts',ic:'100%',name:'Full offline earnings',desc:'Earn 100% of your income while away instead of 40%.',price:'$49.99',one:1,owned:()=>S.offlinePro,grant:()=>{S.offlinePro=true;return '100% offline earnings'}},
+ {id:'offline',sec:'Boosts',ic:'50%',name:'Better offline earnings',desc:'Earn 50% of your income while away instead of 20%.',price:'$49.99',one:1,owned:()=>S.offlinePro,grant:()=>{S.offlinePro=true;return '50% offline earnings'}},
  {id:'ac25',sec:'Boosts',ic:'+25',name:'Turbo clicker',desc:'+25 automatic taps per second, on top of any autoclicker you own.',price:'$3.99',one:1,grant:()=>'+25 taps per second, forever'},
  {id:'warp6',sec:'Boosts',ic:'6H',name:'Time warp',desc:'Instantly collect 6 hours of your current income.',price:'$2.99',grant:()=>{const g=hrsCash(6,1e5);earn(g);return fmt(g)+' (6 hours of income)'}},
  {id:'warp24',sec:'Boosts',ic:'24H',name:'Mega time warp',desc:'Instantly collect 24 hours of your current income.',price:'$7.99',grant:()=>{const g=hrsCash(24,5e5);earn(g);return fmt(g)+' (24 hours of income)'}},
@@ -1961,7 +1961,7 @@ g2();
 if(S.ach&&S.ach.pres1&&!S.fixPres1){S.cash=0;S.fixPres1=1}
 if((S.pres||0)>=1&&!S.fixPres2){/* sold under an older version that let cards, items or cash carry over: redo the sale properly */
   const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});const me={...S.me};['outfit','eyes','neck','head','hand'].forEach(k=>{if(me[k]&&!paid[me[k]]&&!(me[k]==='cchain'&&S.ccUnl))me[k]=k==='outfit'?'tee':''});
-  const keep={iap:S.iap,iapOff:S.iapOff,rtm:S.rtm,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
+  const keep={iap:S.iap,iapOff:S.iapOff,rtm:S.rtm,eco31:1,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:S.pres,rebClaimed:Math.max(0,(S.pres||0)-1),seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:(S.rv&&S.rv.lvl)||0,w:0,t:Date.now()}};
   S=Object.assign(fresh(),keep);g2();S.cash=5000;S.bots=[];S.tlog=[];save();
   setTimeout(()=>toast('Your last empire sale carried over money it shouldn\u2019t have. It has been redone and you restart with $5,000.'),1200)}
 const fxMul=k=>S.fx.reduce((a,f)=>a*(f.until>Date.now()&&(f.k==='all'||f.k===k)?f.m:1),1);
@@ -2006,7 +2006,7 @@ const RIVALS=['Victor Kane','Ivana Cross','Damon Wolfe','Lucia Marchetti','Raj M
 const rvName=()=>RIVALS[S.rv.lvl%RIVALS.length]+(S.rv.lvl>=RIVALS.length?' II':'');
 function rvSpawn(){S.rv.w=Math.max(5e4,netWorth()*(1.6+.4*Math.min(S.rv.lvl,10)));S.rv.t=Date.now()}
 function rvTick(sec){if(!S.empire)return;if(!S.rv.w)rvSpawn();S.rv.w+=S.rv.w*.00004*sec+(income()+autoRate())/60*.6*sec;
-  if(netWorth()>S.rv.w){const r=Math.round(Math.max(1000,(income()+autoRate())*2)),n=rvName();earn(r);S.rv.lvl++;rvSpawn();toast('You beat '+n+'! +'+fmt(r)+'. A new rival appears: '+rvName());return true}}
+  if(netWorth()>S.rv.w){const r=Math.round(Math.max(100,(income()+autoRate())*1)),n=rvName();earn(r);S.rv.lvl++;rvSpawn();toast('You beat '+n+'! +'+fmt(r)+'. A new rival appears: '+rvName());return true}}
 /* ---------- events ---------- */
 const EVS=[
  {id:'celeb',need:'casino',t:'Celebrity night',d:'A movie star is gambling at your casinos and the crowds follow.',auto:{k:'casino',m:3,s:120,txt:'Casino income ×3 for 2 minutes'}},
@@ -2041,7 +2041,7 @@ function doPrestige(){if(!canSell())return;
      Kept: number of sales, empire name, look, missions done, and anything bought with real money */
   const paid={tee:true};Object.keys(S.own||{}).forEach(id=>{const it=ITEMS[id];if(it&&it.iap)paid[id]=true});
   const me={...S.me};['outfit','eyes','neck','head','hand'].forEach(k=>{if(me[k]&&!paid[me[k]]&&!(me[k]==='cchain'&&S.ccUnl))me[k]=k==='outfit'?'tee':''});
-  const keep={iap:S.iap,iapOff:S.iapOff,rtm:S.rtm,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
+  const keep={iap:S.iap,iapOff:S.iapOff,rtm:S.rtm,eco31:1,offlinePro:S.offlinePro,empire:S.empire,me,own:paid,ach:S.ach,daily:S.daily,gs:S.gs,legacy:0,pres:(S.pres||0)+1,rebClaimed:S.rebClaimed||0,seenVer:S.seenVer,bet:S.bet,bname:S.bname,drg:S.drg,ccUnl:S.ccUnl,fixPres1:1,fixPres2:1,rv:{lvl:S.rv.lvl,w:0,t:Date.now()}};
   MIS.forEach(m=>{if(m[0]!=='reb'&&!S.ach[m[0]]){try{const[v,t]=m[2]();if(v>=t)S.ach[m[0]]=1}catch(e){}}});keep.ach=S.ach;
   S=Object.assign(fresh(),keep);g2();syncCC();S.cash=5000;S.bots=[];S.tlog=[];ui.sheet=null;ui.view='home';save();render();toast('Empire sold. You get $5,000 and all income is now +'+Math.round((legacyMult()-1)*100)+'% forever')}
 /* ---------- what's new ---------- */
@@ -3007,7 +3007,7 @@ const TOGS={
   vip:{on:()=>iapOn('vip'),set:v=>{S.iapOff.vip=!v},txt:v=>v?'VIP on: ×2 income and the VIP badge':'VIP off'},
   x2:{on:()=>iapOn('x2'),set:v=>{S.iapOff.x2=!v},txt:v=>'Double income '+(v?'on':'off')},
   x3:{on:()=>iapOn('x3'),set:v=>{S.iapOff.x3=!v},txt:v=>'Triple income '+(v?'on':'off')},
-  offline:{on:offFull,set:v=>{S.iapOff.offline=!v},txt:v=>v?'Full offline earnings on':'Offline earnings back to 40%'},
+  offline:{on:offFull,set:v=>{S.iapOff.offline=!v},txt:v=>v?'Offline earnings at 50%':'Offline earnings back to 20%'},
   ac25:{on:()=>iapOn('ac25'),set:v=>{S.iapOff.ac25=!v},txt:v=>'Turbo clicker '+(v?'on':'off')},
   fjack:{on:()=>S.me.outfit==='fjack',set:v=>{S.me.outfit=v?'fjack':'tee'},txt:v=>v?'Wearing the Founder’s jacket':'Founder’s jacket taken off'},
   rcrown:{on:()=>S.me.head==='rcrown',set:v=>{S.me.head=v?'rcrown':''},txt:v=>v?'Wearing the Royal ruby crown':'Crown taken off'},
@@ -3199,6 +3199,41 @@ Object.assign(A,{
   soltfdone:()=>{const o=ops('sol'),T=solT();if(!o.tf||o.tf.end>nowT())return 'nosave';T.tf[o.tf.i]=true;toast(SOLP[o.tf.i][0]+' is terraformed: ×1.5 income there');o.tf=null;render()}});
 setInterval(()=>{try{if(!S.empire||!S.sol||!S.sol.own)return;const o=ops('sol');if(o.tf&&o.tf.end<=nowT()&&!o.tf.told){o.tf.told=1;toast(SOLP[o.tf.i][0]+' is ready. Tap Finish to complete terraforming');if(ui.view==='biz'&&ui.biz==='sol'&&!ui.sheet){const y=window.scrollY;render();window.scrollTo(0,y)}}}catch(e){}},1000);
 
+/* ===== p31: economy rebalance ===== */
+/* each business earns 4x the one before it when maxed (Super Bowl team excluded),
+   and a maxed business takes longer to pay for itself the later it comes */
+const ECO_ORDER=['taxi','tob','market','oil','def','air','casino','tech','bank','fc','space','sol'];
+const ECO_PAY=k=>5+1.5*k; /* minutes a maxed business needs to earn back everything it cost */
+let ECO_IF={};
+function ecoMaxCost(b){const X=BIZ[b]*(EXPC.reduce((a,c)=>a+c,0)+MGRC.reduce((a,c)=>a+c,0));
+  if(LINES[b]){let v=BIZ[b]+X+LINES[b].lines.reduce((a,l)=>a+l[1]*(AGC**AMAX-1)/(AGC-1),0);if(b==='sol')v+=LINES.sol.lines.reduce((a,l)=>a+SOC_C.reduce((s,c)=>s+l[1]*c,0),0);return v}
+  if(FLEET[b]){const F=FLEET[b],n=F.base+F.extra.length;return BIZ[b]+X+n*F.types[F.types.length-1][1]+F.extra.reduce((a,c)=>a+c,0)}
+  if(b==='tob')return BIZ[b]+X+Array.from({length:TOBMAX},(_,n)=>tobCost(n)).reduce((a,c)=>a+c,0)+TOBP.reduce((a,p)=>a+p.cost,0);return 0}
+function ecoMaxInc(b){return maxInc(b)*(b==='sol'?2.25:1)}
+function ecoApply(){
+  const M0=ecoMaxInc('taxi');
+  ECO_ORDER.forEach((b,k)=>{const wantC=ECO_PAY(k)*M0*4**k,cf=wantC/ecoMaxCost(b);
+    BIZ[b]=Math.max(10,nice(BIZ[b]*cf));
+    if(LINES[b])LINES[b].lines.forEach(l=>l[1]=Math.max(10,nice(l[1]*cf)));
+    if(FLEET[b]){const F=FLEET[b];F.types.forEach(t=>t[1]=Math.max(10,nice(t[1]*cf)));for(let i=0;i<F.extra.length;i++)F.extra[i]=Math.max(10,nice(F.extra[i]*cf))}
+    if(b==='tob'){window.TOBK=cf;TOBP.forEach(p=>p.cost=Math.max(10,nice(p.cost*cf)))}
+    ECO_IF[b]=1;ECO_IF[b]=M0*4**k/ecoMaxInc(b)});
+}
+function ecoAssetMax(b){return ecoMaxCost(b)-BIZ[b]*(EXPC.reduce((a,c)=>a+c,0)+MGRC.reduce((a,c)=>a+c,0))}
+ecoApply();
+BIZ.sol=Math.max(BIZ.sol,nice(BIZ.space*4));
+{const bm=bizMul;bizMul=function(k){return bm(k)*(ECO_IF[k]||1)}}
+/* empire sale targets: 90% of what a fully maxed empire is worth at each stage */
+{const props=PROPS.reduce((a,p)=>a+p.price,0),av=n=>ECO_ORDER.filter(b=>b!=='sol'&&(!REB[b]||REB[b]<=n));
+ for(let n=0;n<5;n++)PRES_STAGE[n]=nice((av(n).reduce((a,b)=>a+ecoAssetMax(b),0)+props)*.9)}
+SOL_STAGE=function(){return nice(PRES_STAGE[4]+ecoAssetMax('sol')*.9)};
+/* one-time adjustment for saves from before the rebalance: no instant finishes with old-scale cash */
+if(S.empire&&!S.eco31){S.eco31=1;const cap=Math.max(5000,(income()+autoRate())*30);let cut=false;
+  if(S.cash>cap){S.cash=cap;cut=true}
+  const sv=S.st.own.reduce((a,o,i)=>a+o*S.st.p[i],0);if(sv>cap){S.st.own=S.st.own.map(o=>Math.floor(o*cap/sv));cut=true}
+  const cv=S.cr.own.reduce((a,o,i)=>a+o*S.cr.p[i],0);if(cv>cap){S.cr.own=S.cr.own.map(o=>o*cap/cv);cut=true}
+  if(cut){if(S.rv)rvSpawn();setTimeout(()=>toast('The economy has been rebalanced. Your empire is safe, but cash above 30 minutes of income was trimmed'),1500)}}
+
 /* ---------- loop ---------- */
 {const now=Date.now();
  let offG=0;if(S.nextPay<now){const n=Math.min(Math.floor((now-S.nextPay)/1000)+1,3600),g=income()/60*n*offRate();earn(g);offG+=n>2?g:0;S.nextPay=now+1000}
@@ -3229,7 +3264,7 @@ const loop=setInterval(()=>{
 </script>
 <script>
 /* auto-update: when a newer version is on GitHub, reload into it (progress is kept) */
-(function(){const BUILD='1796810866';
+(function(){const BUILD='1796964684';
  async function check(){try{const t=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}catch(e){}}
  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);
 })();
